@@ -1098,7 +1098,7 @@ struct CustomizeSettingsView: View {
                                         .font(.ui(7, .bold))
                                         .foregroundStyle(.tertiary)
                                 }
-                                .buttonStyle(SubtleButtonStyle())
+                                .buttonStyle(SubtleButtonStyle(isIcon: true))
                             }
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
@@ -1125,7 +1125,7 @@ struct CustomizeSettingsView: View {
                             .font(.ui(16))
                             .foregroundStyle(BlitztextTheme.accent)
                     }
-                    .buttonStyle(SubtleButtonStyle())
+                    .buttonStyle(SubtleButtonStyle(isIcon: true))
                     .disabled(newTerm.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
 
@@ -1377,14 +1377,14 @@ struct ReplacementsSection: View {
                     .font(.ui(9, .semibold))
                     .foregroundStyle(.tertiary)
             }
-            .buttonStyle(SubtleButtonStyle())
+            .buttonStyle(SubtleButtonStyle(isIcon: true))
             .help("Ersetzung bearbeiten")
             Button { remove(rule) } label: {
                 Image(systemName: "xmark")
                     .font(.ui(7, .bold))
                     .foregroundStyle(.tertiary)
             }
-            .buttonStyle(SubtleButtonStyle())
+            .buttonStyle(SubtleButtonStyle(isIcon: true))
             .help("Ersetzung entfernen")
         }
         .font(.ui(12))
@@ -1513,7 +1513,7 @@ struct HotkeyRecorderButton: View {
                         .font(.ui(10.5))
                         .foregroundStyle(.tertiary)
                 }
-                .buttonStyle(SubtleButtonStyle())
+                .buttonStyle(SubtleButtonStyle(isIcon: true))
                 .help("Eigenes K\u{00FC}rzel entfernen")
             }
         }

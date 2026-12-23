@@ -129,7 +129,7 @@ private struct HistoryRow: View {
                             .font(.ui(8, .bold))
                             .foregroundStyle(.tertiary)
                     }
-                    .buttonStyle(SubtleButtonStyle())
+                    .buttonStyle(SubtleButtonStyle(isIcon: true))
                     .help("Eintrag l\u{00F6}schen")
                 }
             }

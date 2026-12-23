@@ -54,7 +54,7 @@ struct AppModeRulesSection: View {
                             .font(.ui(8, .bold))
                             .foregroundStyle(.tertiary)
                     }
-                    .buttonStyle(SubtleButtonStyle())
+                    .buttonStyle(SubtleButtonStyle(isIcon: true))
                     .help("Regel entfernen")
                 }
             }
@@ -86,7 +86,7 @@ struct AppModeRulesSection: View {
                             .font(.ui(8, .bold))
                             .foregroundStyle(.tertiary)
                     }
-                    .buttonStyle(SubtleButtonStyle())
+                    .buttonStyle(SubtleButtonStyle(isIcon: true))
                     .help("Regel entfernen")
                 }
             }

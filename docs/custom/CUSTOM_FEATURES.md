@@ -132,6 +132,7 @@ Upstream (PR #5, #16) macht jetzt `xattr -cr` und legt DerivedData außerhalb vo
 - **Seit 1.21.1-cm1:** Texte als deutsche Werte in `Localizable.xcstrings`, Quelle `freigegeben.json` (346 Einträge, davon 121 mit `status: neu`). Neue Upstream-Texte in Du-Form lassen den Build scheitern.
 - 277 Texte in Sie-Form (freigegeben). Sie werden beim Build von `scripts/cm-texts.py` in die Arbeitskopie eingesetzt, Quelle `docs/custom/texte/freigegeben.json`. Dazu kommen feste Regeln für die Feedback-Mail (Empfänger office@tec12.at, Name Tec2Text, Sie-Form).
 - Tooltips „KI-Modi“ (`CMSettingsHelp.swift`).
+- **Seit 1.21.1-cm6:** Textknöpfe haben immer einen Rahmen (`SubtleButtonStyle` in `BlitztextStyle.swift`). Reine Symbolknöpfe nutzen `SubtleButtonStyle(isIcon: true)`. Neue Upstream-Symbolknöpfe ebenso kennzeichnen.
 - Modell-Auswahl mit Erklärung pro Modell und „Anderes Modell …“ (`CMModelPicker.swift`).
 - Einmalige Umstellung abgekündigter OpenAI-Modelle (gpt-4o-mini u. a.) auf GPT-6 Luna (`CMRetiredModelMigration`). Der Installer schreibt ebenfalls GPT-6 Luna.
 

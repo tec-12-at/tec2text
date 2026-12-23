@@ -63,7 +63,8 @@ struct MacAIProviderSection: View {
                     appState.aiKeyRevision += 1
                     testState = .idle
                 }
-                .buttonStyle(.plain)
+                // [CM-CUSTOM F9] Umrandet statt randlos, damit der Knopf erkennbar ist.
+                .buttonStyle(.subtle)
                 .foregroundStyle(BlitztextTheme.danger)
             }
             Spacer()

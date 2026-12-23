@@ -8,6 +8,13 @@ Gliederung je Version: **Neu** · **Geändert** · **Behoben** (Fehler) · **Sic
 
 ---
 
+## 1.21.1-cm6 – 2026-12-23
+
+Basis: Blitztext 1.21.1
+
+### Behoben
+- Knöpfe wie „Nach Updates suchen“, „Handbuch öffnen“ oder „Verwerfen“ sahen aus wie normaler Text. Sie haben jetzt in der ganzen App einen sichtbaren Rahmen und dieselbe Schrift wie die übrigen Knöpfe. Gesperrte Knöpfe sind blasser.
+
 ## 1.21.1-cm5 – 2026-12-23
 
 Basis: Blitztext 1.21.1

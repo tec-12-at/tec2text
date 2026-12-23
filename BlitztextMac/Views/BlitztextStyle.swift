@@ -293,7 +293,8 @@ struct NoticeRow: View {
                                 .buttonStyle(.glassAction)
                         }
                         Button(secondaryTitle, action: secondaryAction)
-                            .buttonStyle(.borderless)
+                            // [CM-CUSTOM F9] Umrandet statt randlos, damit der Knopf erkennbar ist.
+                            .buttonStyle(.subtle)
                             .font(.ui(11.5))
                             .foregroundStyle(.secondary)
                     }
@@ -421,25 +422,38 @@ struct BrandRow: View {
 
 // MARK: - Buttons
 
-/// No fill except on hover, soft press effect.
+/// Outlined capsule, soft press effect.
+// [CM-CUSTOM F9] Vorher ohne Rahmen: Die Knöpfe sahen wie normaler Text aus und waren erst unter
+// der Maus zu erkennen. Nur kleine Symbolknöpfe (`isIcon`) bleiben ohne Rahmen.
 struct SubtleButtonStyle: ButtonStyle {
+    var isIcon = false
+
     func makeBody(configuration: Configuration) -> some View {
-        SubtleButtonBody(configuration: configuration)
+        SubtleButtonBody(configuration: configuration, isIcon: isIcon)
     }
 
     private struct SubtleButtonBody: View {
         let configuration: Configuration
+        let isIcon: Bool
         @State private var isHovered = false
+        @Environment(\.isEnabled) private var isEnabled
+        @Environment(\.font) private var font
 
         var body: some View {
             configuration.label
-                .padding(.horizontal, 8)
+                // Ohne eigene Schriftangabe dieselbe Schrift wie die übrigen Knöpfe.
+                .font(font ?? .ui(12, .medium))
+                .padding(.horizontal, isIcon ? 8 : 11)
                 .padding(.vertical, 4)
                 .background {
                     Capsule()
-                        .fill(Color.primary.opacity(isHovered ? 0.07 : 0))
+                        .fill(Color.primary.opacity(isHovered ? 0.12 : (isIcon ? 0 : 0.05)))
+                    if !isIcon {
+                        Capsule()
+                            .strokeBorder(Color.primary.opacity(isHovered ? 0.6 : 0.42), lineWidth: 1)
+                    }
                 }
-                .opacity(configuration.isPressed ? 0.6 : 1.0)
+                .opacity(configuration.isPressed ? 0.6 : (isEnabled ? 1.0 : 0.45))
                 .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
                 .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
                 .animation(.easeOut(duration: 0.12), value: isHovered)
