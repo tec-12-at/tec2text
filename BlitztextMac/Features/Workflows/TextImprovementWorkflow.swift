@@ -98,7 +98,7 @@ final class TextImprovementWorkflow: Workflow {
             improved = try await TextRewriter.rewrite(
                 processedRawText,
                 instruction: ModePrompts.withFieldContext(
-                    ModePrompts.textImprovement(settings, language: PromptLanguage.of(processedRawText)),
+                    ModePrompts.textImprovement(settings, transcript: processedRawText, language: PromptLanguage.of(processedRawText)),
                     context: fieldContext(),
                     language: PromptLanguage.of(processedRawText)
                 ),

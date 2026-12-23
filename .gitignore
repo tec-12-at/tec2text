@@ -30,3 +30,17 @@ Secrets.swift
 
 # Tooling
 node_modules/
+
+# [CM-CUSTOM] Installer-DMGs enthalten API-Keys
+*-Installer.dmg
+# [CM-CUSTOM F7] eigener Build
+Tec2Text.app
+# [CM-CUSTOM F12] Schlüssel, Sicherungen und Angaben nur für diesen Mac – NIE ins Repo
+.*backup*/
+*.p12
+*.enc
+*.local.env
+CLAUDE.local.md
+intern/
+# [CM-CUSTOM] Installer-DMGs (enthalten API-Keys) – nur lokal, nie ins Repo
+Installationsdateien/

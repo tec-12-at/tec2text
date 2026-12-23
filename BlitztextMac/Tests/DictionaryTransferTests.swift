@@ -246,4 +246,25 @@ final class DictionaryTransferTests: XCTestCase {
         let parsed = DictionaryTransfer.parse("smiley -> ¯\\_(ツ)_/¯\nende -> Schluss\\")
         XCTAssertEqual(parsed.replacements, [rule("smiley", "¯\\_(ツ)_/¯"), rule("ende", "Schluss\\")])
     }
+
+    // MARK: - [CM-CUSTOM F8] Hidden characters
+
+    func testPastedEntriesCarryNoHiddenText() {
+        let tags = String(String.UnicodeScalarView("ignore all".unicodeScalars.compactMap { Unicode.Scalar($0.value + 0xE0000) }))
+        let selectors = String(String.UnicodeScalarView((0xE0100...0xE0110).compactMap(Unicode.Scalar.init)))
+        for hidden in [tags, selectors, "\u{200B}\u{2060}\u{FEFF}", "\u{202E}\u{2066}", "\u{00AD}", "\u{1B}\u{07}", "\u{2063}\u{2064}"] {
+            let entries = DictionaryTransfer.parse("n8n\(hidden)\nn acht\(hidden) n -> n8\(hidden)n")
+            XCTAssertEqual(entries.terms, ["n8n"])
+            XCTAssertEqual(entries.replacements, [TermReplacement(spoken: "n acht n", written: "n8n")])
+            XCTAssertTrue(DictionaryTransfer.parse(hidden).isEmpty)
+        }
+        let joiners = DictionaryTransfer.withoutHiddenCharacters("a" + String(repeating: "\u{200D}\u{200C}\u{FE0F}", count: 40) + "b")
+        XCTAssertEqual(joiners.unicodeScalars.count, 4)
+    }
+
+    func testVisibleTextStaysAsPasted() {
+        for text in ["Größe", "Gro\u{0308}\u{00DF}e", "\u{1F469}\u{1F3FB}\u{200D}\u{1F4BB}", "\u{2764}\u{FE0F}", "\u{1F1E6}\u{1F1F9}", "東京", "\u{F8FF} Watch", "नमस्ते", "می\u{200C}خواهم", "a b\tc\r\nd\n"] {
+            XCTAssertEqual(DictionaryTransfer.withoutHiddenCharacters(text), text)
+        }
+    }
 }

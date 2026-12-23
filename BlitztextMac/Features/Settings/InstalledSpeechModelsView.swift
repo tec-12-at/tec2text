@@ -111,7 +111,10 @@ struct InstalledSpeechModelsView: View {
     private func label(_ model: LocalTranscriptionModel, sameNameAsAnother: Bool) -> String {
         guard sameNameAsAnother, model.id != appState.selectedLocalModelName,
               LocalTranscriptionService.turboModelNames.contains(model.id) else { return model.displayName }
-        return "\(model.displayName) (zweiter Build)"
+        // [CM-CUSTOM F9] Ist keiner der beiden gewählt (z. B. Parakeet), trügen sonst beide denselben Zusatz.
+        if !LocalTranscriptionService.turboModelNames.contains(appState.selectedLocalModelName),
+           model.id == LocalTranscriptionService.turboModelNames.sorted().first { return model.displayName }
+        return "\(model.displayName) \(L("(zweite Kopie)"))"
     }
 
     private func detail(_ model: LocalTranscriptionModel) -> String {

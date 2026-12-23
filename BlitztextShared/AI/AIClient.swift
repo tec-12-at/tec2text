@@ -12,6 +12,8 @@ enum AIClientError: LocalizedError {
     /// The model spent its whole token budget before writing the answer (a thinking model
     /// on a server with a small default limit).
     case cutOff
+    /// [CM-CUSTOM F8] „Eigene Adresse“, die der Benutzer nicht freigegeben hat.
+    case addressNotApproved(AIProviderConfig)
 
     var errorDescription: String? {
         switch self {
@@ -35,6 +37,8 @@ enum AIClientError: LocalizedError {
             return L("Keine Antwort vom Modell-Anbieter erhalten. Bitte nochmal versuchen.")
         case .cutOff:
             return L("Das Modell hat sein Token-Budget aufgebraucht, bevor es geantwortet hat. Bei einem Modell mit Thinking-Modus hilft, das Nachdenken im Server abzuschalten oder ein größeres Token-Limit zu setzen.")
+        case .addressNotApproved(let config):
+            return AIProviderConsent.missingMessage(for: config)
         }
     }
 }
@@ -66,7 +70,7 @@ enum AIClient {
     /// local server keeps that promise.
     static var providerOnThisMac: AIProviderConfig? {
         guard let config = AIProviderStore.config, AIProviderStore.isConfigured,
-              config.provider == .custom, isAddressOnThisMac(config.baseURL)
+              config.provider == .custom, isAddressOnThisMac(config.address)
         else { return nil }
         return config
     }
@@ -79,11 +83,28 @@ enum AIClient {
     }
 
     static func complete(instruction: String, text: String, config: AIProviderConfig) async throws -> String {
-        let key = APIKeyStore.key(for: config.provider)
+        // [CM-CUSTOM F8] Hier und nicht nur beim Aufrufer: Geprüft wird genau die Adresse, an die
+        // gleich gesendet wird, auch ohne API-Key.
+        #if os(macOS)
+        let allowed = CMProviderApproval.allows(config)
+        #else
+        let allowed = true // The iPhone app asks before (`AIProviderConsent`).
+        #endif
+        return try await complete(
+            instruction: instruction, text: text, config: config,
+            key: allowed ? APIKeyStore.key(for: config.provider) : nil, isAllowed: allowed
+        )
+    }
+
+    /// - Parameter isAllowed: Whether the user approved `config.address`.
+    static func complete(instruction: String, text: String, config: AIProviderConfig, key: String?, isAllowed: Bool) async throws -> String {
+        guard isAllowed else {
+            throw config.address.isEmpty ? AIClientError.invalidAddress : .addressNotApproved(config)
+        }
         if config.provider.requiresAPIKey, key == nil {
             throw AIClientError.missingKey(config.provider)
         }
-        if key != nil, isInsecureAddress(config.baseURL) {
+        if key != nil, isInsecureAddress(config.address) {
             throw AIClientError.insecureAddress
         }
         switch config.provider.apiStyle {
@@ -102,7 +123,7 @@ enum AIClient {
     // MARK: - OpenAI-compatible (OpenAI, Gemini, Mistral, OpenRouter, Ollama, ...)
 
     private static func openAICompatible(instruction: String, text: String, config: AIProviderConfig, key: String?) async throws -> String {
-        guard let url = URL(string: trimmedBase(config.baseURL) + "/chat/completions") else {
+        guard let url = URL(string: config.address + "/chat/completions") else {
             throw AIClientError.invalidAddress
         }
         var request = URLRequest(url: url)
@@ -157,7 +178,7 @@ enum AIClient {
     // MARK: - Anthropic Messages API
 
     private static func anthropic(instruction: String, text: String, config: AIProviderConfig, key: String) async throws -> String {
-        guard let url = URL(string: trimmedBase(config.baseURL) + "/messages") else {
+        guard let url = URL(string: config.address + "/messages") else {
             throw AIClientError.invalidAddress
         }
         var request = URLRequest(url: url)
@@ -208,7 +229,16 @@ enum AIClient {
     }
 
     private static func send(_ request: URLRequest) async throws -> [String: Any] {
-        let (data, response) = try await URLSession.shared.data(for: request)
+        var request = request
+        var session = URLSession.shared
+        #if os(macOS)
+        // [CM-CUSTOM F8] http:// zu diesem Mac nur an einen Server des eigenen Benutzerkontos.
+        if let pinned = try CMLoopbackServer.pinned(request) {
+            request = pinned
+            session = CMLoopbackServer.session
+        }
+        #endif
+        let (data, response) = try await session.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         guard (200..<300).contains(status) else {
@@ -225,7 +255,7 @@ enum AIClient {
         return json["error"] as? String
     }
 
-    private static func trimmedBase(_ base: String) -> String {
+    static func trimmedBase(_ base: String) -> String {
         base.trimmingCharacters(in: CharacterSet(charactersIn: "/ ").union(.whitespacesAndNewlines))
     }
 }

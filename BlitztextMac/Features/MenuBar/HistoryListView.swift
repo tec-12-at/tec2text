@@ -15,6 +15,11 @@ struct HistoryListView: View {
         let entries = appState.history.entries
 
         VStack(alignment: .leading, spacing: 0) {
+            // [CM-CUSTOM F8]
+            if appState.history.isMemoryOnly {
+                MenuBarView.memoryOnlyNotice
+                    .padding([.horizontal, .top], 12)
+            }
             if appState.appSettings.historyRetention == .off {
                 emptyState(
                     icon: "clock.badge.xmark",

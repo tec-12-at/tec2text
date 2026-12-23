@@ -61,6 +61,37 @@ final class FileKeyTests: XCTestCase {
         XCTAssertNil(KeychainService.resealed(other, with: SymmetricKey(size: .bits256), legacyKeys: [SymmetricKey(size: .bits256)]))
     }
 
+    /// Taking a record out of a file of an earlier build without the file key: the same key
+    /// again, so the rest still opens, and nothing at all for a file with another key.
+    func testEditsALegacyFileWithTheKeyItAlreadyHas() throws {
+        let older = SymmetricKey(size: .bits256)
+        let legacy = SymmetricKey(size: .bits256)
+        let old = try XCTUnwrap(AES.GCM.seal(Data("ab".utf8), using: legacy).combined)
+
+        let edited = try XCTUnwrap(KeychainService.edited(old, legacyKeys: [older, legacy]) { Data($0.dropLast()) })
+        XCTAssertEqual(try AES.GCM.open(AES.GCM.SealedBox(combined: edited), using: legacy), Data("a".utf8))
+
+        XCTAssertNil(KeychainService.edited(old, legacyKeys: [older, legacy]) { _ in nil })
+        XCTAssertNil(KeychainService.edited(old, legacyKeys: [older]) { _ in XCTFail("opened"); return Data() })
+    }
+
+    /// `defaults write app.blitztext.mac BlitztextLaunchedByInstaller -bool YES` kept every
+    /// launch from asking for the key. Only the launch argument counts. (The registration
+    /// domain stands in for the stored preferences: it is never written to disk.)
+    func testOnlyTheLaunchArgumentMarksAnInstallerRestart() {
+        XCTAssertTrue(KeychainService.isInstallerLaunch(arguments: ["BlitztextLaunchedByInstaller": "YES"]))
+        XCTAssertTrue(KeychainService.isInstallerLaunch(arguments: ["BlitztextLaunchedByInstaller": true]))
+        XCTAssertFalse(KeychainService.isInstallerLaunch(arguments: ["BlitztextLaunchedByInstaller": "NO"]))
+        XCTAssertFalse(KeychainService.isInstallerLaunch(arguments: [:]))
+
+        let defaults = UserDefaults.standard
+        let registered = defaults.volatileDomain(forName: UserDefaults.registrationDomain)
+        defer { defaults.setVolatileDomain(registered, forName: UserDefaults.registrationDomain) }
+        defaults.register(defaults: ["BlitztextLaunchedByInstaller": true])
+        XCTAssertTrue(defaults.bool(forKey: "BlitztextLaunchedByInstaller"))
+        XCTAssertFalse(KeychainService.launchedByInstaller)
+    }
+
     /// A Keychain that cannot give the key is not asked at every save (review of #68: a
     /// prompt with every dictation), but again after a few minutes, without UI (review of #69:
     /// a keychain unlocked later must count).
@@ -169,5 +200,21 @@ final class FileKeyTests: XCTestCase {
 
     private func raw(_ key: SymmetricKey) -> Data {
         key.withUnsafeBytes { Data($0) }
+    }
+
+    // [CM-CUSTOM F8] Quitting asks once more, without waiting for the pause to end.
+    func testRetryNowEndsThePause() {
+        let now = Date()
+        for mayShowUI in [false, true] {
+            var cache = KeychainService.FileKeyCache()
+            XCTAssertNil(cache.key(now: now) { _ in nil })
+            XCTAssertNil(cache.key(now: now) { _ in XCTFail("asked in the pause"); return nil })
+            cache.retryNow(mayShowUI: mayShowUI)
+            var asked: [Bool] = []
+            XCTAssertNotNil(cache.key(now: now) { asked.append($0); return SymmetricKey(size: .bits256) })
+            XCTAssertEqual(asked, [mayShowUI])
+            cache.retryNow(mayShowUI: mayShowUI)
+            XCTAssertNotNil(cache.knownKey, "a key that is there stays")
+        }
     }
 }

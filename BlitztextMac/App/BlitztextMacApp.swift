@@ -19,7 +19,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var statusItem: NSStatusItem!
     private var popover: NSPopover!
     private var settingsWindow: NSWindow?
+    /// [CM-CUSTOM F3] Prüft die Bedienungshilfen-Freigabe regelmäßig (siehe applicationDidFinishLaunching).
+    private var cmAccessibilityTimer: Timer?
     private let menuBarStatusController = MenuBarStatusController()
+    /// [CM-CUSTOM F12] Muss vor `appState` stehen: Der Hinweis kommt, bevor AppState den
+    /// Schlüsselbund liest und macOS nachfragt (CMKeychainUpdateNotice.swift).
+    private let cmKeychainNoticeShown = CMKeychainUpdateNotice.presentIfNeeded()
     let appState = AppState()
     private lazy var recordingIndicator = RecordingIndicatorController(appState: appState)
     /// Files opened before launch finished (e.g. "Open With" on a closed app).
@@ -113,6 +118,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             menuBarStatusController.attach(to: button)
             button.action = #selector(togglePopover)
             button.target = self
+            // [CM-CUSTOM F2] Auch Rechtsklicks ankommen lassen (-> Kontextmenü mit "Beenden").
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
 
         popover = NSPopover()
@@ -148,6 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
         menuBarStatusController.showsNewBadge = appState.hasUnseenWhatsNew
         appState.hotkeyService.start()
+        CMAutoUpdate.shared.appState = appState // [CM-CUSTOM F15]
         appState.appUpdateService.startIfConfigured()
 
         // Listen for popover dismiss requests (from auto-paste)
@@ -155,6 +163,45 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             self,
             selector: #selector(handleDismissPopover),
             name: .dismissPopover,
+            object: nil
+        )
+        // [CM-CUSTOM F3] Bedienungshilfen live verfolgen: Wer Tec2Text direkt in den
+        // Systemeinstellungen ein- oder ausschaltet, macht die Menüleisten-App nicht aktiv.
+        // Deshalb: (1) auf die Meldung hören, die macOS bei jeder Änderung der Liste verschickt
+        // (kommt etwas vor der eigentlichen TCC-Änderung, daher kurz versetzt nachprüfen),
+        // (2) alle 3 s nachsehen – AXIsProcessTrusted() ist ein billiger lokaler Aufruf.
+        DistributedNotificationCenter.default().addObserver(
+            self,
+            selector: #selector(cmAccessibilityListChanged),
+            name: NSNotification.Name("com.apple.accessibility.api"),
+            object: nil,
+            suspensionBehavior: .deliverImmediately
+        )
+        cmAccessibilityTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.appState.refreshAccessibilityPermission() }
+        }
+        // [CM-CUSTOM F12] Nach dem Wechsel auf die feste Signatur den alten Bedienungshilfen-
+        // Eintrag einmalig selbst bereinigen und neu fragen (CMStableSigningMigration.swift).
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let self else { return }
+            CMStableSigningMigration.runIfNeeded(appState: self.appState)
+        }
+        // [CM-CUSTOM F13] Parakeet beim ersten Start nachladen und als Standard setzen.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
+            guard let self else { return }
+            CMParakeetDefault.runIfNeeded(appState: self.appState)
+        }
+        // [CM-CUSTOM F14] Einmaliger Hinweis, wenn Apple Intelligence nur ausgeschaltet ist.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
+            guard let self else { return }
+            CMAppleIntelligenceHint.runIfNeeded(appState: self.appState)
+        }
+        // [CM-CUSTOM F3] Bedienungshilfen-Status neu prüfen, sobald Blitztext aktiv wird
+        // (z. B. nach dem Zurückkommen aus den Systemeinstellungen).
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(cmRefreshAccessibilityPermission),
+            name: NSApplication.didBecomeActiveNotification,
             object: nil
         )
         NotificationCenter.default.addObserver(
@@ -213,6 +260,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     // MARK: - Audio files
+
+    // [CM-CUSTOM F8] Ohne Schlüssel aus dem Schlüsselbund stehen neue Texte und Ergebnisse nur im
+    // Speicher. Vor dem Beenden noch einmal still fragen; Meeting-Ergebnisse, deren Aufnahme schon
+    // gelöscht ist, gehen nur mit Zustimmung verloren.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard appState.meeting.store.isMemoryOnly || appState.history.isMemoryOnly else { return .terminateNow }
+        saveWaitingRecords(mayShowUI: false)
+        while appState.meeting.store.hasUnsavedResults {
+            NSApp.activate(ignoringOtherApps: true)
+            let alert = NSAlert()
+            alert.alertStyle = .warning
+            alert.messageText = L("Meeting-Ergebnisse sind nicht gespeichert")
+            alert.informativeText = L("Der Schlüsselbund gibt den Schlüssel nicht frei. Wenn Sie jetzt beenden, gehen Transkript und Zusammenfassung verloren. Mit „Erneut versuchen“ fragt macOS noch einmal nach dem Zugriff.")
+            alert.addButton(withTitle: L("Nochmal versuchen")) // im Katalog „Erneut versuchen“
+            alert.addButton(withTitle: L("Abbrechen"))
+            alert.addButton(withTitle: L("Trotzdem beenden"))
+            switch alert.runModal() {
+            case .alertFirstButtonReturn: saveWaitingRecords(mayShowUI: true)
+            case .alertThirdButtonReturn: return .terminateNow
+            default: return .terminateCancel
+            }
+        }
+        return .terminateNow
+    }
+
+    private func saveWaitingRecords(mayShowUI: Bool) {
+        KeychainService.retryNow(mayShowUI: mayShowUI)
+        appState.meeting.store.saveIfKeyIsBack()
+        appState.history.prune()
+    }
 
     /// Finder "Open With", dragging onto the app icon, or `open -a Blitztext file.ogg`.
     func applicationWillTerminate(_ notification: Notification) {
@@ -482,12 +559,63 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     @objc private func togglePopover() {
+        // [CM-CUSTOM F2] Rechtsklick öffnet ein Menü mit "Beenden" statt des Popovers.
+        if NSApp.currentEvent?.type == .rightMouseUp {
+            cmShowStatusContextMenu()
+            return
+        }
         if popover.isShown {
             popover.performClose(nil)
             appState.isPopoverShown = false
         } else {
             appState.prepareForPopoverPresentation()
             showPopover()
+        }
+    }
+
+    // MARK: - [CM-CUSTOM] Eigene Erweiterungen (docs/custom/CUSTOM_FEATURES.md)
+
+    /// [CM-CUSTOM F2] Kontextmenü am Menüleisten-Icon.
+    private func cmShowStatusContextMenu() {
+        if popover.isShown {
+            popover.performClose(nil)
+            appState.isPopoverShown = false
+        }
+        let menu = NSMenu()
+        // [CM-CUSTOM F11] Handbuch auch per Rechtsklick erreichbar.
+        let manualItem = NSMenuItem(title: "Handbuch \u{00F6}ffnen", action: #selector(cmOpenManual), keyEquivalent: "")
+        manualItem.target = self
+        menu.addItem(manualItem)
+        menu.addItem(.separator())
+        let quitItem = NSMenuItem(title: "Beenden", action: #selector(cmQuitApp), keyEquivalent: "q")
+        quitItem.target = self
+        menu.addItem(quitItem)
+
+        statusItem.menu = menu
+        statusItem.button?.performClick(nil)
+        statusItem.menu = nil
+    }
+
+    @objc private func cmQuitApp() {
+        NSApp.terminate(nil)
+    }
+
+    /// [CM-CUSTOM F3]
+    @objc private func cmRefreshAccessibilityPermission() {
+        appState.refreshAccessibilityPermission()
+    }
+
+    /// [CM-CUSTOM F11]
+    @objc private func cmOpenManual() {
+        NSWorkspace.shared.open(CMManual.url)
+    }
+
+    /// [CM-CUSTOM F3] macOS meldet eine Änderung der Bedienungshilfen-Liste.
+    @objc private func cmAccessibilityListChanged() {
+        for delay in [0.3, 1.0, 2.5] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                self?.appState.refreshAccessibilityPermission()
+            }
         }
     }
 

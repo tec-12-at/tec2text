@@ -72,6 +72,10 @@ struct AppSettings: Codable {
     var usesLocalFnShortcut: Bool = true
     /// Opt-in by workflow raw value, including custom mode IDs.
     var pressReturnAfterInsert: [String: Bool] = [:]
+    // [CM-CUSTOM F1] Ctrl + Shift startet Blitztext zusätzlich zu fn + Shift – für externe
+    // Tastaturen (Logitech MX Keys), deren fn-Taste macOS nie meldet. Standard: an.
+    // Doku: docs/custom/CUSTOM_FEATURES.md
+    var externalKeyboardTranscriptionShortcutEnabled: Bool = true
     var restoreClipboardAfterPaste: Bool = true
     var correctCustomTermsEnabled: Bool = true
     var removeFillerWordsEnabled: Bool = true
@@ -139,6 +143,7 @@ struct AppSettings: Codable {
         case customModes
         case hasSeededCustomModes
         case germanVariant
+        case externalKeyboardTranscriptionShortcutEnabled // [CM-CUSTOM F1]
     }
 
     init(from decoder: Decoder) throws {
@@ -172,6 +177,11 @@ struct AppSettings: Codable {
         customModes = (try? container.decodeIfPresent([CustomMode].self, forKey: .customModes)) ?? []
         hasSeededCustomModes = try container.decodeIfPresent(Bool.self, forKey: .hasSeededCustomModes) ?? false
         germanVariant = (try? container.decodeIfPresent(GermanVariant.self, forKey: .germanVariant)) ?? .automatic
+        // [CM-CUSTOM F1] Fehlt der Schlüssel (frische Installation, Upstream-Settings): an.
+        externalKeyboardTranscriptionShortcutEnabled = try container.decodeIfPresent(
+            Bool.self,
+            forKey: .externalKeyboardTranscriptionShortcutEnabled
+        ) ?? true
     }
 
     func customHotkey(for type: WorkflowType) -> KeyCombo? {

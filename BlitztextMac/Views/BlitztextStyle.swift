@@ -284,18 +284,26 @@ struct NoticeRow: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                // [CM-CUSTOM F9] Zwei Knöpfe stehen unter dem Text statt daneben. Sonst bleibt
+                // für den Text nur eine schmale Spalte mit bis zu zehn Zeilen.
+                if let secondaryTitle, let secondaryAction {
+                    HStack(spacing: 10) {
+                        if let actionTitle, let action {
+                            Button(actionTitle, action: action)
+                                .buttonStyle(.glassAction)
+                        }
+                        Button(secondaryTitle, action: secondaryAction)
+                            .buttonStyle(.borderless)
+                            .font(.ui(11.5))
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.top, 6)
+                }
             }
 
             Spacer(minLength: 4)
 
-            if let secondaryTitle, let secondaryAction {
-                Button(secondaryTitle, action: secondaryAction)
-                    .buttonStyle(.borderless)
-                    .font(.ui(11.5))
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 3)
-            }
-            if let actionTitle, let action {
+            if secondaryAction == nil, let actionTitle, let action {
                 Button(actionTitle, action: action)
                     .buttonStyle(.glassAction)
             }
@@ -517,6 +525,9 @@ struct SegmentedToggle<Option: Hashable & Identifiable>: View {
                         Text(label(option))
                             .font(.ui(11.5, isSelected ? .semibold : .regular))
                             .lineLimit(1)
+                            // [CM-CUSTOM F9] Montserrat (F7) ist breiter: lieber leicht verkleinern
+                            // als „Wörterbu…“ abschneiden.
+                            .minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(isSelected ? BlitztextTheme.onTonal : Color.primary)
                     .padding(.horizontal, 8)

@@ -81,6 +81,38 @@ enum DictionaryTransfer {
     private static let maxTermWords = 5
     private static let maxTermLength = 60
 
+    /// [CM-CUSTOM F8] The same limits for the written side of a replacement, which may be of any
+    /// length: only a short one is a spelling to name in the instruction of an AI mode. Counted
+    /// in scalars, because `count` does not see invisible characters attached to a letter.
+    static func isShortAsATerm(_ text: String) -> Bool {
+        text.split(whereSeparator: \.isWhitespace).count <= maxTermWords && text.unicodeScalars.count <= maxTermLength
+    }
+
+    /// [CM-CUSTOM F8] Without characters nobody sees but a language model can read (Unicode tags,
+    /// variation selectors, zero-width and direction marks). An entry from another person could
+    /// carry a hidden instruction in them, into the transcript as well. What emojis and some
+    /// scripts need stays, at most two in a row, so nothing can be spelled with it.
+    static func withoutHiddenCharacters(_ text: String) -> String {
+        let needed: Set<Unicode.Scalar> = ["\u{200C}", "\u{200D}", "\u{FE0E}", "\u{FE0F}"]
+        var result = String.UnicodeScalarView()
+        var run = 0
+        for scalar in text.unicodeScalars {
+            if needed.contains(scalar) {
+                run += 1
+                if run <= 2 { result.append(scalar) }
+                continue
+            }
+            let properties = scalar.properties
+            let isLayout = scalar == "\n" || scalar == "\r" || scalar == "\t"
+            if (0xE0000...0xE0FFF).contains(scalar.value) || properties.isDefaultIgnorableCodePoint
+                || properties.generalCategory == .format
+                || (properties.generalCategory == .control && !isLayout) { continue }
+            run = 0
+            result.append(scalar)
+        }
+        return String(result)
+    }
+
     /// All terms first, then all replacements. Empty entries are left out.
     static func format(terms: [String], replacements: [TermReplacement]) -> String {
         var lines = terms
@@ -122,6 +154,7 @@ enum DictionaryTransfer {
     /// line reads like a sentence, the whole text is rejected (`rejectedAsProse`).
     static func parse(_ text: String) -> Entries {
         var entries = Entries()
+        let text = withoutHiddenCharacters(text) // [CM-CUSTOM F8]
         for rawLine in text.components(separatedBy: .newlines) {
             let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
             if line.isEmpty { continue }

@@ -30,13 +30,20 @@ struct TranscriptHistoryEntry: Codable, Identifiable, Equatable {
     let createdAt: Date
     let workflow: WorkflowType
     let text: String
+    /// [CM-CUSTOM F8] Ob ein Sprachmodell den Text geschrieben hat; nil bei älteren Einträgen.
+    var fromModel: Bool?
+
+    /// [CM-CUSTOM F8] Ohne Angabe zählt alles außer dem Diktat Wort für Wort als KI-Text.
+    var isModelText: Bool {
+        fromModel ?? (workflow != .tapTalk && workflow != .localTapTalk)
+    }
 }
 
 /// An own mode's entry reads as Blitztext+ in builds without own modes, instead of making them
 /// drop the whole history (`StoredMode`).
 extension TranscriptHistoryEntry {
     private enum CodingKeys: String, CodingKey {
-        case id, createdAt, workflow, customModeID, text
+        case id, createdAt, workflow, customModeID, text, fromModel
     }
 
     init(from decoder: Decoder) throws {
@@ -45,7 +52,8 @@ extension TranscriptHistoryEntry {
             id: try container.decode(UUID.self, forKey: .id),
             createdAt: try container.decode(Date.self, forKey: .createdAt),
             workflow: try StoredMode.decode(from: container, mode: .workflow, customID: .customModeID),
-            text: try container.decode(String.self, forKey: .text)
+            text: try container.decode(String.self, forKey: .text),
+            fromModel: try container.decodeIfPresent(Bool.self, forKey: .fromModel)
         )
     }
 
@@ -55,6 +63,7 @@ extension TranscriptHistoryEntry {
         try container.encode(createdAt, forKey: .createdAt)
         try StoredMode.encode(workflow, standIn: .textImprover, into: &container, mode: .workflow, customID: .customModeID)
         try container.encode(text, forKey: .text)
+        try container.encodeIfPresent(fromModel, forKey: .fromModel)
     }
 }
 
@@ -70,9 +79,12 @@ final class TranscriptHistoryStore {
     private let isPersistent: Bool
     private let files: SealedStoreFiles
     /// The stored history did not open because the Keychain did not give the file key: the
-    /// file stays untouched, and what this session records waits in the side file until the
-    /// key is back (`SealedStoreFiles`).
+    /// file stays untouched, and what this session records waits in memory until the key is
+    /// back (`SealedStoreFiles`).
     private var isLockedOut = false
+    // [CM-CUSTOM F8] Shown in the menu and on the history page.
+    /// The Keychain gives no file key: what is recorded now is not saved and ends with the app.
+    private(set) var isMemoryOnly = false
     /// Set by the cleanup: nothing is written for the rest of the session (`closeForCleanup`).
     private var isClosed = false
 
@@ -98,7 +110,7 @@ final class TranscriptHistoryStore {
                     files.moveMainAside()
                 }
             }
-            // Recorded while an earlier session could not open the history.
+            // Recorded by an earlier build in a session that could not open the history.
             if let pending = files.readPending([TranscriptHistoryEntry].self) {
                 entries = LockedOutMerge.merged(entries, pending, date: \.createdAt)
             }
@@ -110,13 +122,13 @@ final class TranscriptHistoryStore {
         prune()
     }
 
-    func add(_ text: String, workflow: WorkflowType) {
+    func add(_ text: String, workflow: WorkflowType, fromModel: Bool? = nil) {
         guard retention != .off, !isClosed else { return }
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
         entries.insert(
-            TranscriptHistoryEntry(id: UUID(), createdAt: Date(), workflow: workflow, text: trimmed),
+            TranscriptHistoryEntry(id: UUID(), createdAt: Date(), workflow: workflow, text: trimmed, fromModel: fromModel),
             at: 0
         )
         prune()
@@ -141,6 +153,7 @@ final class TranscriptHistoryStore {
         files.removeMain()
         files.removePending()
         isLockedOut = false
+        isMemoryOnly = false
     }
 
     func updateRetention(_ newRetention: HistoryRetention) {
@@ -168,24 +181,23 @@ final class TranscriptHistoryStore {
         if isLockedOut {
             unlockIfKeyIsBack(now: now)
         }
-        // History is a convenience; a failed write must never block pasting.
-        if isLockedOut {
-            // Nothing recorded now is lost: it waits in the side file until the key is back.
-            if entries.isEmpty { files.removePending() } else { try? files.writePending(entries) }
-            return
-        }
         guard !entries.isEmpty else {
-            files.removeMain()
+            // A main file that did not open stays: its entries were never shown here.
+            if !isLockedOut { files.removeMain() }
             files.removePending()
+            isMemoryOnly = isLockedOut
             return
         }
-        if (try? files.writeMain(entries)) != nil {
-            files.removePending()
+        // History is a convenience; a failed write must never block pasting.
+        switch files.save(entries, isLockedOut: isLockedOut) {
+        case .onDisk: isMemoryOnly = false
+        case .withoutKey: isMemoryOnly = true
+        case .failed: break
         }
     }
 
     /// The Keychain gives the key again (asked again at most every few minutes, without UI):
-    /// read the main file and take over what waited in the side file.
+    /// read the main file and take over what waited in memory.
     private func unlockIfKeyIsBack(now: Date) {
         guard !files.keyIsUnavailable() else { return }
         switch files.readMain([TranscriptHistoryEntry].self) {

@@ -1,0 +1,10 @@
+/* [CM-CUSTOM F11] TecOneTwo-CI V2.0. Grafiken neu erzeugen: ./scripts/cm-readme-bilder.sh */
+@font-face{font-family:M;font-weight:400;src:url(../../fonts/Montserrat-Regular.ttf)}
+@font-face{font-family:M;font-weight:600;src:url(../../fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:700;src:url(../../fonts/Montserrat-Bold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(../../fonts/Montserrat-ExtraBold.ttf)}
+:root{--tuerkis:#2FB0B5;--petrol:#263E46;--dunkel:#147276;--creme:#FDFCF5;--flaeche:#E4EFEB;--linie:#D8DFDC;--rahmen:#9AADAA;--grau:#53696E}
+*{box-sizing:border-box;margin:0}
+body{font-family:M;color:var(--petrol);overflow:hidden;width:var(--b);height:var(--h);position:relative}
+.taste{display:grid;place-items:center;background:var(--petrol);color:#fff;font-weight:600;border-radius:12px;border-bottom:7px solid #17282e}
+.abs{position:absolute}

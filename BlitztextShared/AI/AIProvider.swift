@@ -83,6 +83,13 @@ struct AIProviderConfig: Codable, Equatable {
         self.model = model ?? provider.defaultModel
         self.baseURL = baseURL ?? provider.defaultBaseURL
     }
+
+    // [CM-CUSTOM F8] Die Einstellung kann jedes Programm des Benutzers ändern. Feste Anbieter
+    // bekommen deshalb immer ihre eigene Adresse, nie die gespeicherte.
+    /// Where requests go: the stored address for "Eigene Adresse" only.
+    var address: String {
+        AIClient.trimmedBase(provider == .custom ? baseURL : provider.defaultBaseURL)
+    }
 }
 
 enum AIProviderStore {
@@ -123,7 +130,8 @@ enum AIProviderStore {
 /// The user's explicit permission to send text to the connected provider. The iPhone app asks
 /// before any text goes there (App Review 5.1.2: explicit permission before personal data goes to
 /// a third-party AI). It belongs to the provider and the host of its address, so a new recipient
-/// asks again. The Mac app does not ask; it is not distributed through the App Store.
+/// asks again. The Mac app is not distributed through the App Store and asks only for
+/// "Eigene Adresse" (`CMProviderApproval`).
 enum AIProviderConsent {
     private static let key = "AIProviderConsent.recipient"
 
@@ -137,13 +145,13 @@ enum AIProviderConsent {
 
     /// Provider and host, e.g. "openAI|api.openai.com".
     static func recipient(of config: AIProviderConfig) -> String {
-        let host = URL(string: config.baseURL)?.host() ?? config.baseURL
+        let host = URL(string: config.address)?.host() ?? config.address
         return config.provider.rawValue + "|" + host.lowercased()
     }
 
     /// The host shown to the user, e.g. "api.openai.com".
     static func host(of config: AIProviderConfig) -> String {
-        URL(string: config.baseURL)?.host() ?? config.baseURL
+        URL(string: config.address)?.host() ?? config.address
     }
 
     static func isGranted(for config: AIProviderConfig) -> Bool {
@@ -151,7 +159,11 @@ enum AIProviderConsent {
     }
 
     static func allows(_ config: AIProviderConfig) -> Bool {
-        !isRequired || isGranted(for: config)
+        #if os(macOS)
+        return CMProviderApproval.allows(config) // [CM-CUSTOM F8]
+        #else
+        return !isRequired || isGranted(for: config)
+        #endif
     }
 
     static func grant(for config: AIProviderConfig) {
@@ -169,7 +181,11 @@ enum AIProviderConsent {
 
     /// Why an AI step does not go to the provider yet.
     static func missingMessage(for config: AIProviderConfig) -> String {
-        L("Erlaube in den Optionen unter KI-Modi, dass Texte an \(recipientName(of: config)) gehen.")
+        #if os(macOS)
+        return L("Geben Sie die Adresse \(config.address) zuerst frei: Einstellungen, Modelle, „Adresse freigeben“. Bis dahin wird nichts dorthin gesendet.")
+        #else
+        return L("Erlaube in den Optionen unter KI-Modi, dass Texte an \(recipientName(of: config)) gehen.")
+        #endif
     }
 }
 

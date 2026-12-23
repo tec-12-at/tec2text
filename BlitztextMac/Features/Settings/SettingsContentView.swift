@@ -395,6 +395,11 @@ struct AboutBlitztextSection: View {
                 .help("Blitztext ist Open Source. Ein Stern auf GitHub hilft.")
             }
 
+            // [CM-CUSTOM F11] Handbuch im Tec2Text-Repo (CMSettingsHelp.swift › CMManual).
+            Button("Handbuch \u{00F6}ffnen") { NSWorkspace.shared.open(CMManual.url) }
+                .buttonStyle(SubtleButtonStyle())
+                .help(CMManual.help)
+
             Button("Feedback senden") { sendFeedback() }
                 .buttonStyle(SubtleButtonStyle())
                 .help("\u{00D6}ffnet eine vorbereitete Mail an \(FeedbackMail.address). Du siehst alles, bevor sie rausgeht.")
@@ -511,6 +516,10 @@ struct AboutBlitztextSection: View {
             "K\u{00FC}rzel: \(appState.appSettings.hotkeyMode == .hold ? "Halten" : "Dr\u{00FC}cken")",
             "KI-Modi: \(appState.appSettings.rewriteEngine.displayName)",
             "Updates: \(appState.appUpdateService.isManagedByDeviceManagement ? "Ger\u{00E4}teverwaltung" : "in der App")",
+            // [CM-CUSTOM F10] Rechte und Kürzel-Optionen für die Fehlerauswertung
+            "Mikrofon erlaubt: \(MicrophonePermission.isDenied ? "nein" : "ja")",
+            "Bedienungshilfen erlaubt: \(appState.accessibilityPermissionGranted ? "ja" : "nein")",
+            "Ctrl + Shift (externe Tastatur): \(appState.appSettings.externalKeyboardTranscriptionShortcutEnabled ? "an" : "aus")",
         ]
         guard let url = FeedbackMail.url(details: details), NSWorkspace.shared.open(url) else {
             appState.copyToClipboard(FeedbackMail.address)
@@ -541,6 +550,7 @@ struct AboutBlitztextSection: View {
         if deleteLocalDataOnCleanup {
             AIProvider.allCases.forEach(APIKeyStore.delete)
             appState.aiProvider = nil
+            CMProviderApproval.revoke() // [CM-CUSTOM F8]
             appState.aiKeyRevision += 1
         }
 
@@ -714,6 +724,15 @@ struct CustomizeSettingsView: View {
                     .font(.ui(12))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                // [CM-CUSTOM F1] Schalter für Ctrl + Shift auf externen Tastaturen (MX Keys).
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle("Externe Tastatur: Ctrl + Shift f\u{00FC}r Blitztext", isOn: $appState.appSettings.externalKeyboardTranscriptionShortcutEnabled)
+                        .toggleStyle(.trailingSwitch)
+                    Text("fn + Shift bleibt f\u{00FC}r die interne Mac-Tastatur aktiv. Eigene K\u{00FC}rzel der Form \u{2303}\u{21E7} + Taste besser vermeiden.")
+                        .font(.ui(12))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
 
                 // Mode picker
                 VStack(alignment: .leading, spacing: 8) {
@@ -919,6 +938,8 @@ struct CustomizeSettingsView: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
+                // [CM-CUSTOM F9] Erklärung der Einstellung „KI-Modi“ als Tooltip.
+                .help(CMSettingsHelp.aiModes)
 
                 Text(aiEngineStatusText)
                     .font(.ui(12))
@@ -1185,10 +1206,40 @@ struct CustomizeSettingsView: View {
             terms: &settings.customTerms,
             replacements: &settings.replacements
         )
+        // [CM-CUSTOM F8] `merge` appends, so the new rules are the last ones.
+        let newRules = Array(settings.replacements.suffix(result.addedReplacements))
+        guard newRules.isEmpty || confirmPasted(newRules) else {
+            transferStatus = nil
+            return
+        }
         withAnimation(.easeOut(duration: 0.15)) {
             appState.textImprovementSettings = settings
         }
         transferStatus = result.message
+    }
+
+    /// [CM-CUSTOM F8] Shows every pasted rule in full before it is saved. A rule can come from
+    /// another person, and from then on it writes its text into every dictation with its spoken
+    /// word and into what the AI modes read.
+    private func confirmPasted(_ rules: [TermReplacement]) -> Bool {
+        let list = NSTextView.scrollableTextView()
+        guard let textView = list.documentView as? NSTextView else { return false }
+        list.frame = NSRect(x: 0, y: 0, width: 420, height: 160)
+        list.borderType = .bezelBorder
+        textView.isEditable = false
+        textView.font = .systemFont(ofSize: 12)
+        // Same form as the pasted text; a line break shows as "\n", so no rule looks like two.
+        textView.string = rules
+            .map { $0.spoken + DictionaryTransfer.exportSeparator + DictionaryTransfer.escapeWritten($0.written) }
+            .joined(separator: "\n")
+
+        let alert = NSAlert()
+        alert.messageText = L("Diese Ersetzungen übernehmen?")
+        alert.informativeText = L("Links steht, was Sie sagen, rechts, was dann in jedem Diktat geschrieben wird. Übernehmen Sie nur Einträge, die Sie kennen. Mit „Abbrechen“ wird nichts aus der Zwischenablage hinzugefügt.")
+        alert.accessoryView = list
+        alert.addButton(withTitle: L("Übernehmen"))
+        alert.addButton(withTitle: L("Abbrechen"))
+        return alert.runModal() == .alertFirstButtonReturn
     }
 }
 

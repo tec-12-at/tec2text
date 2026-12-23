@@ -1,20 +1,17 @@
 ---
-name: Feature request
-about: Suggest an idea for Blitztext
+name: Idee vorschlagen
+about: Ein Wunsch oder eine Verbesserung für Tec2Text
 title: ""
 labels: enhancement
 assignees: ""
 ---
 
-## What would you like?
+## Was wünschen Sie sich?
 
 
-## Why does it matter?
+## Wobei würde es Ihnen helfen?
 
 
-## Possible approach
+## Datenschutz und Sicherheit
 
-
-## Privacy or security impact
-
-Would this send data to a new service, store more local data, or change how API keys are handled?
+Würden dafür Daten an einen neuen Dienst gehen oder mehr Daten auf dem Mac gespeichert?

@@ -72,6 +72,22 @@ struct MenuBarView: View {
                     setupHero
                 }
 
+                // [CM-CUSTOM F15] Update ist geladen und wartet auf eine Pause.
+                if let version = CMAutoUpdate.shared.readyVersion {
+                    NoticeRow(
+                        icon: "arrow.down.circle.fill",
+                        title: L("Update bereit"),
+                        detail: L("Version \(version) wird eingerichtet, sobald Sie Ihren Mac kurz nicht benutzen."),
+                        actionTitle: CMAutoUpdate.shared.isBusy ? nil : L("Jetzt"),
+                        action: { CMAutoUpdate.shared.installNow() }
+                    )
+                }
+
+                // [CM-CUSTOM F8]
+                if appState.history.isMemoryOnly || appState.meeting.store.isMemoryOnly {
+                    Self.memoryOnlyNotice
+                }
+
                 if BlitztextInstallLocationService.shouldOfferMoveToApplications {
                     NoticeRow(
                         icon: "externaldrive.badge.plus",
@@ -197,6 +213,17 @@ struct MenuBarView: View {
             .padding(.bottom, 16)
     }
 
+    // [CM-CUSTOM F8]
+    /// The Keychain gives no key, so nothing is written. Also on the history page.
+    static var memoryOnlyNotice: NoticeRow {
+        NoticeRow(
+            icon: "exclamationmark.triangle.fill",
+            title: L("Verlauf und Meetings werden gerade nicht gespeichert"),
+            detail: L("Der Schl\u{00FC}sselbund gibt den Schl\u{00FC}ssel nicht frei. Neue Texte und Auswertungen gehen beim Beenden der App verloren. Beim n\u{00E4}chsten Start fragt macOS erneut, dann \u{201E}Immer erlauben\u{201C} w\u{00E4}hlen."),
+            tint: BlitztextTheme.danger
+        )
+    }
+
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: title)
@@ -235,7 +262,8 @@ struct MenuBarView: View {
                 customName: appState.displayName(for: type),
                 subtitle: appState.workflowSubtitle(for: type),
                 hotkeyLabel: appState.hotkeyLabel(for: type),
-                compact: true
+                compact: true,
+                extraHotkeyLabels: appState.extraHotkeyLabels(for: type) // [CM-CUSTOM F1]
             ) {
                 appState.startWorkflow(type)
             }
@@ -507,7 +535,7 @@ struct MenuBarView: View {
     private func lastMessage(_ entry: TranscriptHistoryEntry) -> some View {
         Button {
             NSPasteboard.general.clearContents()
-            NSPasteboard.general.setString(entry.text, forType: .string)
+            NSPasteboard.general.setString(CMPasteSafety.cleaned(entry.text), forType: .string) // [CM-CUSTOM F8]
             withAnimation(.easeOut(duration: 0.15)) { copiedLast = true }
             Task {
                 try? await Task.sleep(for: .seconds(1.6))

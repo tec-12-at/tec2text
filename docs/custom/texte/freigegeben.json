@@ -1,0 +1,1925 @@
+{
+ "hinweis": "Sie-Texte für Tec2Text. key = deutscher Originaltext von Blitztext (Schlüssel im Katalog), de/en = Text in Tec2Text. status: ok = vom Benutzer freigegeben, neu = noch nicht freigegeben. Platzhalter %@/%lld müssen erhalten bleiben.",
+ "upstream": "1.21.1",
+ "texte": [
+  {
+   "key": "%@ Bis dahin übernimmt der Modell-Anbieter unten.",
+   "de": "%@ Bis dahin übernimmt der KI-Anbieter unten.",
+   "status": "ok"
+  },
+  {
+   "key": "%@ Für die KI-Modi unten einen Modell-Anbieter mit API-Key hinterlegen.",
+   "de": "%@ Für die KI-Modi bitte unten einen KI-Anbieter mit API-Key eintragen.",
+   "status": "ok"
+  },
+  {
+   "key": "%@ drücken und sprechen",
+   "de": "%@ drücken, sprechen, erneut drücken",
+   "status": "ok"
+  },
+  {
+   "key": "%@ drücken, sprechen, nochmal drücken",
+   "de": "%@ drücken, sprechen, erneut drücken",
+   "status": "ok"
+  },
+  {
+   "key": "%@ kam beschädigt an. Bitte noch einmal laden.",
+   "de": "%@ ist beschädigt angekommen. Bitte noch einmal laden.",
+   "status": "ok"
+  },
+  {
+   "key": "%@ nicht übernommen, weil sie hier anders geschrieben wird.",
+   "de": "%@ nicht übernommen, weil der Eintrag hier anders geschrieben wird.",
+   "status": "neu"
+  },
+  {
+   "key": "%@ wird formuliert ...",
+   "de": "%@ wird erstellt …",
+   "status": "ok"
+  },
+  {
+   "key": "%@%@, einmalig. Danach erkennt Blitztext Sprache ohne Internet. %@",
+   "de": "%@%@, einmaliger Download. Danach funktioniert die Spracherkennung ohne Internet. %@",
+   "status": "neu"
+  },
+  {
+   "key": "%@, %@. Im Blitztext-Menü unter Meeting.",
+   "de": "%@, %@. Zu finden im Tec2Text-Menü unter „Meeting“.",
+   "status": "ok"
+  },
+  {
+   "key": "%@: Der Text landet dort, wo dein Cursor steht. Ohne Apple-Tastatur legst du in den Einstellungen ein eigenes Kürzel fest.",
+   "de": "%@: Der Text erscheint dort, wo Ihr Cursor steht. Bei Tastaturen ohne fn-Taste legen Sie in den Einstellungen ein eigenes Kürzel fest – bei MX Keys geht auch Ctrl + Shift.",
+   "status": "ok"
+  },
+  {
+   "key": "%@: Verarbeitung läuft",
+   "de": "%@: Text wird erstellt",
+   "status": "ok"
+  },
+  {
+   "key": "%lld %%. Du kannst Blitztext weiter nutzen.",
+   "de": "%lld %%. Sie können Tec2Text währenddessen weiter nutzen.",
+   "status": "ok"
+  },
+  {
+   "key": "Ab jetzt gehen die Texte der KI-Modi an %@, wenn Apple Intelligence nicht übernimmt. Die Sprache selbst bleibt auf diesem Mac. Es gelten die Bedingungen und Kosten des Anbieters. Der Key liegt im Schlüsselbund dieses Macs.",
+   "de": "Ab jetzt gehen die Texte der KI-Modi an %@, wenn Apple Intelligence sie nicht übernimmt. Ihre Sprachaufnahme bleibt auf diesem Mac. Es gelten die Bedingungen und Kosten des Anbieters. Der Key liegt im Schlüsselbund dieses Macs.",
+   "status": "ok"
+  },
+  {
+   "key": "Ab macOS 27.3 heißt die Freigabe zum Einfügen anders. Blitztext zeigt dir die neuen Schritte. Reicht die Freigabe nicht, bleibt das Diktat in der Zwischenablage.",
+   "de": "Ab macOS 27.3 heißt die Freigabe zum Einfügen anders. Tec2Text zeigt Ihnen die neuen Schritte. Reicht die Freigabe nicht, bleibt das Diktat in der Zwischenablage.",
+   "status": "neu"
+  },
+  {
+   "key": "Adresse der Website, zum Beispiel mail.google.com. Die Regel gilt auch für Unteradressen.",
+   "de": "Adresse der Website, zum Beispiel mail.google.com. Die Regel gilt auch für alle Unterseiten.",
+   "status": "ok"
+  },
+  {
+   "key": "Alle sind einverstanden, starten",
+   "de": "Alle sind einverstanden – Aufnahme starten",
+   "status": "ok"
+  },
+  {
+   "key": "Alle zweieinhalb Minuten schreibt Blitztext mit, was besprochen und entschieden wurde. Bleibt auf diesem Mac.",
+   "de": "Tec2Text notiert alle 2,5 Minuten, was besprochen und entschieden wurde. Bleibt auf diesem Mac.",
+   "status": "ok"
+  },
+  {
+   "key": "Alles davon steht schon im Wörterbuch.",
+   "de": "Alle Einträge stehen schon im Wörterbuch.",
+   "status": "neu"
+  },
+  {
+   "key": "Als Markdown-Datei sichern",
+   "de": "Als Markdown-Datei speichern",
+   "status": "neu"
+  },
+  {
+   "key": "Am Zielort liegt bereits eine Blitztext-Installation.",
+   "de": "Im Programme-Ordner liegt bereits eine Tec2Text-App.",
+   "status": "ok"
+  },
+  {
+   "key": "An den Text am Cursor anpassen",
+   "de": "Leerzeichen und Großschreibung anpassen",
+   "status": "ok"
+  },
+  {
+   "key": "Andere Datei ...",
+   "de": "Andere Datei …",
+   "status": "ok"
+  },
+  {
+   "key": "Anmeldestart konnte nicht aktiviert werden. Lege Blitztext in /Applications und versuche es erneut.",
+   "de": "Der automatische Start konnte nicht eingeschaltet werden. Bitte legen Sie Tec2Text in den Programme-Ordner und versuchen Sie es erneut.",
+   "status": "ok"
+  },
+  {
+   "key": "Anmeldestart konnte nicht deaktiviert werden. Bitte versuche es erneut.",
+   "de": "Der automatische Start konnte nicht ausgeschaltet werden. Bitte versuchen Sie es erneut.",
+   "status": "ok"
+  },
+  {
+   "key": "Anmeldestart wurde deaktiviert. Jetzt Blitztext beenden und aus /Applications löschen.",
+   "de": "Der automatische Start wurde ausgeschaltet. Bitte jetzt Tec2Text beenden und aus dem Programme-Ordner löschen.",
+   "status": "ok"
+  },
+  {
+   "key": "App wählen",
+   "de": "App auswählen",
+   "status": "ok"
+  },
+  {
+   "key": "Apple Intelligence einschalten oder unter Modelle einen Modell-Anbieter mit API-Key hinterlegen. Wortgenaues Diktieren geht auch ohne.",
+   "de": "Apple Intelligence einschalten oder unter Modelle einen KI-Anbieter mit API-Key eintragen. Diktat Wort für Wort funktioniert auch ohne.",
+   "status": "ok"
+  },
+  {
+   "key": "Apple Intelligence ist bereit. Umformulieren läuft auf diesem Mac.",
+   "de": "Apple Intelligence ist bereit. Die KI-Modi laufen auf diesem Mac.",
+   "status": "ok"
+  },
+  {
+   "key": "Audiodatei auswerten ...",
+   "de": "Audiodatei auswerten …",
+   "status": "neu"
+  },
+  {
+   "key": "Audiodatei transkribieren",
+   "de": "Audiodatei in Text umwandeln",
+   "status": "ok"
+  },
+  {
+   "key": "Auf GitHub ansehen",
+   "de": "Original-Projekt auf GitHub",
+   "status": "ok"
+  },
+  {
+   "key": "Auf diesem Mac liegen weitere Blitztext-Kopien. Behalte nur eine, sonst startet die App womöglich doppelt.",
+   "de": "Auf diesem Mac gibt es weitere Kopien von Tec2Text. Bitte behalten Sie nur eine, sonst startet die App womöglich doppelt.",
+   "status": "ok"
+  },
+  {
+   "key": "Aufnahme konnte nicht gestartet werden: %@",
+   "de": "Die Aufnahme konnte nicht starten: %@",
+   "status": "ok"
+  },
+  {
+   "key": "Aufnahme ließ sich nicht umwandeln: %@",
+   "de": "Die Aufnahme konnte nicht umgewandelt werden: %@",
+   "status": "neu"
+  },
+  {
+   "key": "Aufnahme läuft ...",
+   "de": "Aufnahme läuft …",
+   "status": "neu"
+  },
+  {
+   "key": "Aufnahme läuft, mit Ton des Macs",
+   "de": "Aufnahme läuft, inklusive Ton des Macs",
+   "status": "ok"
+  },
+  {
+   "key": "Aufnahme läuft. Klicken stoppt sie.",
+   "de": "Aufnahme läuft. Klicken beendet sie.",
+   "status": "ok"
+  },
+  {
+   "key": "Aufnahme läuft. Zum Stoppen klicken.",
+   "de": "Aufnahme läuft. Zum Beenden klicken.",
+   "status": "ok"
+  },
+  {
+   "key": "Aufnahme ohne Text",
+   "de": "Aufnahme ohne Ergebnis",
+   "status": "ok"
+  },
+  {
+   "key": "Aufnehmen braucht das Mikrofon",
+   "de": "Für die Aufnahme braucht Tec2Text das Mikrofon",
+   "status": "neu"
+  },
+  {
+   "key": "Aus: nur das Transkript mit Personen, schneller. Die Zusammenfassung geht auch später.",
+   "de": "Wenn aus: nur das Transkript mit Personen, dafür schneller. Die Zusammenfassung können Sie später erstellen.",
+   "status": "ok"
+  },
+  {
+   "key": "Auto-Updates laufen erst sauber, wenn Blitztext aus /Applications gestartet wird.",
+   "de": "Automatische Updates funktionieren erst zuverlässig, wenn Tec2Text aus dem Programme-Ordner gestartet wird.",
+   "status": "neu"
+  },
+  {
+   "key": "Automatisch erstellt. Bitte vor allem die Zuständigkeiten bei den To-dos kurz prüfen.",
+   "de": "Automatisch erstellt. Bitte prüfen Sie vor allem die Zuständigkeiten.",
+   "status": "ok"
+  },
+  {
+   "key": "Bei langen Meetings dauert das ein paar Minuten, alles läuft auf diesem Mac. Beim ersten Mal lädt Blitztext dazu einmalig das Modell für die Stimmen.",
+   "de": "Bei langen Meetings dauert das ein paar Minuten. Alles läuft auf diesem Mac. Beim ersten Mal lädt Tec2Text einmalig das Modell zur Personen-Erkennung.",
+   "status": "ok"
+  },
+  {
+   "key": "Bei zugeklapptem MacBook ein Headset oder externes Mikrofon anschließen.",
+   "de": "Bei zugeklapptem MacBook bitte ein Headset oder externes Mikrofon anschließen.",
+   "status": "ok"
+  },
+  {
+   "key": "Beim ersten Mal fragt macOS nach der Freigabe für Systemaudio.",
+   "de": "Beim ersten Mal fragt macOS nach der Freigabe für den Systemton.",
+   "status": "neu"
+  },
+  {
+   "key": "Bitte oberhalb der Linie schreiben. Diese Angaben helfen uns beim Nachvollziehen, du kannst sie auch löschen:",
+   "de": "Bitte oberhalb der Linie schreiben. Die Angaben darunter helfen bei der Fehlersuche. Sie enthalten keine Diktate und keine API-Keys und können vor dem Senden gelöscht werden:",
+   "status": "neu"
+  },
+  {
+   "key": "Bitte vorher alle Anwesenden informieren und um ihr Einverständnis bitten.",
+   "de": "Bitte informieren Sie vorher alle Teilnehmenden und holen Sie ihr Einverständnis ein.",
+   "status": "ok"
+  },
+  {
+   "key": "Bleibt 24 Stunden gesichert.",
+   "de": "Bleibt 24 Stunden gespeichert.",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext Lokal",
+   "de": "Diktat lokal",
+   "en": "Dictation (local)",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext Lokal schreibt wortgenau wie Blitztext, nur ohne Modus je App, und steht nicht im Menü. Ist der Schalter aus, startet fn + Shift + Ctrl nichts mehr.",
+   "de": "„Diktat lokal“ schreibt Wort für Wort wie „Diktat“, aber ohne Modus je App, und steht nicht im Menü. Ist der Schalter aus, hat fn + Shift + Ctrl keine Funktion.",
+   "en": "Dictation (local) writes word for word like Dictation, just without mode per app, and is not in the menu. With the switch off, fn + Shift + Ctrl starts nothing.",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext automatisch starten",
+   "de": "Tec2Text beim Anmelden automatisch starten",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext darf das Mikrofon nicht nutzen. Bitte in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon erlauben.",
+   "de": "Tec2Text darf das Mikrofon nicht nutzen. Bitte unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon erlauben.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext darf den Text dort einfügen, wo dein Cursor steht.",
+   "de": "Tec2Text darf den Text an Ihrer Cursor-Position einfügen.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext gibt es jetzt auch auf Englisch. Die Sprache stellst du unter Einstellungen, Allgemein, Sprache um.",
+   "de": "Tec2Text gibt es jetzt auch auf Englisch. Die Sprache stellen Sie unter Einstellungen › Allgemein › Sprache um.",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext ist Open Source. Ein Stern auf GitHub hilft.",
+   "de": "Tec2Text basiert auf Blitztext (Open Source, MIT-Lizenz). Eigenständige Anpassung von TecOneTwo, nicht mit dem Original-Projekt verbunden.",
+   "en": "Tec2Text is based on Blitztext (open source, MIT license). Independent adaptation by TecOneTwo, not affiliated with the original project.",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext ist in den Systemeinstellungen für das Mikrofon nicht erlaubt.",
+   "de": "Tec2Text darf das Mikrofon noch nicht nutzen. Bitte einschalten unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon › Tec2Text.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext ist nur für ausgewählte Apps freigegeben, so kommt kein Text an.",
+   "de": "Tec2Text ist nur für ausgewählte Apps freigegeben. So kann kein Text eingefügt werden.",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext konnte nicht nach /Applications kopiert werden.",
+   "de": "Tec2Text konnte nicht in den Programme-Ordner kopiert werden.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext liegt am richtigen Ort.",
+   "de": "Tec2Text liegt im richtigen Ordner.",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext liegt noch in ~/Applications.",
+   "de": "Tec2Text liegt im persönlichen Programme-Ordner (~/Applications).",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext liegt noch nicht in /Applications.",
+   "de": "Tec2Text liegt noch nicht im Programme-Ordner.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext muss in /Applications liegen, damit der Anmeldestart verfügbar ist.",
+   "de": "Tec2Text muss im Programme-Ordner liegen, damit der automatische Start möglich ist.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext schreibt",
+   "de": "Tec2Text erstellt den Text",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext transkribiert immer auf diesem Mac. Das Audio verlässt das Gerät nicht.",
+   "de": "Tec2Text wandelt Sprache immer auf diesem Mac in Text um. Die Aufnahme verlässt das Gerät nicht.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext+, $%&!, :) und eigene Modi bekommen den Text rund um den Cursor als Kontext, etwa die Mail, auf die du antwortest. Mit einem Modell-Anbieter geht dieser Text mit an den Anbieter.",
+   "de": "Diktat+, Sachlich, Mit Emojis und eigene Modi erhalten den Text rund um den Cursor als Zusatzinfo, zum Beispiel die Mail, auf die Sie antworten. Mit einem KI-Anbieter geht dieser Text ebenfalls an den Anbieter.",
+   "en": "Dictation+, Factual, With emojis and your own modes get the text around the cursor as context, for example the email you are replying to. With a model provider, this text goes to the provider too.",
+   "status": "neu"
+  },
+  {
+   "key": "Blitztext: Text liegt in der Zwischenablage",
+   "de": "Tec2Text: Text liegt in der Zwischenablage, mit ⌘V einfügen",
+   "status": "ok"
+  },
+  {
+   "key": "Braucht Apple Intelligence oder einen API-Key unter Allgemein. Bis dahin lässt sich der Modus nicht starten.",
+   "de": "Braucht Apple Intelligence oder einen KI-Anbieter (Einstellungen › Modelle). Bis dahin lässt sich der Modus nicht starten.",
+   "status": "ok"
+  },
+  {
+   "key": "Braucht Apple Intelligence oder einen API-Key.",
+   "de": "Braucht Apple Intelligence oder einen KI-Anbieter.",
+   "status": "ok"
+  },
+  {
+   "key": "Braucht Apple Intelligence, ein lokales KI-Modell oder einen Modell-Server auf diesem Mac",
+   "de": "Braucht Apple Intelligence, die lokale KI für Meetings oder einen KI-Server auf diesem Mac",
+   "status": "neu"
+  },
+  {
+   "key": "Damit Blitztext hört, was du sagst. Die Aufnahme bleibt auf diesem Mac.",
+   "de": "Damit Tec2Text hört, was Sie sagen. Die Aufnahme bleibt auf diesem Mac.",
+   "status": "ok"
+  },
+  {
+   "key": "Damit der Text dort landet, wo dein Cursor steht.",
+   "de": "Damit Tec2Text den Text an Ihrer Cursor-Position einfügen kann.",
+   "status": "neu"
+  },
+  {
+   "key": "Damit der Text dort landet, wo dein Cursor steht. macOS fragt dazu nach den Bedienungshilfen.",
+   "de": "Damit der Text dort erscheint, wo Ihr Cursor steht. macOS nennt diese Freigabe „Bedienungshilfen“.",
+   "status": "ok"
+  },
+  {
+   "key": "Danach zusammenfassen",
+   "de": "Danach automatisch zusammenfassen",
+   "status": "ok"
+  },
+  {
+   "key": "Dann gehen Wörter verloren. „Lauter stellen“ setzt den Eingang auf %lld %%.",
+   "de": "Dadurch gehen Wörter verloren. „Lauter stellen“ setzt den Eingang auf %lld %%.",
+   "status": "ok"
+  },
+  {
+   "key": "Das Ausgabegerät ist weg, der Ton des Macs lässt sich gerade nicht aufnehmen. Blitztext versucht es weiter, das Mikrofon läuft.",
+   "de": "Das Ausgabegerät wurde getrennt, der Ton des Macs fehlt gerade. Tec2Text versucht es weiter, Ihr Mikrofon läuft.",
+   "status": "ok"
+  },
+  {
+   "key": "Das Blitztext-Kürzel (%@) kann je App oder Website automatisch einen anderen Modus nutzen, zum Beispiel Blitztext+ in Gmail. Überall sonst bleibt es wortgenau, und die übrigen Kürzel bleiben wie sie sind.",
+   "de": "Das Diktat-Kürzel (%@) kann in bestimmten Apps oder auf bestimmten Websites automatisch einen anderen Modus verwenden, zum Beispiel Diktat+ in Gmail. Überall sonst bleibt es beim Diktat Wort für Wort. Ihre anderen Kürzel ändern sich nicht.",
+   "en": "The Dictation shortcut (%@) can use another mode in a given app or website, for example Dictation+ in Gmail. Everywhere else it stays word for word, and the other shortcuts stay as they are.",
+   "status": "ok"
+  },
+  {
+   "key": "Das Ergebnis ließ sich nicht sichern, vielleicht ist der Speicher des iPhones voll. Die Aufnahme bleibt erhalten. Bitte Speicher freigeben und erneut auswerten.",
+   "de": "Das Ergebnis konnte nicht gespeichert werden, vielleicht ist der Speicher des iPhones voll. Die Aufnahme bleibt erhalten. Bitte Speicher freigeben und erneut auswerten.",
+   "status": "neu"
+  },
+  {
+   "key": "Das Meeting ließ sich nicht sichern. Die Aufnahme bleibt auf diesem Mac erhalten.",
+   "de": "Das Meeting konnte nicht gespeichert werden. Die Aufnahme bleibt auf diesem Mac erhalten.",
+   "status": "ok"
+  },
+  {
+   "key": "Das Mikrofon ist sehr leise eingestellt (%lld %%), im Menü lässt es sich lauter stellen.",
+   "de": "Das Mikrofon ist sehr leise eingestellt (%lld %%). Im Menü können Sie es lauter stellen.",
+   "status": "ok"
+  },
+  {
+   "key": "Das Modell erkennt die Sprache jedes Diktats selbst. Gut, wenn du in mehreren Sprachen diktierst; bei sehr kurzen Diktaten kann es daneben liegen.",
+   "de": "Das Modell erkennt die Sprache jedes Diktats selbst. Das hilft, wenn Sie in mehreren Sprachen diktieren. Bei sehr kurzen Diktaten kann es danebenliegen.",
+   "status": "neu"
+  },
+  {
+   "key": "Das Modell hat sein Token-Budget aufgebraucht, bevor es geantwortet hat. Bei einem Modell mit Thinking-Modus hilft, das Nachdenken im Server abzuschalten oder ein größeres Token-Limit zu setzen.",
+   "de": "Die KI hat ihr Token-Limit verbraucht, bevor sie geantwortet hat. Bei einem Modell mit Thinking-Modus hilft es, das Nachdenken im Server auszuschalten oder ein größeres Token-Limit einzustellen.",
+   "status": "neu"
+  },
+  {
+   "key": "Das Modell ließ sich nicht vollständig entfernen. Bitte noch einmal versuchen.",
+   "de": "Das Modell konnte nicht vollständig entfernt werden. Bitte erneut versuchen.",
+   "status": "neu"
+  },
+  {
+   "key": "Das ausgewählte Modell wird beim Installieren lokal gespeichert.",
+   "de": "Das gewählte Modell wird beim Installieren auf diesem Mac gespeichert.",
+   "status": "ok"
+  },
+  {
+   "key": "Das eigene Kürzel wird entfernt. Apps und Websites mit diesem Modus nutzen wieder Blitztext.",
+   "de": "Das eigene Kürzel wird entfernt. Apps und Websites mit diesem Modus verwenden dann wieder das normale Diktat.",
+   "status": "ok"
+  },
+  {
+   "key": "Das geladene Modell ist unvollständig: %@",
+   "de": "Das Modell ist unvollständig: %@. Bitte unter Einstellungen › Modelle neu laden.",
+   "status": "ok"
+  },
+  {
+   "key": "Das gewählte Mikrofon lässt sich nicht nutzen.",
+   "de": "Das gewählte Mikrofon kann gerade nicht verwendet werden.",
+   "status": "neu"
+  },
+  {
+   "key": "Das lokale KI-Modell für Meetings steht unter Meeting.",
+   "de": "Die lokale KI für Meetings finden Sie unter „Meeting“.",
+   "status": "neu"
+  },
+  {
+   "key": "Das lokale Modell hat keinen Text erkannt.",
+   "de": "Die Spracherkennung hat keinen Text gefunden.",
+   "status": "ok"
+  },
+  {
+   "key": "Das versteckte Kürzel fn + Shift + Ctrl für Blitztext Lokal steht jetzt unter Einstellungen, Diktat, Tastenkürzel. Dort kannst du es auch ausschalten.",
+   "de": "Das Kürzel fn + Shift + Ctrl für „Diktat lokal“ finden Sie jetzt unter Einstellungen › Diktat › Tastenkürzel. Dort können Sie es auch ausschalten.",
+   "en": "The hidden shortcut fn + Shift + Ctrl for Dictation (local) now shows up under Settings, Dictation, Shortcuts. You can also switch it off there.",
+   "status": "neu"
+  },
+  {
+   "key": "Datei wird vorbereitet ...",
+   "de": "Datei wird vorbereitet …",
+   "status": "neu"
+  },
+  {
+   "key": "Daten liegen über einen Verweis in %@. Damit sie lesbar bleiben, behält die Bereinigung den Ordner %@ mit dem Verweis und den Schlüssel im Schlüsselbund. Erst den Ordner %@ löschen, dann erneut bereinigen.",
+   "de": "Die Daten liegen über einen Verweis in %@. Damit sie lesbar bleiben, behält Tec2Text den Ordner %@ mit dem Verweis und den Schlüssel im Schlüsselbund. Bitte zuerst den Ordner %@ löschen, dann erneut bereinigen.",
+   "status": "neu"
+  },
+  {
+   "key": "Dein Format, dein Prompt.",
+   "de": "Ihr Format, Ihre Anweisung.",
+   "status": "ok"
+  },
+  {
+   "key": "Deine eigenen Modi mit einer Anweisung für das KI-Modell, etwa eine E-Mail oder Stichpunkte. Sie stehen im Menü neben den anderen Modi und lassen sich unter „Modus je App“ wählen.",
+   "de": "Eigene Modi formulieren Ihr Diktat nach Ihrer Anweisung um, zum Beispiel als E-Mail oder als Stichpunkte. Sie erscheinen im Menü bei den anderen Modi und lassen sich unter „Modus je App“ auswählen.",
+   "status": "neu"
+  },
+  {
+   "key": "Der API-Key wurde abgelehnt. Bitte in den Einstellungen prüfen.",
+   "de": "Der API-Key wurde abgelehnt. Bitte unter Einstellungen › Modelle prüfen.",
+   "status": "ok"
+  },
+  {
+   "key": "Der Assistent führt durch Mikrofon, Einfügen und Spracherkennung. Blitztext transkribiert direkt auf diesem Mac.",
+   "de": "Der Assistent hilft Ihnen beim Mikrofon, beim Einfügen und bei der Spracherkennung. Alles läuft auf diesem Mac.",
+   "status": "neu"
+  },
+  {
+   "key": "Der Download wurde abgelehnt (HTTP %lld). Bitte später noch einmal versuchen.",
+   "de": "Der Download wurde vom Server abgelehnt (HTTP %lld). Bitte später erneut versuchen.",
+   "status": "ok"
+  },
+  {
+   "key": "Der Key konnte nicht im Schlüsselbund gespeichert werden.",
+   "de": "Der API-Key konnte nicht im Schlüsselbund gespeichert werden.",
+   "status": "neu"
+  },
+  {
+   "key": "Der Modell-Anbieter hat die Anfrage abgelehnt.",
+   "de": "Der KI-Anbieter hat die Anfrage abgelehnt.",
+   "status": "ok"
+  },
+  {
+   "key": "Der Schlüssel für die lokalen Dateien ließ sich nicht aus dem Schlüsselbund löschen.",
+   "de": "Der Schlüssel für die lokalen Dateien konnte nicht aus dem Schlüsselbund gelöscht werden.",
+   "status": "neu"
+  },
+  {
+   "key": "Der Schlüsselbund gibt den Schlüssel nicht frei.",
+   "de": "Der Schlüsselbund gibt den Schlüssel gerade nicht frei.",
+   "status": "neu"
+  },
+  {
+   "key": "Der Text landet direkt am Cursor.",
+   "de": "Der Text erscheint direkt an der Cursor-Position.",
+   "status": "ok"
+  },
+  {
+   "key": "Der Tokenizer für Whisper fehlt und ließ sich nicht laden. Bitte mit Internetverbindung erneut versuchen.",
+   "de": "Ein Bestandteil von Whisper (Tokenizer) fehlt und konnte nicht geladen werden. Bitte mit Internetverbindung erneut versuchen.",
+   "status": "neu"
+  },
+  {
+   "key": "Der Ton des Macs ließ sich nicht auswerten, ausgewertet wird nur das Mikrofon. (%@)",
+   "de": "Der Ton des Macs konnte nicht ausgewertet werden, nur Ihr Mikrofon. (%@)",
+   "status": "ok"
+  },
+  {
+   "key": "Der Ton des Macs lässt sich nicht aufnehmen, es läuft nur das Mikrofon. (%@)",
+   "de": "Der Ton des Macs kann nicht aufgenommen werden, nur Ihr Mikrofon läuft. (%@)",
+   "status": "ok"
+  },
+  {
+   "key": "Der Zielordner /Applications ist auf diesem Mac nicht beschreibbar.",
+   "de": "In den Programme-Ordner darf auf diesem Mac nicht geschrieben werden.",
+   "status": "ok"
+  },
+  {
+   "key": "Der Zielordner /Applications ist nicht verfügbar.",
+   "de": "Der Programme-Ordner ist nicht verfügbar.",
+   "status": "ok"
+  },
+  {
+   "key": "Der wortgenaue Text liegt in der Zwischenablage.",
+   "de": "Der Wort-für-Wort-Text liegt in der Zwischenablage.",
+   "status": "ok"
+  },
+  {
+   "key": "Deutsch (Schweiz) schreibt ss statt ß, gliedert grosse Zahlen mit Apostroph (12’500), Beträge mit Punkt (CHF 23.50) und Anführungszeichen als «…», auch in den KI-Modi und Meeting-Zusammenfassungen. Schweizer Wörter wie Velo bleiben stehen. Automatisch folgt Region und Sprache von %@: In der Schweiz und in Liechtenstein gilt Deutsch (Schweiz), sonst Deutsch.",
+   "de": "Deutsch (Schweiz) schreibt ss statt ß, gliedert große Zahlen mit Apostroph (12’500), Beträge mit Punkt (CHF 23.50) und Anführungszeichen als «…», auch in den KI-Modi und Meeting-Zusammenfassungen. Schweizer Wörter wie Velo bleiben stehen. „Automatisch“ folgt Region und Sprache von %@: In der Schweiz und in Liechtenstein gilt Deutsch (Schweiz), sonst Deutsch.",
+   "status": "neu"
+  },
+  {
+   "key": "Die Adresse beginnt mit http:// und zeigt nicht auf dieses Gerät. Der API-Key würde unverschlüsselt gesendet. Bitte https:// verwenden oder den Key entfernen.",
+   "de": "Die Adresse beginnt mit http:// und führt zu einem anderen Gerät. Der API-Key würde unverschlüsselt gesendet. Bitte https:// verwenden oder den API-Key entfernen.",
+   "status": "neu"
+  },
+  {
+   "key": "Die Adresse des Modell-Anbieters ist ungültig.",
+   "de": "Die Adresse des KI-Anbieters ist ungültig.",
+   "status": "ok"
+  },
+  {
+   "key": "Die Antwort des Modells wurde zu lang.",
+   "de": "Die Antwort der KI war zu lang.",
+   "status": "ok"
+  },
+  {
+   "key": "Die Aufnahme ist gesichert, im Menü lässt sie sich neu transkribieren.",
+   "de": "Die Aufnahme ist gespeichert und lässt sich im Menü erneut umwandeln.",
+   "status": "ok"
+  },
+  {
+   "key": "Die Aufnahme kam leer an (%@ von %@ Sekunden). Bitte versuch es noch einmal und melde es über „Feedback senden“, wenn es bleibt.",
+   "de": "Die Aufnahme ist leer angekommen (%@ von %@ Sekunden). Bitte versuchen Sie es noch einmal. Tritt das öfter auf, melden Sie es über „Feedback senden“.",
+   "status": "ok"
+  },
+  {
+   "key": "Die Aufnahme ließ sich nicht starten. Darf Blitztext das Mikrofon nutzen?",
+   "de": "Die Aufnahme konnte nicht starten. Bitte prüfen Sie, ob Tec2Text das Mikrofon nutzen darf (Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon).",
+   "status": "ok"
+  },
+  {
+   "key": "Die Aufnahme ließ sich nicht starten: %@",
+   "de": "Die Aufnahme konnte nicht starten: %@",
+   "status": "ok"
+  },
+  {
+   "key": "Die Aufnahme wird nach der Auswertung gelöscht. Ein Meeting ohne Auswertung behält sie 30 Tage. Transkript und Zusammenfassung liegen verschlüsselt auf diesem Mac.",
+   "de": "Die Aufnahme wird nach der Auswertung gelöscht. Ohne Auswertung bleibt sie 30 Tage gespeichert. Transkript und Zusammenfassung liegen verschlüsselt auf diesem Mac.",
+   "status": "neu"
+  },
+  {
+   "key": "Die Aufnahme wurde unterbrochen, zum Beispiel weil das Mikrofon getrennt wurde. Ausgewertet wird, was bis dahin aufgenommen wurde.",
+   "de": "Die Aufnahme wurde unterbrochen, zum Beispiel weil das Mikrofon getrennt wurde. Ausgewertet wird alles bis zur Unterbrechung.",
+   "status": "ok"
+  },
+  {
+   "key": "Die Aufnahmeanzeige erscheint wieder zuverlässig, wenn der Mac aus dem Ruhezustand aufwacht, der Bildschirm wieder angeht oder du den Benutzer wechselst.",
+   "de": "Die Aufnahmeanzeige erscheint wieder zuverlässig, wenn der Mac aus dem Ruhezustand aufwacht, der Bildschirm wieder angeht oder Sie den Benutzer wechseln.",
+   "status": "neu"
+  },
+  {
+   "key": "Die Datei ließ sich nicht sichern.",
+   "de": "Die Datei konnte nicht gespeichert werden.",
+   "status": "neu"
+  },
+  {
+   "key": "Die Datei wird auf diesem Mac transkribiert und nicht verändert.",
+   "de": "Die Datei wird auf diesem Mac in Text umgewandelt. Sie selbst bleibt unverändert.",
+   "status": "ok"
+  },
+  {
+   "key": "Die Notizen sind zu lang für das Modell geworden.",
+   "de": "Die Notizen sind für die KI zu lang geworden.",
+   "status": "ok"
+  },
+  {
+   "key": "Die Stimmen ließen sich nicht erkennen. Beim ersten Meeting lädt Blitztext dafür ein Modell und braucht Internet. (%@)",
+   "de": "Die Personen konnten nicht unterschieden werden. Beim ersten Meeting lädt Tec2Text dafür einmal ein Modell und braucht Internet. (%@)",
+   "status": "ok"
+  },
+  {
+   "key": "Die Zuordnung hat sich geändert. „Neu erstellen“ bringt die Zusammenfassung und die To-dos auf den neuen Stand.",
+   "de": "Sie haben Abschnitte neu zugeordnet. Mit „Neu erstellen“ passen Sie Zusammenfassung und To-dos daran an.",
+   "status": "ok"
+  },
+  {
+   "key": "Die aktuelle App-Installation wurde nicht gefunden.",
+   "de": "Die laufende App wurde nicht gefunden.",
+   "status": "ok"
+  },
+  {
+   "key": "Die ersten Notizen kommen nach etwa zweieinhalb Minuten.",
+   "de": "Die ersten Notizen erscheinen nach etwa 2,5 Minuten.",
+   "status": "ok"
+  },
+  {
+   "key": "Die gesicherte Aufnahme lässt sich gerade nicht öffnen, der Schlüsselbund gibt den Schlüssel nicht frei. Später nochmal versuchen.",
+   "de": "Die gespeicherte Aufnahme kann gerade nicht geöffnet werden, weil der Schlüsselbund den Schlüssel nicht freigibt. Bitte später erneut versuchen.",
+   "status": "neu"
+  },
+  {
+   "key": "Die gewählte Sprache hilft dem Modell bei kurzen oder leisen Diktaten. Zum Diktieren in mehreren Sprachen „Automatisch erkennen“ wählen.",
+   "de": "Die gewählte Sprache hilft bei kurzen oder leisen Diktaten. Wenn Sie in mehreren Sprachen diktieren, wählen Sie „Automatisch erkennen“.",
+   "status": "neu"
+  },
+  {
+   "key": "Diese Kopie ist korrekt. Zusätzliche Kopien solltest du später entfernen.",
+   "de": "Diese Kopie ist richtig. Die anderen Kopien können Sie später löschen.",
+   "status": "ok"
+  },
+  {
+   "key": "Dieses Kürzel ist bereits von macOS oder einer anderen App belegt.",
+   "de": "Dieses Kürzel wird bereits von macOS oder einer anderen App verwendet.",
+   "status": "neu"
+  },
+  {
+   "key": "Diktate nehmen gerade mit „%@“ auf, das du nach der Wahl angeschlossen hast.",
+   "de": "Diktate nehmen gerade mit „%@“ auf, weil Sie es nach der Auswahl angeschlossen haben.",
+   "status": "neu"
+  },
+  {
+   "key": "Direktes Einfügen ist noch nicht freigegeben.",
+   "de": "Automatisches Einfügen ist noch nicht erlaubt.",
+   "status": "ok"
+  },
+  {
+   "key": "Download startet...",
+   "de": "Download startet …",
+   "status": "ok"
+  },
+  {
+   "key": "Drücken ...",
+   "de": "Drücken …",
+   "status": "neu"
+  },
+  {
+   "key": "Du kannst %@ später wieder laden.",
+   "de": "Sie können %@ später wieder laden.",
+   "status": "neu"
+  },
+  {
+   "key": "Du kannst das Menü schließen, die Aufnahme läuft weiter. Das Symbol in der Menüleiste zeigt sie an. Bitte den Mac nicht zuklappen.",
+   "de": "Sie können dieses Fenster schließen, die Aufnahme läuft weiter. Das Symbol in der Menüleiste zeigt sie an. Bitte den Mac nicht zuklappen.",
+   "status": "ok"
+  },
+  {
+   "key": "Eigene Modi starten nur mit einem eigenen Kürzel.",
+   "de": "Eigene Modi starten nur mit einem eigenen Tastenkürzel.",
+   "status": "neu"
+  },
+  {
+   "key": "Eigenes Kürzel rechts festlegen, z. B. ⌃⌥D oder F13. Es ersetzt das fn-Kürzel dieses Modus. Nötig für externe Tastaturen, dort funktioniert fn nicht. ⌃Space und ⌃⌥Space belegt macOS für die Eingabequelle.",
+   "de": "Rechts können Sie ein eigenes Kürzel festlegen, z. B. ⌃⌥D oder F13. Es ersetzt das fn-Kürzel dieses Modus. Nötig bei externen Tastaturen, denn dort funktioniert fn nicht. ⌃Leertaste und ⌃⌥Leertaste sind von macOS für die Eingabequelle belegt.",
+   "status": "ok"
+  },
+  {
+   "key": "Eigennamen automatisch korrigieren",
+   "de": "Ähnlich klingende Schreibweisen korrigieren",
+   "status": "ok"
+  },
+  {
+   "key": "Ein Abschnitt ließ sich nicht in die Notizen übernehmen. Im Transkript nach dem Meeting fehlt nichts.",
+   "de": "Ein Abschnitt fehlt in den Live-Notizen. Das vollständige Transkript nach dem Meeting ist davon nicht betroffen.",
+   "status": "ok"
+  },
+  {
+   "key": "Ein Call: Blitztext nimmt dein Mikrofon und den Ton des Macs auf.",
+   "de": "Für Online-Gespräche: Tec2Text nimmt Ihr Mikrofon und den Ton des Macs auf.",
+   "status": "neu"
+  },
+  {
+   "key": "Ein Gespräch vor Ort: Blitztext nimmt das Mikrofon auf.",
+   "de": "Für Gespräche vor Ort: Tec2Text nimmt das Mikrofon auf.",
+   "status": "neu"
+  },
+  {
+   "key": "Ein lokales KI-Modell lädst du in den Einstellungen unter Meeting. Ein Modell-Server läuft über Modelle, Eigene Adresse mit localhost.",
+   "de": "Die lokale KI laden Sie unter Einstellungen › Meeting. Einen KI-Server auf diesem Mac tragen Sie unter Modelle › Eigene Adresse mit localhost ein.",
+   "status": "neu"
+  },
+  {
+   "key": "Eine Ersetzung darf jetzt mehrere Zeilen haben, etwa ein Gruß mit Namen. Ein Klick auf eine Ersetzung öffnet sie zum Bearbeiten. Hast du früher „\\n“ hineingeschrieben, öffne die Ersetzung einmal und setz dort einen echten Zeilenumbruch.",
+   "de": "Eine Ersetzung kann jetzt mehrere Zeilen haben, etwa ein Gruß mit Namen. Ein Klick auf eine Ersetzung öffnet sie zum Bearbeiten. Haben Sie früher „\\n“ hineingeschrieben, öffnen Sie die Ersetzung einmal und setzen Sie dort einen echten Zeilenumbruch.",
+   "status": "neu"
+  },
+  {
+   "key": "Eine Modelldatei kam nicht so an wie erwartet (%@). Bitte erneut laden.",
+   "de": "Eine Modelldatei wurde nicht richtig geladen (%@). Bitte erneut laden.",
+   "status": "neu"
+  },
+  {
+   "key": "Eine kleine lila Anzeige bewegt sich mit deiner Stimme, solange Blitztext aufnimmt und schreibt. Ein Klick stoppt die Aufnahme oder öffnet das laufende Meeting. Ziehen verschiebt sie, ein Rechtsklick blendet sie für die laufende Aufnahme aus.",
+   "de": "Eine kleine Anzeige bewegt sich mit Ihrer Stimme, solange Tec2Text aufnimmt und den Text erstellt. Ein Klick beendet die Aufnahme oder öffnet das laufende Meeting. Sie können die Anzeige verschieben oder mit Rechtsklick für die laufende Aufnahme ausblenden.",
+   "en": "A small indicator moves with your voice while Tec2Text records and writes. A click stops the recording or opens the running meeting. Drag to move it, right-click to hide it for the current recording.",
+   "status": "neu"
+  },
+  {
+   "key": "Einfügen",
+   "de": "Am Cursor einfügen",
+   "status": "ok"
+  },
+  {
+   "key": "Einfügen braucht Bedienungshilfen",
+   "de": "Einfügen braucht die Freigabe „Bedienungshilfen“",
+   "status": "ok"
+  },
+  {
+   "key": "Einfügen braucht die Bedienungshilfen. Der Text liegt in der Zwischenablage.",
+   "de": "Der Text konnte nicht eingefügt werden, weil Tec2Text die Freigabe „Bedienungshilfen“ fehlt. Er liegt in der Zwischenablage: mit ⌘V einfügen.",
+   "status": "ok"
+  },
+  {
+   "key": "Einfügen klappt bei mir",
+   "de": "Einfügen funktioniert bei mir",
+   "status": "neu"
+  },
+  {
+   "key": "Einmal drücken zum Starten, nochmal oder Escape zum Stoppen",
+   "de": "Einmal drücken zum Starten, erneut drücken oder Escape zum Beenden",
+   "status": "ok"
+  },
+  {
+   "key": "Einmal kurz, dann geht es weiter wie gewohnt.",
+   "de": "Ein kurzer Überblick, dann geht es weiter wie gewohnt.",
+   "status": "ok"
+  },
+  {
+   "key": "Einstellungen, API-Keys und Modelle löschen",
+   "de": "Auch Einstellungen, API-Keys und Modelle löschen",
+   "status": "neu"
+  },
+  {
+   "key": "Emoji-Dichte",
+   "de": "Anzahl der Emojis",
+   "status": "ok"
+  },
+  {
+   "key": "Emojis werden eingefügt ...",
+   "de": "Emojis werden eingefügt …",
+   "status": "neu"
+  },
+  {
+   "key": "Empfohlen für deinen Mac",
+   "de": "Empfohlen für diesen Mac",
+   "status": "neu"
+  },
+  {
+   "key": "Enter sendet in vielen Apps die Eingabe ab, etwa im Chat oder in der Suche.",
+   "de": "Enter sendet in vielen Apps die Eingabe ab, zum Beispiel im Chat oder in der Suche.",
+   "status": "neu"
+  },
+  {
+   "key": "Entfernt auch den Anmeldestart. Blitztext beendet sich danach, dann die App aus /Applications löschen.",
+   "de": "Entfernt auch den automatischen Start. Tec2Text beendet sich danach. Löschen Sie dann die App aus dem Programme-Ordner.",
+   "status": "neu"
+  },
+  {
+   "key": "Entfernt auch den Anmeldestart. Danach Blitztext beenden und die App aus /Applications löschen.",
+   "de": "Entfernt außerdem den automatischen Start. Danach Tec2Text beenden und die App aus dem Programme-Ordner löschen.",
+   "status": "ok"
+  },
+  {
+   "key": "Ergebnisse bleiben %@ nur auf diesem Mac, verschlüsselt.",
+   "de": "Ergebnisse bleiben %@ gespeichert, verschlüsselt und nur auf diesem Mac.",
+   "status": "ok"
+  },
+  {
+   "key": "Erkennt die Sprache selbst oder nutzt die eingestellte: Deutsch, Englisch und 12 weitere Sprachen.",
+   "de": "Erkennt die Sprache automatisch oder nutzt die eingestellte: Deutsch, Englisch und 12 weitere Sprachen.",
+   "status": "neu"
+  },
+  {
+   "key": "Erkennt die Sprache selbst, rund 100 Sprachen.",
+   "de": "Erkennt die Sprache automatisch, rund 100 Sprachen.",
+   "status": "ok"
+  },
+  {
+   "key": "Erkennt die Sprache selbst: Deutsch, Englisch und 23 weitere europäische Sprachen.",
+   "de": "Erkennt die Sprache automatisch: Deutsch, Englisch und 23 weitere europäische Sprachen.",
+   "status": "ok"
+  },
+  {
+   "key": "Erlaube in den Optionen unter KI-Modi, dass Texte an %@ gehen.",
+   "de": "Bitte erlauben Sie in den Einstellungen unter KI-Modi, dass Texte an %@ gehen.",
+   "status": "ok"
+  },
+  {
+   "key": "Erlaubt. Das Mikrofon ist aber sehr leise eingestellt (%lld %%), in den Systemeinstellungen unter Ton, Eingang lauter stellen.",
+   "de": "Erlaubt. Das Mikrofon ist aber sehr leise eingestellt (%lld %%). Bitte unter Systemeinstellungen › Ton › Eingang lauter stellen.",
+   "status": "ok"
+  },
+  {
+   "key": "Erlaubt. Gerade ist aber kein Mikrofon da, bei zugeklapptem MacBook ein Headset anschließen.",
+   "de": "Erlaubt. Gerade ist aber kein Mikrofon verbunden. Bei zugeklapptem MacBook bitte ein Headset anschließen.",
+   "status": "ok"
+  },
+  {
+   "key": "Ersetzen ging hier nicht. Der wortgenaue Text liegt in der Zwischenablage.",
+   "de": "Ersetzen hat hier nicht funktioniert. Der Wort-für-Wort-Text liegt in der Zwischenablage.",
+   "status": "ok"
+  },
+  {
+   "key": "Ersetzen ging in dieser App nicht. Der wortgenaue Text liegt in der Zwischenablage.",
+   "de": "Ersetzen funktioniert in dieser App nicht. Der Wort-für-Wort-Text liegt in der Zwischenablage.",
+   "status": "ok"
+  },
+  {
+   "key": "Ersetzt den eben eingefügten Text durch dein wörtliches Diktat.",
+   "de": "Ersetzt den gerade eingefügten Text durch Ihr Diktat, Wort für Wort.",
+   "status": "ok"
+  },
+  {
+   "key": "Ersetzt durch dein eigenes Kürzel",
+   "de": "Ersetzt durch Ihr eigenes Kürzel",
+   "status": "ok"
+  },
+  {
+   "key": "Erst %@ laden, dann lassen sich andere Modelle entfernen.",
+   "de": "Bitte zuerst %@ laden, dann können Sie andere Modelle entfernen.",
+   "status": "neu"
+  },
+  {
+   "key": "Erst möglich, wenn das laufende Meeting fertig ist.",
+   "de": "Möglich, sobald das laufende Meeting fertig ist.",
+   "status": "neu"
+  },
+  {
+   "key": "Fasse zusammen ...",
+   "de": "Wird zusammengefasst …",
+   "status": "ok"
+  },
+  {
+   "key": "Fehler vom Modell-Anbieter (%lld).",
+   "de": "Fehler beim KI-Anbieter (%lld).",
+   "status": "neu"
+  },
+  {
+   "key": "Fehler vom Modell-Anbieter (%lld): %@",
+   "de": "Fehler beim KI-Anbieter (%lld): %@",
+   "status": "neu"
+  },
+  {
+   "key": "Frage für den Chat kopieren",
+   "de": "Einwilligungs-Frage für den Chat kopieren",
+   "status": "ok"
+  },
+  {
+   "key": "Frust rein. Entspannt raus.",
+   "de": "Sachlich statt emotional.",
+   "status": "ok"
+  },
+  {
+   "key": "Für Auto-Updates fehlen noch Feed-URL oder öffentlicher Sparkle-Key im Build.",
+   "de": "Automatische Updates sind in Tec2Text ausgeschaltet. Neue Versionen kommen von TecOneTwo.",
+   "en": "Automatic updates are switched off in Tec2Text. New versions come from TecOneTwo.",
+   "status": "neu"
+  },
+  {
+   "key": "Für Begriffe, die anders klingen, als sie geschrieben werden. Zum Beispiel wird aus „n acht n“ immer „n8n“. Geschrieben darf auch mehrere Zeilen haben, etwa für einen Gruß mit Namen.",
+   "de": "Für Begriffe, die man anders spricht als schreibt. Beispiel: Aus „n acht n“ wird immer „n8n“. Der geschriebene Text kann auch mehrere Zeilen haben, etwa für einen Gruß mit Namen.",
+   "status": "neu"
+  },
+  {
+   "key": "Für Menüs, Einstellungen und Meldungen. Was du diktierst, bleibt in deiner Sprache.",
+   "de": "Für Menüs, Einstellungen und Meldungen. Ihre Diktate bleiben in der Sprache, in der Sie sprechen.",
+   "status": "neu"
+  },
+  {
+   "key": "Für Team-Rollouts und saubere Updates sollte Blitztext nur aus /Applications laufen.",
+   "de": "Tec2Text sollte nur aus dem Programme-Ordner gestartet werden.",
+   "status": "ok"
+  },
+  {
+   "key": "Für die Zusammenfassung braucht Blitztext Apple Intelligence, ein lokales KI-Modell (Einstellungen, Meeting) oder einen Modell-Server auf diesem Mac (Eigene Adresse mit localhost). Meetings gehen nie an einen Anbieter im Internet.",
+   "de": "Für die Zusammenfassung braucht Tec2Text Apple Intelligence, die lokale KI (Einstellungen › Meeting) oder einen KI-Server auf diesem Mac (Eigene Adresse mit localhost). Meetings gehen nie an einen Anbieter im Internet.",
+   "status": "neu"
+  },
+  {
+   "key": "Für diesen Modus braucht Blitztext Apple Intelligence oder einen API-Key in den Einstellungen.",
+   "de": "Für diesen Modus braucht Tec2Text Apple Intelligence oder einen KI-Anbieter (Einstellungen › Modelle).",
+   "status": "neu"
+  },
+  {
+   "key": "Für stabile Login-Items und Updates nur diese Kopie weiterverwenden.",
+   "de": "Bitte nur diese Kopie weiterverwenden, damit der automatische Start zuverlässig funktioniert.",
+   "status": "ok"
+  },
+  {
+   "key": "Geht mit deinem gesprochenen Text an das KI-Modell. Ohne Anweisung bleibt der Text wortgenau.",
+   "de": "Diese Anweisung wird zusammen mit Ihrem Diktat an die KI geschickt. Ohne Anweisung bleibt der Text Wort für Wort.",
+   "status": "neu"
+  },
+  {
+   "key": "Gerät zuerst",
+   "de": "Zuerst auf diesem Mac",
+   "status": "ok"
+  },
+  {
+   "key": "Gesichert",
+   "de": "Gespeichert",
+   "status": "neu"
+  },
+  {
+   "key": "Gesprochen rein. Geschrieben raus.",
+   "de": "Gesprochen, sauber formuliert.",
+   "status": "ok"
+  },
+  {
+   "key": "Gilt für Diktate. Blitztext nimmt direkt von diesem Mikrofon auf, die Einstellung in macOS bleibt, wie sie ist. Ist es nicht verbunden oder schließt du danach ein neues Mikrofon an, das macOS als Eingang nimmt, nimmt Blitztext den macOS-Standard. Meetings nehmen immer mit dem macOS-Standard auf.",
+   "de": "Gilt für Diktate. Tec2Text nimmt direkt mit diesem Mikrofon auf, die Einstellung in macOS bleibt unverändert. Ist es nicht verbunden oder schließen Sie danach ein neues Mikrofon an, das macOS als Eingang wählt, nutzt Tec2Text den macOS-Standard. Meetings nehmen immer mit dem macOS-Standard auf.",
+   "status": "neu"
+  },
+  {
+   "key": "Hast du sechs oder mehr Modi, zeigt die Hauptseite die vier, die du am meisten nutzt. Die anderen findest du unter „Weitere Modi“.",
+   "de": "Haben Sie sechs oder mehr Modi, zeigt die Hauptseite die vier, die Sie am häufigsten nutzen. Die anderen finden Sie unter „Weitere Modi“.",
+   "status": "neu"
+  },
+  {
+   "key": "Ich würde dieses Meeting gern mit Blitztext aufnehmen und auf meinem Mac transkribieren und zusammenfassen lassen. Ton und Text bleiben auf meinem Mac, die Aufnahme wird nach der Auswertung gelöscht. Ist das für alle in Ordnung?",
+   "de": "Ich würde dieses Meeting gerne mit Tec2Text aufnehmen und auf meinem Mac in Text umwandeln und zusammenfassen lassen. Ton und Text bleiben auf meinem Mac, die Tonaufnahme wird danach gelöscht. Ist das für alle in Ordnung?",
+   "status": "ok"
+  },
+  {
+   "key": "Im Text steht kein Wörterbuch. Erwartet wird ein Begriff pro Zeile, Ersetzungen als „gesprochen -> geschrieben“.",
+   "de": "Im Text wurde kein Wörterbuch gefunden. Erwartet wird ein Begriff pro Zeile, Ersetzungen als „gesprochen -> geschrieben“.",
+   "status": "neu"
+  },
+  {
+   "key": "Immer Modell-Anbieter",
+   "de": "Immer KI-Anbieter",
+   "status": "ok"
+  },
+  {
+   "key": "Immer lokal auf diesem Mac. Die Sprache verlässt ihn nie.",
+   "de": "Immer auf diesem Mac. Ihre Sprachaufnahme verlässt ihn nie.",
+   "status": "ok"
+  },
+  {
+   "key": "In den Einstellungen unter „Einfügen & Verlauf“ einschalten.",
+   "de": "Einschalten unter Einstellungen › Diktat › Aufnahme & Einfügen.",
+   "status": "ok"
+  },
+  {
+   "key": "In den Systemeinstellungen bei Bedienungshilfen Blitztext einschalten. Danach geht es hier von selbst weiter.",
+   "de": "Bitte in den Systemeinstellungen unter „Bedienungshilfen“ Tec2Text einschalten. Danach geht es hier automatisch weiter.",
+   "status": "ok"
+  },
+  {
+   "key": "In den Systemeinstellungen ist das Mikrofon für Blitztext aus. Dort unter Datenschutz & Sicherheit > Mikrofon einschalten.",
+   "de": "Das Mikrofon ist für Tec2Text ausgeschaltet. Bitte unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon einschalten.",
+   "status": "ok"
+  },
+  {
+   "key": "In der Aufnahme wurde keine Sprache erkannt.",
+   "de": "In der Aufnahme war keine Sprache zu hören.",
+   "status": "ok"
+  },
+  {
+   "key": "In der Datei wurde keine Sprache erkannt.",
+   "de": "In der Datei war keine Sprache zu hören.",
+   "status": "ok"
+  },
+  {
+   "key": "In der Zwischenablage",
+   "de": "In die Zwischenablage kopiert",
+   "status": "ok"
+  },
+  {
+   "key": "Ist ein Modell geladen, nutzen Meetings es automatisch. Gemma 4 von Google, Lizenz Apache 2.0.",
+   "de": "Ist die lokale KI geladen, nutzen Meetings sie automatisch. Gemma 4 von Google, Lizenz Apache 2.0.",
+   "status": "neu"
+  },
+  {
+   "key": "Jetzt bereinigen",
+   "de": "Jetzt entfernen",
+   "status": "ok"
+  },
+  {
+   "key": "KI-Modi (Blitztext+, $%&!, :))",
+   "de": "KI-Modi (Diktat+, Sachlich, Mit Emojis)",
+   "en": "AI modes (Dictation+, Factual, With emojis)",
+   "status": "neu"
+  },
+  {
+   "key": "KI-Modi brauchen Apple Intelligence oder einen API-Key. Bis dahin diktiert Blitztext dort wortgenau.",
+   "de": "KI-Modi brauchen Apple Intelligence oder einen KI-Anbieter. Bis dahin diktiert Tec2Text dort Wort für Wort.",
+   "status": "ok"
+  },
+  {
+   "key": "KI-Modi sehen den Text am Cursor",
+   "de": "KI-Modi lesen den Text rund um den Cursor mit",
+   "status": "ok"
+  },
+  {
+   "key": "Kein Modell-Anbieter eingerichtet. Bitte in den Einstellungen einen API-Key hinterlegen.",
+   "de": "Kein KI-Anbieter eingerichtet. Bitte unter Einstellungen › Modelle einen API-Key eintragen.",
+   "status": "ok"
+  },
+  {
+   "key": "Keine Antwort vom Modell-Anbieter erhalten. Bitte nochmal versuchen.",
+   "de": "Keine Antwort vom KI-Anbieter erhalten. Bitte erneut versuchen.",
+   "status": "ok"
+  },
+  {
+   "key": "Keine Aufnahme erkannt.",
+   "de": "Keine Aufnahme angekommen.",
+   "status": "ok"
+  },
+  {
+   "key": "Keiner, nur auf diesem Mac",
+   "de": "Keiner (nur auf diesem Mac)",
+   "status": "ok"
+  },
+  {
+   "key": "Key erstellen",
+   "de": "Key beim Anbieter erstellen",
+   "status": "ok"
+  },
+  {
+   "key": "Klappt bei mir",
+   "de": "Funktioniert bei mir",
+   "status": "neu"
+  },
+  {
+   "key": "Klappt nicht?",
+   "de": "Funktioniert es nicht?",
+   "status": "neu"
+  },
+  {
+   "key": "Kleinigkeiten",
+   "de": "Kleine Verbesserungen",
+   "status": "neu"
+  },
+  {
+   "key": "Klick auf den Namen, wenn jemand spricht. Danach tragen die erkannten Stimmen diese Namen. Geht auch mit Rechtsklick auf die lila Anzeige.",
+   "de": "Klicken Sie auf den Namen, wenn jemand spricht. Danach tragen die erkannten Stimmen diese Namen. Das geht auch mit Rechtsklick auf die Aufnahmeanzeige.",
+   "en": "Click the name when someone speaks. The recognized voices then get these names. Also works with a right-click on the recording indicator.",
+   "status": "neu"
+  },
+  {
+   "key": "Klicken stoppt die Aufnahme. Ziehen verschiebt die Anzeige; Rechtsklick blendet sie für dieses Diktat aus.",
+   "de": "Klicken beendet die Aufnahme. Ziehen verschiebt die Anzeige, Rechtsklick blendet sie für dieses Diktat aus.",
+   "status": "ok"
+  },
+  {
+   "key": "Kontext",
+   "de": "Wofür Sie schreiben",
+   "status": "ok"
+  },
+  {
+   "key": "Kopiert, im Chat einfügen",
+   "de": "Kopiert – jetzt im Chat einfügen",
+   "status": "ok"
+  },
+  {
+   "key": "Korrigiert ähnlich klingende Schreibweisen auf deine Eigennamen, z. B. „Black Boat“ zu „Blackboat“. Echte Wörter bleiben unverändert.",
+   "de": "Korrigiert ähnlich klingende Schreibweisen zu Ihren Eigennamen, z. B. „Tec Two Text“ zu „Tec2Text“. Echte Wörter bleiben unverändert.",
+   "status": "ok"
+  },
+  {
+   "key": "Kurze Kürzel wie „gs“ erkennt die Spracherkennung schlecht. Nimm lieber ein echtes Wort, etwa „Grußformel“.",
+   "de": "Kurze Kürzel wie „gs“ werden schlecht erkannt. Nehmen Sie lieber ein echtes Wort, zum Beispiel „Grußformel“.",
+   "status": "neu"
+  },
+  {
+   "key": "Lade einmal ein Modell für die Spracherkennung, sonst kann Blitztext nicht transkribieren.",
+   "de": "Bitte laden Sie einmal die Spracherkennung, sonst kann Tec2Text keine Sprache in Text umwandeln.",
+   "status": "neu"
+  },
+  {
+   "key": "Lange Diktate und Audiodateien bekommen nach etwa vier Sätzen einen Absatz. Wörter und Satzzeichen bleiben, wie sie sind.",
+   "de": "Lange Diktate und Audiodateien erhalten etwa alle vier Sätze einen Absatz. Wörter und Satzzeichen bleiben unverändert.",
+   "status": "ok"
+  },
+  {
+   "key": "Leer lassen, um wieder Datum und Uhrzeit zu zeigen.",
+   "de": "Leer lassen, um wieder Datum und Uhrzeit anzuzeigen.",
+   "status": "neu"
+  },
+  {
+   "key": "Lege Blitztext zuerst in den Ordner Programme",
+   "de": "Bitte legen Sie Tec2Text zuerst in den Programme-Ordner",
+   "status": "ok"
+  },
+  {
+   "key": "Legt eine fertige Anweisung als eigenen Modus an. Danach kannst du sie anpassen.",
+   "de": "Legt eine fertige Vorlage als eigenen Modus an. Sie können sie danach anpassen.",
+   "status": "ok"
+  },
+  {
+   "key": "Live-Notizen gerade nicht möglich: %@",
+   "de": "Live-Notizen sind gerade nicht möglich: %@",
+   "status": "ok"
+  },
+  {
+   "key": "Lokal auf diesem Mac, ohne Internet.",
+   "de": "Auf diesem Mac, ohne Internet.",
+   "status": "ok"
+  },
+  {
+   "key": "Lokales KI-Modell für Meetings",
+   "de": "Lokale KI für Meetings",
+   "status": "neu"
+  },
+  {
+   "key": "Lokales Modell",
+   "de": "Modell",
+   "status": "ok"
+  },
+  {
+   "key": "Lokales Modell wird geladen.",
+   "de": "Lokale Spracherkennung wird geladen.",
+   "status": "ok"
+  },
+  {
+   "key": "Los geht's",
+   "de": "Los geht’s",
+   "status": "ok"
+  },
+  {
+   "key": "Lädt ...",
+   "de": "Lädt …",
+   "status": "neu"
+  },
+  {
+   "key": "Läuft weiter, auch wenn das Menü zu ist.",
+   "de": "Läuft weiter, auch wenn das Menü geschlossen ist.",
+   "status": "neu"
+  },
+  {
+   "key": "Läuft über deinen Modell-Anbieter (%@).",
+   "de": "Läuft über Ihren KI-Anbieter (%@).",
+   "status": "ok"
+  },
+  {
+   "key": "Meeting als Markdown sichern",
+   "de": "Meeting als Markdown speichern",
+   "status": "neu"
+  },
+  {
+   "key": "Meeting läuft. Klicken öffnet die Meeting-Seite.",
+   "de": "Meeting läuft. Klicken öffnet das Meeting-Fenster.",
+   "status": "ok"
+  },
+  {
+   "key": "Meeting wird aufgenommen. Klicken öffnet die Meeting-Seite.",
+   "de": "Meeting wird aufgenommen. Klicken öffnet das Meeting-Fenster.",
+   "status": "ok"
+  },
+  {
+   "key": "Meeting-Auswertung fehlgeschlagen",
+   "de": "Meeting konnte nicht ausgewertet werden",
+   "status": "ok"
+  },
+  {
+   "key": "Meetings laufen immer mit Parakeet, auch wenn du für Diktate ein anderes Modell nutzt. Bitte Parakeet in den Einstellungen unter Modelle wählen und laden.",
+   "de": "Meetings laufen immer mit Parakeet, auch wenn Sie für Diktate ein anderes Modell nutzen. Bitte Parakeet unter Einstellungen › Modelle wählen und laden.",
+   "status": "neu"
+  },
+  {
+   "key": "Meetings nehmen immer %@: Nur dieses Modell liefert die Zeit jedes Wortes, damit Blitztext die Personen trennen kann.",
+   "de": "Meetings nutzen immer %@: Nur dieses Modell liefert die Zeit jedes Wortes, damit Tec2Text die Personen unterscheiden kann.",
+   "status": "neu"
+  },
+  {
+   "key": "Mehrere Personen? Als Meeting auswerten ...",
+   "de": "Mehrere Personen? Als Meeting auswerten …",
+   "status": "neu"
+  },
+  {
+   "key": "Mikrofon sehr leise eingestellt (%lld %%)",
+   "de": "Mikrofon ist sehr leise eingestellt (%lld %%)",
+   "status": "ok"
+  },
+  {
+   "key": "Mit einem eigenen API-Key in den Einstellungen geht es über einen Modell-Anbieter.",
+   "de": "Mit einem API-Key in den Einstellungen funktioniert es über einen KI-Anbieter.",
+   "status": "neu"
+  },
+  {
+   "key": "Mit „%@“ in den Einstellungen übernimmt dein Modell-Anbieter.",
+   "de": "Mit „%@“ in den Einstellungen übernimmt Ihr KI-Anbieter.",
+   "status": "neu"
+  },
+  {
+   "key": "Modell",
+   "de": "Spracherkennungsmodell",
+   "status": "ok"
+  },
+  {
+   "key": "Modell wird geladen ...",
+   "de": "Spracherkennung wird geladen …",
+   "status": "ok"
+  },
+  {
+   "key": "Modell wird geladen...",
+   "de": "Modell wird geladen …",
+   "status": "ok"
+  },
+  {
+   "key": "Modell-Anbieter",
+   "de": "KI-Anbieter",
+   "status": "ok"
+  },
+  {
+   "key": "Nach /Applications bewegen",
+   "de": "Verschieben",
+   "status": "ok"
+  },
+  {
+   "key": "Nach /Applications verschieben",
+   "de": "In den Programme-Ordner verschieben",
+   "status": "ok"
+  },
+  {
+   "key": "Nach Updates kann macOS die Freigabe neu verlangen.",
+   "de": "Nach Updates verlangt macOS die Freigabe manchmal neu.",
+   "status": "ok"
+  },
+  {
+   "key": "Nano bekommt neu exportierte Modelldateien. Mit den alten kam auf manchen Macs nur Unsinn heraus. Hast du Nano geladen, tauscht Blitztext die Dateien im Hintergrund aus, ohne Datenlimit und mit nur etwa 1,5 MB Download.",
+   "de": "Nano bekommt neue Modelldateien. Mit den alten kam auf manchen Macs nur Unsinn heraus. Haben Sie Nano geladen, tauscht Tec2Text die Dateien im Hintergrund aus, nur ohne Datenlimit und mit etwa 1,5 MB Download.",
+   "status": "neu"
+  },
+  {
+   "key": "Neu und noch in Erprobung. Rückmeldungen gern über „Feedback senden“.",
+   "de": "Neu und noch in Erprobung. Rückmeldungen gerne über „Feedback senden“.",
+   "status": "ok"
+  },
+  {
+   "key": "Neue Versionen gibt es auf der Releases-Seite.",
+   "de": "Updates für Tec2Text kommen von TecOneTwo. Bitte nicht die Original-Version installieren, sonst fehlen die Tec2Text-Funktionen.",
+   "status": "ok"
+  },
+  {
+   "key": "Nicht alles konnte bereinigt werden:\n%@",
+   "de": "Nicht alles konnte entfernt werden:\n%@",
+   "status": "ok"
+  },
+  {
+   "key": "Nicht eingefügt, der Text liegt in der Zwischenablage",
+   "de": "Nicht eingefügt. Der Text liegt in der Zwischenablage.",
+   "status": "ok"
+  },
+  {
+   "key": "Nimmt das ganze Wörterbuch als Text mit, zum Beispiel auf das iPhone. Eine Zeile pro Eintrag, Ersetzungen als „gesprochen -> geschrieben“. Beim Einfügen kommt nur Neues dazu, nichts wird ersetzt oder gelöscht.",
+   "de": "Kopiert das ganze Wörterbuch als Text, zum Beispiel für einen anderen Mac. Eine Zeile pro Eintrag, Ersetzungen als „gesprochen -> geschrieben“. Beim Einfügen kommt nur Neues dazu, nichts wird ersetzt oder gelöscht.",
+   "status": "neu"
+  },
+  {
+   "key": "Nimmt dein Mikrofon (Ich) und den Ton des Macs (die anderen) auf, zum Beispiel aus Teams, Zoom oder Meet. Mit Kopfhörern wird das Transkript am saubersten.",
+   "de": "Nimmt Ihr Mikrofon („Ich“) und den Ton des Macs (die anderen Teilnehmenden) auf, zum Beispiel aus Teams, Zoom oder Meet. Mit Kopfhörern wird das Transkript am saubersten.",
+   "status": "neu"
+  },
+  {
+   "key": "Noch in den Systemeinstellungen freigeben.",
+   "de": "Bitte noch in den Systemeinstellungen erlauben (Allgemein › Anmeldeobjekte).",
+   "status": "ok"
+  },
+  {
+   "key": "Noch nicht ausgewertet, klicken zum Auswerten",
+   "de": "Noch nicht ausgewertet – zum Auswerten klicken",
+   "status": "ok"
+  },
+  {
+   "key": "Noch nicht installiert. Unter Modelle, Spracherkennung laden.",
+   "de": "Noch nicht installiert. Bitte unter Modelle › Spracherkennung laden.",
+   "status": "ok"
+  },
+  {
+   "key": "Noch nichts aufgeschrieben. Die ersten Notizen kommen nach etwa zweieinhalb Minuten.",
+   "de": "Noch keine Notizen. Die ersten erscheinen nach etwa 2,5 Minuten.",
+   "status": "ok"
+  },
+  {
+   "key": "Nochmal versuchen",
+   "de": "Erneut versuchen",
+   "status": "ok"
+  },
+  {
+   "key": "Nur auf diesem Mac und verschlüsselt. Aus löscht den Verlauf sofort.",
+   "de": "Nur auf diesem Mac und verschlüsselt. „Aus“ löscht den Verlauf sofort.",
+   "status": "ok"
+  },
+  {
+   "key": "Nur auf diesem Mac, %@.",
+   "de": "Nur auf diesem Mac, %@ lang gespeichert.",
+   "status": "ok"
+  },
+  {
+   "key": "Ohne Anweisung: wortgenau",
+   "de": "Ohne Anweisung: Text bleibt Wort für Wort",
+   "status": "ok"
+  },
+  {
+   "key": "Ohne Anweisung: wortgenau.",
+   "de": "Ohne Anweisung: Text bleibt Wort für Wort.",
+   "status": "ok"
+  },
+  {
+   "key": "Ohne Apple Intelligence brauchen Blitztext+, $%&! und :) einen eigenen API-Key.",
+   "de": "Ohne Apple Intelligence brauchen Diktat+, Sachlich und Mit Emojis einen KI-Anbieter mit API-Key.",
+   "en": "Without Apple Intelligence, Dictation+, Factual and With emojis need your own API key.",
+   "status": "neu"
+  },
+  {
+   "key": "Ohne eigenes Kürzel startet der Modus über das Menü oder „Modus je App“.",
+   "de": "Ohne eigenes Kürzel starten Sie den Modus über das Menü oder über „Modus je App“.",
+   "status": "ok"
+  },
+  {
+   "key": "Online-Meeting, Live-Notizen und Zusammenfassung wählst du beim Start eines Meetings. Blitztext merkt sich die letzte Wahl.",
+   "de": "Online-Meeting, Live-Notizen und Zusammenfassung wählen Sie beim Start eines Meetings. Tec2Text merkt sich die letzte Auswahl.",
+   "status": "neu"
+  },
+  {
+   "key": "Optional. Fasst Meetings auf diesem Mac genauer zusammen als Apple Intelligence, vor allem lange. Der Text verlässt den Mac nicht. Das Modell wird einmal heruntergeladen und belegt nur während der Zusammenfassung Arbeitsspeicher.",
+   "de": "Optional. Fasst Meetings auf diesem Mac genauer zusammen als Apple Intelligence, besonders lange Meetings. Der Text verlässt den Mac nicht. Die KI wird einmal heruntergeladen und belegt nur während des Zusammenfassens Arbeitsspeicher.",
+   "status": "ok"
+  },
+  {
+   "key": "Optional. Mit Apple Intelligence laufen die KI-Modi auf diesem Mac. Ein eigener API-Key hilft, wenn Apple Intelligence fehlt oder mehr Qualität gefragt ist.",
+   "de": "Für das Diktat Wort für Wort nicht nötig. Mit Apple Intelligence laufen auch die KI-Modi kostenlos auf diesem Mac. Ein eigener KI-Anbieter mit API-Key hilft, wenn Apple Intelligence fehlt oder Sie bessere Ergebnisse möchten.",
+   "status": "neu",
+   "en": "Not needed for word-for-word dictation. With Apple Intelligence, the AI modes also run on this Mac for free. Your own provider with an API key helps when Apple Intelligence is missing or you want better results."
+  },
+  {
+   "key": "Original-Transkript",
+   "de": "Wort für Wort",
+   "status": "ok"
+  },
+  {
+   "key": "Passt zu diesem Mac",
+   "de": "Empfohlen für diesen Mac",
+   "status": "ok"
+  },
+  {
+   "key": "Pausiert, nichts wird aufgenommen",
+   "de": "Pausiert – es wird nichts aufgenommen",
+   "status": "ok"
+  },
+  {
+   "key": "Personen: Klicken zum Umbenennen",
+   "de": "Personen – zum Umbenennen anklicken",
+   "status": "ok"
+  },
+  {
+   "key": "Podcast, Musik oder Video sind stumm, solange Blitztext aufnimmt, und danach sofort wieder zu hören. Pausieren kann Blitztext sie nicht, weil macOS Apps nicht verrät, was gerade läuft.",
+   "de": "Musik, Podcasts oder Videos sind während der Aufnahme stumm und danach sofort wieder hörbar. Sie laufen dabei weiter – anhalten kann Tec2Text sie nicht.",
+   "status": "ok"
+  },
+  {
+   "key": "Releases-Seite öffnen",
+   "de": "Original-Releases ansehen",
+   "status": "ok"
+  },
+  {
+   "key": "Return macht eine neue Zeile, ⌘Return sichert.",
+   "de": "Return macht eine neue Zeile, ⌘Return speichert.",
+   "status": "neu"
+  },
+  {
+   "key": "Richtwerte aus einer Messung von Blitztext auf einem Mac mit M5, nicht auf diesem Mac gemessen.",
+   "de": "Richtwerte aus einer Messung des Blitztext-Projekts auf einem Mac mit M5, nicht auf diesem Mac gemessen.",
+   "en": "Approximate values from a measurement by the Blitztext project on a Mac with M5, not measured on this Mac.",
+   "status": "neu"
+  },
+  {
+   "key": "Schreibt",
+   "de": "Wird erstellt",
+   "status": "ok"
+  },
+  {
+   "key": "Setzt Leerzeichen und Groß- und Kleinschreibung passend zum Text davor und danach, am Ende eines mehrzeiligen Textfelds auch ein Leerzeichen zum Weiterschreiben. Blitztext liest dazu das Textfeld über die Bedienungshilfen, Passwortfelder nie.",
+   "de": "Setzt Leerzeichen und Groß-/Kleinschreibung passend zum Text vor und nach dem Cursor, am Ende eines mehrzeiligen Textfelds auch ein Leerzeichen zum Weiterschreiben. Tec2Text liest dazu das Textfeld über die Bedienungshilfen, Passwortfelder nie.",
+   "status": "neu"
+  },
+  {
+   "key": "Setzt die Freigabe zurück, danach in den Systemeinstellungen neu einschalten.",
+   "de": "Setzt die Freigabe zurück. Danach Tec2Text in den Systemeinstellungen erneut einschalten.",
+   "status": "ok"
+  },
+  {
+   "key": "Sichern",
+   "de": "Speichern",
+   "status": "ok"
+  },
+  {
+   "key": "So geht es von vorn:",
+   "de": "So beginnen Sie von vorn:",
+   "status": "neu"
+  },
+  {
+   "key": "So kommt kein Text an.",
+   "de": "So kann kein Text eingefügt werden.",
+   "status": "neu"
+  },
+  {
+   "key": "So kommt kein Text an. Blitztext in den Systemeinstellungen entfernen und mit „%@“ neu hinzufügen, nicht mit „%@“.",
+   "de": "So kann kein Text eingefügt werden. Bitte Tec2Text in den Systemeinstellungen entfernen und mit „%@“ neu hinzufügen, nicht mit „%@“.",
+   "status": "neu"
+  },
+  {
+   "key": "So startet Blitztext zuverlässig mit dem Mac und bekommt Updates.",
+   "de": "Dann startet Tec2Text zuverlässig mit dem Mac und aktualisiert sich selbst.",
+   "status": "neu"
+  },
+  {
+   "key": "So startet Blitztext zuverlässig mit dem Mac, und die Freigaben bleiben erhalten.",
+   "de": "Dann startet Tec2Text zuverlässig mit dem Mac, und die Freigaben bleiben erhalten.",
+   "status": "ok"
+  },
+  {
+   "key": "Sprache bleibt auf diesem Mac, KI-Modi über %@.",
+   "de": "Sprache bleibt auf diesem Mac, KI-Modi laufen über %@.",
+   "status": "ok"
+  },
+  {
+   "key": "Sprache bleibt auf diesem Mac. KI-Modi brauchen Apple Intelligence oder einen API-Key.",
+   "de": "Sprache bleibt auf diesem Mac. Für KI-Modi braucht es Apple Intelligence oder einen KI-Anbieter.",
+   "status": "ok"
+  },
+  {
+   "key": "Sprache rein. Text raus.",
+   "de": "Sprechen. Text erscheint.",
+   "status": "ok"
+  },
+  {
+   "key": "Spracherkennung wird vorbereitet. Nach einem macOS-Update dauert das einmalig einige Minuten, bitte Blitztext nicht beenden.",
+   "de": "Die Spracherkennung wird vorbereitet. Nach einem macOS-Update dauert das einmalig einige Minuten. Bitte Tec2Text nicht beenden.",
+   "status": "neu"
+  },
+  {
+   "key": "Sprachmemo oder WhatsApp-Sprachnachricht transkribieren. Du kannst Dateien auch auf das Blitztext-Symbol im Finder ziehen. Aufnahmen mit mehreren Personen wertet „Meetings“ aus.",
+   "de": "Sprachmemo oder WhatsApp-Sprachnachricht in Text umwandeln. Sie können Dateien auch im Finder auf das Tec2Text-Symbol ziehen. Aufnahmen mit mehreren Personen werten Sie unter „Meetings“ aus.",
+   "status": "neu"
+  },
+  {
+   "key": "Sprachmemo, WhatsApp-Sprachnachricht oder andere Audiodatei wählen",
+   "de": "Sprachmemo, WhatsApp-Sprachnachricht oder eine andere Audiodatei auswählen",
+   "status": "ok"
+  },
+  {
+   "key": "Standard-Kürzel, nur auf Apple-Tastaturen",
+   "de": "Standard-Kürzel, nur auf Apple-Tastaturen mit fn-Taste",
+   "status": "ok"
+  },
+  {
+   "key": "Steckst du ein Mikrofon ein und macOS nimmt es als Standard, diktiert Blitztext damit, bis du es wieder trennst. Ein USB-Mikrofon an einem anderen Anschluss erkennt Blitztext wieder.",
+   "de": "Stecken Sie ein Mikrofon ein und macOS nimmt es als Standard, diktiert Tec2Text damit, bis Sie es wieder trennen. Ein USB-Mikrofon an einem anderen Anschluss erkennt Tec2Text wieder.",
+   "status": "neu"
+  },
+  {
+   "key": "Steht schon auf an?",
+   "de": "Tec2Text ist dort schon eingeschaltet?",
+   "status": "ok"
+  },
+  {
+   "key": "Stimmen werden erkannt ...",
+   "de": "Personen werden erkannt …",
+   "status": "ok"
+  },
+  {
+   "key": "Tasten halten zum Aufnehmen, loslassen zum Stoppen",
+   "de": "Tasten halten zum Aufnehmen, loslassen zum Beenden",
+   "status": "ok"
+  },
+  {
+   "key": "Tastenkombination mit ⌃, ⌥ oder ⌘ drücken (fn geht nicht), Escape bricht ab.",
+   "de": "Tastenkombination mit ⌃, ⌥ oder ⌘ drücken (fn funktioniert nicht). Escape bricht ab.",
+   "status": "ok"
+  },
+  {
+   "key": "Text rein. Emojis dazu.",
+   "de": "Text mit passenden Emojis.",
+   "status": "ok"
+  },
+  {
+   "key": "Text wird verbessert ...",
+   "de": "Text wird verbessert …",
+   "status": "neu"
+  },
+  {
+   "key": "Ton aus während der Aufnahme",
+   "de": "Andere Töne während der Aufnahme stumm schalten",
+   "status": "ok"
+  },
+  {
+   "key": "Ton des Macs wird transkribiert ...",
+   "de": "Ton des Macs wird in Text umgewandelt …",
+   "status": "ok"
+  },
+  {
+   "key": "Transkribieren",
+   "de": "Umwandeln",
+   "status": "ok"
+  },
+  {
+   "key": "Transkript: Name anklicken zum Zuordnen",
+   "de": "Transkript – Namen anklicken zum Zuordnen",
+   "status": "ok"
+  },
+  {
+   "key": "Umformulieren läuft über den Modell-Anbieter unten.",
+   "de": "Die KI-Modi laufen über den KI-Anbieter unten.",
+   "status": "ok"
+  },
+  {
+   "key": "Umschreiben als ...",
+   "de": "Umschreiben als …",
+   "status": "neu"
+  },
+  {
+   "key": "Unter Einstellungen, Modelle siehst du jedes geladene Modell für die Spracherkennung mit seiner Größe. Whisper und Cohere Nano kannst du dort entfernen, Parakeet bleibt.",
+   "de": "Unter Einstellungen › Modelle sehen Sie jedes geladene Modell für die Spracherkennung mit seiner Größe. Whisper und Cohere Nano können Sie dort entfernen, Parakeet bleibt.",
+   "status": "neu"
+  },
+  {
+   "key": "Verschiebe Blitztext einmal nach /Applications, damit Anmeldestart und spätere Updates sauber bleiben.",
+   "de": "Verschieben Sie Tec2Text einmal in den Programme-Ordner, damit der automatische Start zuverlässig funktioniert.",
+   "status": "ok"
+  },
+  {
+   "key": "Vom Ton des Macs kam nichts an. Fehlt die Freigabe unter Datenschutz & Sicherheit > Bildschirm- und Systemaudioaufnahme? Ausgewertet wird nur das Mikrofon.",
+   "de": "Vom Ton des Macs kam nichts an. Bitte erlauben Sie Tec2Text unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- und Systemaudioaufnahme. Ausgewertet wird nur Ihr Mikrofon.",
+   "status": "ok"
+  },
+  {
+   "key": "Was du vorher kopiert hattest, ist nach dem Einfügen wieder da.",
+   "de": "Was Sie vorher kopiert hatten, ist nach dem Einfügen wieder in der Zwischenablage.",
+   "status": "ok"
+  },
+  {
+   "key": "Websites erkennt Blitztext in Safari, Chrome, Edge, Brave, Arc und Firefox. Eine Website-Regel gilt vor der Regel für den Browser.",
+   "de": "Websites erkennt Tec2Text in Safari, Chrome, Edge, Brave, Arc und Firefox. Eine Regel für eine Website hat Vorrang vor der Regel für den Browser.",
+   "status": "ok"
+  },
+  {
+   "key": "Whisper Small gibt es nicht mehr. Blitztext erkennt jetzt mit Parakeet Ultra, genauer und schneller.",
+   "de": "Whisper Small gibt es nicht mehr. Tec2Text nutzt jetzt Parakeet Ultra, das ist genauer und schneller.",
+   "status": "neu"
+  },
+  {
+   "key": "Wird genutzt",
+   "de": "Aktiv",
+   "status": "ok"
+  },
+  {
+   "key": "Wird transkribiert ...",
+   "de": "Wird in Text umgewandelt …",
+   "status": "ok"
+  },
+  {
+   "key": "Wird transkribiert …",
+   "de": "Wird in Text umgewandelt …",
+   "status": "ok"
+  },
+  {
+   "key": "Wird umformuliert ...",
+   "de": "Wird sachlich formuliert …",
+   "status": "ok"
+  },
+  {
+   "key": "Wird umgewandelt ...",
+   "de": "Datei wird vorbereitet …",
+   "status": "ok"
+  },
+  {
+   "key": "Wird zusammengefasst (%@, lokal) ...",
+   "de": "Wird zusammengefasst (%@, auf diesem Mac) …",
+   "status": "ok"
+  },
+  {
+   "key": "Wird zusammengefasst ...",
+   "de": "Wird zusammengefasst …",
+   "status": "neu"
+  },
+  {
+   "key": "Wortgenau statt %@",
+   "de": "Wort für Wort statt %@",
+   "status": "ok"
+  },
+  {
+   "key": "Während Blitztext transkribiert, lässt sich kein Modell entfernen.",
+   "de": "Während Tec2Text Sprache in Text umwandelt, kann kein Modell entfernt werden.",
+   "status": "neu"
+  },
+  {
+   "key": "Während ein Meeting läuft, markierst du, wer spricht: auf der Meeting-Seite oder mit einem Rechtsklick auf die Aufnahmeanzeige. Die Namen stehen danach im Transkript und in der Zusammenfassung.",
+   "de": "Während eines Meetings können Sie markieren, wer spricht: auf der Meeting-Seite oder mit einem Rechtsklick auf die Aufnahmeanzeige. Die Namen stehen danach im Transkript und in der Zusammenfassung.",
+   "status": "neu"
+  },
+  {
+   "key": "Während ein Modell geladen wird, lässt sich keines entfernen.",
+   "de": "Während ein Modell geladen wird, kann keines entfernt werden.",
+   "status": "neu"
+  },
+  {
+   "key": "Ziehen verschiebt die Anzeige. Rechtsklick bietet Ausblenden und Position zurücksetzen, im Meeting auch, wer gerade spricht.",
+   "de": "Ziehen verschiebt die Anzeige. Mit Rechtsklick können Sie sie ausblenden oder die Position zurücksetzen, im Meeting auch markieren, wer gerade spricht.",
+   "status": "neu"
+  },
+  {
+   "key": "Zu wenig Speicherplatz: Das Modell braucht %@, frei sind %@.",
+   "de": "Zu wenig freier Speicherplatz: Benötigt werden %@, frei sind %@.",
+   "status": "ok"
+  },
+  {
+   "key": "Zuerst in den Einstellungen ein Modell für die Spracherkennung laden.",
+   "de": "Bitte zuerst unter Einstellungen › Modelle die Spracherkennung laden.",
+   "status": "neu"
+  },
+  {
+   "key": "Zurücksetzen hat nicht geklappt. In Bedienungshilfen Blitztext mit „−“ entfernen und neu hinzufügen.",
+   "de": "Zurücksetzen hat nicht funktioniert. Bitte in den Bedienungshilfen Tec2Text markieren, mit „−“ entfernen und neu hinzufügen.",
+   "status": "ok"
+  },
+  {
+   "key": "Zurücksetzen hat nicht geklappt. In den Bedienungshilfen Blitztext mit „−“ entfernen und neu hinzufügen.",
+   "de": "Zurücksetzen hat nicht funktioniert. Bitte in den Bedienungshilfen Tec2Text markieren, mit „−“ entfernen und neu hinzufügen.",
+   "status": "ok"
+  },
+  {
+   "key": "Zusammenfassung fehlgeschlagen: %@",
+   "de": "Zusammenfassung nicht möglich: %@",
+   "status": "ok"
+  },
+  {
+   "key": "Zwischenablage",
+   "de": "In Zwischenablage",
+   "status": "ok"
+  },
+  {
+   "key": "Zwischenablage danach wiederherstellen",
+   "de": "Zwischenablage nach dem Einfügen wiederherstellen",
+   "status": "ok"
+  },
+  {
+   "key": "fn + Shift + Ctrl startet Blitztext Lokal",
+   "de": "fn + Shift + Ctrl startet „Diktat lokal“",
+   "en": "fn + Shift + Ctrl starts Dictation (local)",
+   "status": "neu"
+  },
+  {
+   "key": "fn geht nicht",
+   "de": "ohne fn",
+   "status": "ok"
+  },
+  {
+   "key": "http:// zu einem anderen Rechner: Texte gehen unverschlüsselt durchs Netz. Mit API-Key lehnt Blitztext die Anfrage ab; ohne Key geht sie durch.",
+   "de": "http:// zu einem anderen Rechner: Texte gehen unverschlüsselt durchs Netz. Mit API-Key lehnt Tec2Text die Anfrage ab, ohne API-Key geht sie durch.",
+   "status": "neu"
+  },
+  {
+   "key": "kein fn",
+   "de": "ohne fn",
+   "status": "ok"
+  },
+  {
+   "key": "macOS zeigt danach eine rote Warnung mit allem, worauf die App zugreifen könnte. Blitztext braucht das nur, um deinen Text in die App im Vordergrund zu schreiben. Bestätige mit „%@“.",
+   "de": "macOS zeigt danach eine rote Warnung mit allem, worauf die App zugreifen könnte. Tec2Text braucht das nur, um Ihren Text in die App im Vordergrund zu schreiben. Bestätigen Sie mit „%@“.",
+   "status": "neu"
+  },
+  {
+   "key": "z.B. \"E-Mails im Bereich Unternehmensberatung\"",
+   "de": "z. B. „E-Mails im Bereich Unternehmensberatung“",
+   "status": "ok"
+  },
+  {
+   "key": "z.B. \"Formuliere den Text sachlich und freundlich um.\"",
+   "de": "z. B. „Formuliere den Text sachlich und freundlich um.“",
+   "status": "ok"
+  },
+  {
+   "key": "z.B. \"Schreibe prägnant und ohne Füllwörter.\"",
+   "de": "z. B. „Schreibe prägnant und ohne Füllwörter.“",
+   "status": "ok"
+  },
+  {
+   "key": "Öffne Bedienungshilfen und aktiviere Blitztext. Steht Blitztext dort schon auf an, hier die Freigabe zurücksetzen und danach neu erlauben.",
+   "de": "Öffnen Sie die Bedienungshilfen und schalten Sie Tec2Text ein. Ist Tec2Text dort schon eingeschaltet, setzen Sie die Freigabe hier zurück und erlauben Sie sie danach neu.",
+   "status": "ok"
+  },
+  {
+   "key": "Öffne Blitztext möglichst direkt aus /Applications.",
+   "de": "Bitte öffnen Sie Tec2Text direkt aus dem Programme-Ordner.",
+   "status": "ok"
+  },
+  {
+   "key": "Öffnet eine vorbereitete Mail an %@. Du siehst alles, bevor sie rausgeht.",
+   "de": "Öffnet eine vorbereitete E-Mail an %@. Sie sehen alles, bevor Sie sie senden.",
+   "status": "ok"
+  },
+  {
+   "key": "Über deinen API-Key. Der erkannte Text und der Text am Cursor gehen an den Anbieter, nie die Sprache.",
+   "de": "Über Ihren API-Key. Der erkannte Text und der Text rund um den Cursor gehen an den Anbieter, nie die Sprachaufnahme.",
+   "status": "ok"
+  },
+  {
+   "key": "Über deinen API-Key. Nur der erkannte Text geht an den Anbieter, nie die Sprache.",
+   "de": "Über Ihren API-Key. Nur der erkannte Text geht an den Anbieter, nie die Sprachaufnahme.",
+   "status": "ok"
+  },
+  {
+   "key": "Blitztext hält sich über Sparkle aktuell.",
+   "de": "Tec2Text aktualisiert sich von selbst. Sie müssen nichts tun.",
+   "en": "Tec2Text updates itself. There is nothing you need to do.",
+   "status": "neu"
+  },
+  {
+   "key": "Updates werden über den hinterlegten Sparkle-Feed verteilt.",
+   "de": "Neue Versionen kommen automatisch von TecOneTwo.",
+   "en": "New versions arrive automatically from TecOneTwo.",
+   "status": "neu"
+  },
+  {
+   "key": "Updates automatisch laden",
+   "de": "Updates automatisch laden und einrichten",
+   "en": "Download and install updates automatically",
+   "status": "neu"
+  },
+  {
+   "key": "In drei Schritten startklar. Alles läuft auf diesem Mac.",
+   "de": "In drei Schritten startklar. Kostenlos, ohne Konto, alles auf diesem Mac.",
+   "en": "Ready in three steps. Free, no account, everything on this Mac.",
+   "status": "neu"
+  }
+ ],
+ "zusatz": [
+  {
+   "key": "Diktat+",
+   "de": "Diktat+",
+   "en": "Dictation+"
+  },
+  {
+   "key": "Sachlich",
+   "de": "Sachlich",
+   "en": "Factual"
+  },
+  {
+   "key": "Mit Emojis",
+   "de": "Mit Emojis",
+   "en": "With emojis"
+  },
+  {
+   "key": "Externe Tastatur: Ctrl + Shift für Tec2Text",
+   "de": "Externe Tastatur: Ctrl + Shift startet das Diktat",
+   "en": "External keyboard: Ctrl + Shift starts dictation"
+  },
+  {
+   "key": "fn + Shift bleibt für die interne Mac-Tastatur aktiv. Eigene Kürzel der Form ⌃⇧ + Taste besser vermeiden.",
+   "en": "fn + Shift stays active for the built-in Mac keyboard. Avoid your own shortcuts of the form ⌃⇧ + key.",
+   "de": "fn + Shift bleibt für die eingebaute Mac-Tastatur aktiv. Eigene Kürzel mit ⌃⇧ + Taste sollten Sie vermeiden, sie kollidieren damit."
+  },
+  {
+   "key": "Handbuch öffnen",
+   "de": "Handbuch öffnen",
+   "en": "Open manual"
+  },
+  {
+   "key": "Wörterbuch einfügen",
+   "de": "Einfügen",
+   "en": "Paste"
+  },
+  {
+   "key": "Diese Ersetzungen übernehmen?",
+   "de": "Diese Ersetzungen übernehmen?",
+   "en": "Add these replacements?"
+  },
+  {
+   "key": "Links steht, was Sie sagen, rechts, was dann in jedem Diktat geschrieben wird. Übernehmen Sie nur Einträge, die Sie kennen. Mit „Abbrechen“ wird nichts aus der Zwischenablage hinzugefügt.",
+   "de": "Links steht, was Sie sagen, rechts, was dann in jedem Diktat geschrieben wird. Übernehmen Sie nur Einträge, die Sie kennen. Mit „Abbrechen“ wird nichts aus der Zwischenablage hinzugefügt.",
+   "en": "On the left is what you say, on the right what is then written in every dictation. Only add entries you recognize. With “Cancel”, nothing from the clipboard is added."
+  },
+  {
+   "key": "Übernehmen",
+   "de": "Übernehmen",
+   "en": "Add"
+  },
+  {
+   "key": "KI-Modell",
+   "de": "KI-Modell",
+   "en": "Model"
+  },
+  {
+   "key": "Update bereit",
+   "de": "Update bereit",
+   "en": "Update ready"
+  },
+  {
+   "key": "Version %@ wird eingerichtet, sobald Sie Ihren Mac kurz nicht benutzen.",
+   "de": "Version %@ wird eingerichtet, sobald Sie Ihren Mac kurz nicht benutzen.",
+   "en": "Version %@ will be installed as soon as you take a short break from your Mac."
+  },
+  {
+   "key": "Jetzt",
+   "de": "Jetzt",
+   "en": "Now"
+  },
+  {
+   "key": "(zweite Kopie)",
+   "de": "(zweite Kopie)",
+   "en": "(second copy)"
+  },
+  {
+   "key": "Verlauf und Meetings werden gerade nicht gespeichert",
+   "de": "Verlauf und Meetings werden gerade nicht gespeichert",
+   "en": "History and meetings are not being saved right now"
+  },
+  {
+   "key": "Der Schlüsselbund gibt den Schlüssel nicht frei. Neue Texte und Auswertungen gehen beim Beenden der App verloren. Beim nächsten Start fragt macOS erneut, dann „Immer erlauben“ wählen.",
+   "de": "Der Schlüsselbund gibt den Schlüssel nicht frei. Neue Texte und Auswertungen gehen beim Beenden der App verloren. Beim nächsten Start fragt macOS erneut, dann „Immer erlauben“ wählen.",
+   "en": "The Keychain does not release the key. New texts and meeting results are lost when the app quits. macOS asks again at the next start; choose “Always Allow” then."
+  },
+  {
+   "key": "Meetings werden gerade nicht gespeichert",
+   "de": "Meetings werden gerade nicht gespeichert",
+   "en": "Meetings are not being saved right now"
+  },
+  {
+   "key": "Der Schlüsselbund gibt den Schlüssel nicht frei. Die Aufnahme wird nach der Auswertung trotzdem gelöscht, das Ergebnis geht beim Beenden der App verloren. Zum Behalten vorher als Markdown-Datei sichern.",
+   "de": "Der Schlüsselbund gibt den Schlüssel nicht frei. Die Aufnahme wird nach der Auswertung trotzdem gelöscht, das Ergebnis geht beim Beenden der App verloren. Zum Behalten vorher als Markdown-Datei sichern.",
+   "en": "The Keychain does not release the key. The recording is still deleted after the evaluation, and the result is lost when the app quits. To keep it, save it as a Markdown file first."
+  },
+  {
+   "key": "Nicht gespeichert, geht beim Beenden der App verloren.",
+   "de": "Nicht gespeichert, geht beim Beenden der App verloren.",
+   "en": "Not saved, lost when the app quits."
+  },
+  {
+   "key": "Texte und API-Key gehen erst an %@, wenn Sie diese Adresse freigeben.",
+   "de": "Texte und API-Key gehen erst an %@, wenn Sie diese Adresse freigeben.",
+   "en": "Texts and API key only go to %@ once you approve this address."
+  },
+  {
+   "key": "Adresse freigeben",
+   "de": "Adresse freigeben",
+   "en": "Approve address"
+  },
+  {
+   "key": "Die Freigabe konnte nicht gespeichert werden, weil der Schlüsselbund nicht erreichbar ist.",
+   "de": "Die Freigabe konnte nicht gespeichert werden, weil der Schlüsselbund nicht erreichbar ist.",
+   "en": "The approval could not be saved because the keychain is not available."
+  },
+  {
+   "key": "Geben Sie die Adresse %@ zuerst frei: Einstellungen, Modelle, „Adresse freigeben“. Bis dahin wird nichts dorthin gesendet.",
+   "de": "Geben Sie die Adresse %@ zuerst frei: Einstellungen, Modelle, „Adresse freigeben“. Bis dahin wird nichts dorthin gesendet.",
+   "en": "Approve the address %@ first: Settings, Models, “Approve address”. Nothing is sent there before."
+  },
+  {
+   "key": "Unter dieser Adresse läuft kein KI-Server Ihres Benutzerkontos. Es wurde nichts gesendet. Starten Sie den KI-Server in Ihrem Benutzerkonto.",
+   "de": "Unter dieser Adresse läuft kein KI-Server Ihres Benutzerkontos. Es wurde nichts gesendet. Starten Sie den KI-Server in Ihrem Benutzerkonto.",
+   "en": "No AI server of your user account is running at this address. Nothing was sent. Start the AI server in your user account."
+  },
+  {
+   "key": "Der KI-Server lauscht auf allen Adressen und teilt seinen Port. Ein anderes Benutzerkonto könnte mitlesen, deshalb wurde nichts gesendet. Starten Sie den KI-Server nur für diesen Mac (Adresse 127.0.0.1).",
+   "de": "Der KI-Server lauscht auf allen Adressen und teilt seinen Port. Ein anderes Benutzerkonto könnte mitlesen, deshalb wurde nichts gesendet. Starten Sie den KI-Server nur für diesen Mac (Adresse 127.0.0.1).",
+   "en": "The AI server listens on all addresses and shares its port. Another user account could read along, so nothing was sent. Start the AI server for this Mac only (address 127.0.0.1)."
+  },
+  {
+   "key": "Meeting-Ergebnisse sind nicht gespeichert",
+   "de": "Meeting-Ergebnisse sind nicht gespeichert",
+   "en": "Meeting results are not saved"
+  },
+  {
+   "key": "Der Schlüsselbund gibt den Schlüssel nicht frei. Wenn Sie jetzt beenden, gehen Transkript und Zusammenfassung verloren. Mit „Erneut versuchen“ fragt macOS noch einmal nach dem Zugriff.",
+   "de": "Der Schlüsselbund gibt den Schlüssel nicht frei. Wenn Sie jetzt beenden, gehen Transkript und Zusammenfassung verloren. Mit „Erneut versuchen“ fragt macOS noch einmal nach dem Zugriff.",
+   "en": "The keychain does not release the key. If you quit now, the transcript and summary are lost. With “Try again”, macOS asks for access once more."
+  },
+  {
+   "key": "Trotzdem beenden",
+   "de": "Trotzdem beenden",
+   "en": "Quit anyway"
+  }
+ ],
+ "infoplist": {
+  "NSMicrophoneUsageDescription": "Tec2Text braucht das Mikrofon, um Ihre Sprache in Text umzuwandeln.",
+  "NSAudioCaptureUsageDescription": "Tec2Text nimmt den Ton eines Online-Meetings auf, damit es auf Ihrem Mac mitgeschrieben werden kann. Der Ton verlässt den Mac nicht."
+ }
+}

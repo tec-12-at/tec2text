@@ -47,6 +47,10 @@ final class AppState {
             guard oldValue != menuBarStatus else { return }
             publishMenuBarStatus()
             updateDictationKeyMonitor()
+            // [CM-CUSTOM F10] Angezeigte Fehler für „Feedback senden“ merken (nur der Meldungstext).
+            if case .error(let type, let message) = menuBarStatus {
+                CMDiagnostics.record("Diktat \(type?.rawValue ?? "-")", message)
+            }
         }
     }
 
@@ -138,6 +142,9 @@ final class AppState {
             if oldValue.usesLocalFnShortcut != appSettings.usesLocalFnShortcut {
                 hotkeyService.updateSwitchedOffFnShortcuts(appSettings.switchedOffFnShortcuts)
             }
+            // [CM-CUSTOM F1] Ctrl + Shift-Schalter an den HotkeyService weitergeben.
+            hotkeyService.externalKeyboardTranscriptionShortcutEnabled =
+                appSettings.externalKeyboardTranscriptionShortcutEnabled
             if oldValue.historyRetention != appSettings.historyRetention {
                 history.updateRetention(appSettings.historyRetention)
             }
@@ -280,12 +287,22 @@ final class AppState {
             // With the menu open the result is on screen already.
             guard !self.isPopoverShown else { return }
             switch result {
-            case .success(let record): MeetingNotifier.finished(record)
+            case .success(let record): MeetingNotifier.finished(record, isMemoryOnly: self.meeting.store.isMemoryOnly)
             case .failure(let failure): MeetingNotifier.failed(failure.message)
             }
         }
         hotkeyService.updateCustomHotkeys(appSettings.resolvedCustomHotkeys)
         hotkeyService.updateSwitchedOffFnShortcuts(appSettings.switchedOffFnShortcuts)
+        // [CM-CUSTOM F1] Ctrl + Shift-Schalter beim Start übernehmen.
+        hotkeyService.externalKeyboardTranscriptionShortcutEnabled =
+            appSettings.externalKeyboardTranscriptionShortcutEnabled
+        // [CM-CUSTOM F6] Einmalig den OpenAI-Key aus Blitztext 1.5 übernehmen.
+        CMLegacyOpenAIKeyMigration.runIfNeeded()
+        // [CM-CUSTOM F9] Abgekündigte OpenAI-Modelle (gpt-4o-mini) einmalig auf GPT-6 Luna umstellen.
+        CMRetiredModelMigration.runIfNeeded()
+        // [CM-CUSTOM F6/F9] `aiProvider` wurde schon vor den Umstellungen aus dem Speicher gelesen;
+        // ohne Neuladen nutzt die App bis zum nächsten Start noch das alte Modell.
+        aiProvider = AIProviderStore.config
         refreshAccessibilityPermission()
         migrateToSetupAssistant()
         KeychainService.removeLegacyServerCredentials()
@@ -445,6 +462,12 @@ final class AppState {
         if let combo = appSettings.customHotkey(for: type) { return combo.displayLabel }
         if appSettings.switchedOffFnShortcuts.contains(type) { return L("kein K\u{00FC}rzel") }
         return type.hotkeyLabel
+    }
+
+    /// [CM-CUSTOM F1] Zusätzliche Kürzel-Badges: "Ctrl + Shift" für Blitztext, wenn aktiv.
+    func extraHotkeyLabels(for type: WorkflowType) -> [String] {
+        guard type == .tapTalk, appSettings.externalKeyboardTranscriptionShortcutEnabled else { return [] }
+        return ["Ctrl + Shift"]
     }
 
     func setCustomHotkey(_ combo: KeyCombo?, for type: WorkflowType) {
@@ -826,7 +849,7 @@ final class AppState {
 
     func copyToClipboard(_ text: String) {
         NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(text, forType: .string)
+        NSPasteboard.general.setString(CMPasteSafety.cleaned(text), forType: .string) // [CM-CUSTOM F8]
     }
 
     // MARK: - Auto-Paste
@@ -834,6 +857,7 @@ final class AppState {
     /// Restores focus when needed, then pastes via Cmd+V.
     /// With `restoreClipboardAfterPaste` the previous clipboard comes back once the target app
     /// has read the text. Otherwise, or when pasting is impossible, the text stays on the clipboard.
+    /// - Parameter fromModel: [CM-CUSTOM F8] A language model wrote the text; see `performPaste`.
     /// - Parameter onGaveUp: Called when the target app never came to the front and the text
     ///   only went to the clipboard.
     /// - Parameter workflow: The dictation the text comes from; the current one if nil.
@@ -841,12 +865,15 @@ final class AppState {
     ///   (`ClipboardPasteService`); the text stayed on the clipboard, not in the field.
     private func pasteAtCursor(
         _ text: String,
+        fromModel: Bool,
         target: PasteTarget? = nil,
         from workflow: (any Workflow)? = nil,
         returnMode: WorkflowType? = nil,
         onGaveUp: (() -> Void)? = nil,
         onNotRead: (() -> Void)? = nil
     ) {
+        // [CM-CUSTOM F8] Keine Steuerzeichen, auch nicht über die Zwischenablage.
+        let text = CMPasteSafety.cleaned(text)
         if isPopoverShown {
             NotificationCenter.default.post(name: .dismissPopover, object: nil)
         }
@@ -888,6 +915,7 @@ final class AppState {
         }
         attemptPasteTrusted(
             text: text,
+            fromModel: fromModel,
             target: target,
             returnModeIfCurrent: returnModeIfCurrent,
             attemptsRemaining: Self.pasteRetryInitialAttempts,
@@ -923,7 +951,7 @@ final class AppState {
     // MARK: - History
 
     func pasteFromHistory(_ entry: TranscriptHistoryEntry) {
-        pasteAtCursor(entry.text, target: lastPopoverPasteTarget)
+        pasteAtCursor(entry.text, fromModel: entry.isModelText, target: lastPopoverPasteTarget)
     }
 
     /// "Lauter stellen" on the quiet-microphone notice. Without a volume Blitztext may set, the
@@ -936,6 +964,9 @@ final class AppState {
     }
 
     func prepareForPopoverPresentation() {
+        // [CM-CUSTOM F3] Bedienungshilfen-Status bei jedem Öffnen neu prüfen, damit der
+        // Hinweis nach dem Freigeben sofort verschwindet.
+        refreshAccessibilityPermission()
         lastPopoverPasteTarget = captureCurrentFrontmostApp()
         menuModeUsage = modeUsage
         // From 27.3 on the grant can change between full and chosen apps while Blitztext
@@ -945,6 +976,7 @@ final class AppState {
         microphoneIssue = MicrophoneCheck.issue
         noteSetupProgress()
         history.prune()
+        meeting.store.saveIfKeyIsBack() // [CM-CUSTOM F8]
         // A running file transcription or meeting comes before the assistant.
         let hasWorkInProgress = audioFile.isWorking || meeting.isRecording || meeting.isProcessing
         if let activeWorkflow, activeWorkflow.phase.isActive {
@@ -1114,18 +1146,25 @@ final class AppState {
         #if DEBUG
         if MacSnapshots.folder != nil { return }
         #endif
+        // [CM-CUSTOM F3] Wird jetzt alle 3 s aufgerufen: nur bei echter Änderung zuweisen,
+        // damit die Oberfläche nicht ständig neu zeichnet (auch in updateAccessibilityGrant).
         updateAccessibilityGrant()
-        microphoneDenied = MicrophonePermission.isDenied
+        let denied = MicrophonePermission.isDenied
+        if microphoneDenied != denied { microphoneDenied = denied }
     }
 
     /// Reads the grant without prompting and logs the signals when they change (at launch and
     /// after any change in System Settings). The log carries no dictated text.
     private func updateAccessibilityGrant() {
         let signals = AccessibilityPermissionService.currentSignals()
-        accessibilityPermissionGranted = signals.processTrusted
+        // [CM-CUSTOM F3] Nur bei echter Änderung zuweisen (Prüfung läuft alle 3 s).
+        if accessibilityPermissionGranted != signals.processTrusted {
+            accessibilityPermissionGranted = signals.processTrusted
+        }
         let grant = AccessibilityGrantCheck.classify(signals, hasProtectionOverride: hasProtectionOverride)
-        accessibilityGrant = grant
-        partialGrantDismissed = AccessibilityGrantCheck.keepsDismissal(partialGrantDismissed, for: grant)
+        if accessibilityGrant != grant { accessibilityGrant = grant }
+        let dismissed = AccessibilityGrantCheck.keepsDismissal(partialGrantDismissed, for: grant)
+        if partialGrantDismissed != dismissed { partialGrantDismissed = dismissed }
         let line = AccessibilityGrantCheck.logLine(
             grant: grant,
             signals: signals,
@@ -1157,11 +1196,12 @@ final class AppState {
         }
         AccessibilityPermissionService.openSystemSettings()
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
-            self?.refreshAccessibilityPermission()
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) { [weak self] in
-            self?.refreshAccessibilityPermission()
+        // [CM-CUSTOM F3] Länger nachprüfen (bis 30 s), weil das Freigeben in den
+        // Systemeinstellungen oft länger als 3 s dauert. Upstream: nur 1 s und 3 s.
+        for delay in [1.0, 3.0, 6.0, 10.0, 20.0, 30.0] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                self?.refreshAccessibilityPermission()
+            }
         }
     }
 
@@ -1262,13 +1302,16 @@ final class AppState {
     }
 
     private func handleWorkflowOutput(_ dictated: String) {
-        var text = dictated
+        // [CM-CUSTOM F8] Ohne Steuerzeichen für Verlauf, Zwischenablage und Feld. Ein
+        // unbekannter Ursprung zählt als KI-Text.
+        var text = CMPasteSafety.cleaned(dictated)
+        let fromModel = activeWorkflow.map { CMPasteSafety.isModelText($0.type, transcript: $0.transcript) } ?? true
         // The AI modes shape their own paragraphs; word-for-word dictation gets them here.
         if appSettings.automaticParagraphs, let type = activeWorkflow?.type, type == .tapTalk || type == .localTapTalk {
             text = TranscriptParagraphService.format(text, language: transcriptionSettings.language)
         }
         if let type = activeWorkflow?.type {
-            history.add(text, workflow: type)
+            history.add(text, workflow: type, fromModel: fromModel)
         }
         let dictation = text
         let spokenTranscript = activeWorkflow?.transcript
@@ -1316,7 +1359,7 @@ final class AppState {
             let replacement = transcript.map { InsertionFitter.appendingSpaceAtFieldEnd($0, field: fieldAtStop) }
             let insertionID = UUID()
             let returnMode = self.allowsReturnForActiveWorkflow ? type : nil
-            self.pasteAtCursor(insertion, target: target, from: finishing, returnMode: returnMode, onGaveUp: { [weak self] in
+            self.pasteAtCursor(insertion, fromModel: fromModel, target: target, from: finishing, returnMode: returnMode, onGaveUp: { [weak self] in
                 // The app did not come to the front: not "Fertig", the text waits on the
                 // clipboard, and there is nothing to replace with the word-for-word text.
                 guard let self else { return }
@@ -1371,7 +1414,7 @@ final class AppState {
             }.value
             guard let self else { return }
             if selected {
-                self.pasteAtCursor(last.transcript, target: last.target)
+                self.pasteAtCursor(last.transcript, fromModel: false, target: last.target)
                 self.lastInsertionNotice = nil
             } else {
                 self.copyToClipboard(last.transcript)
@@ -1554,7 +1597,9 @@ final class AppState {
     /// Text around the cursor for the AI modes, when the user allowed it.
     private var fieldContextForAI: @MainActor () -> String? {
         { [weak self] in
-            guard let self, self.appSettings.aiSeesFieldContext else { return nil }
+            guard let self, self.appSettings.aiSeesFieldContext,
+                  // [CM-CUSTOM F8] Terminal-Ausgaben schreiben oft Fremde (Server, Protokolle).
+                  !CMTerminalTarget.isTerminalApp(self.activePasteTarget?.application) else { return nil }
             return self.activeField?.aiContext
         }
     }
@@ -1570,6 +1615,7 @@ final class AppState {
 
     private func attemptPasteTrusted(
         text: String,
+        fromModel: Bool,
         target: PasteTarget?,
         returnModeIfCurrent: (() -> WorkflowType?)?,
         attemptsRemaining: Int,
@@ -1583,7 +1629,8 @@ final class AppState {
         if let target {
             if frontmostPid == target.processIdentifier {
                 performPaste(
-                    text, returnTo: target, mode: returnModeIfCurrent?(), clipboard: clipboard, onNotRead: onNotRead
+                    text, fromModel: fromModel, returnTo: target, mode: returnModeIfCurrent?(), clipboard: clipboard,
+                    onNotRead: onNotRead
                 )
                 return
             }
@@ -1591,7 +1638,7 @@ final class AppState {
             target.application.activate(options: [])
         } else if frontmostPid != ownPid {
             if returnModeIfCurrent != nil { returnLogger.notice("Return skipped: no original paste target") }
-            performPaste(text, clipboard: clipboard, onNotRead: onNotRead)
+            performPaste(text, fromModel: fromModel, clipboard: clipboard, onNotRead: onNotRead)
             return
         }
 
@@ -1619,6 +1666,7 @@ final class AppState {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.attemptPasteTrusted(
                 text: text,
+                fromModel: fromModel,
                 target: target,
                 // Blitztext's own recording popover may have taken focus. A different
                 // external app taking focus means this paste can no longer submit.
@@ -1633,6 +1681,9 @@ final class AppState {
 
     /// `onNotRead` needs the read signal of `ClipboardPasteService`; without restoring the
     /// clipboard there is none, and the text stays on the clipboard anyway.
+    /// - Parameter fromModel: [CM-CUSTOM F8] KI-Text kommt in einem Terminal nur in einer Zeile
+    ///   und ohne Enter an. Dort startet beides einen Befehl, und was die KI schreibt, kann ein
+    ///   fremder Text am Cursor oder ein fremder Server bestimmen.
     /// - Parameter clipboard: From 27.3 on, with a grant for chosen apps, no read counts and
     ///   the text stays on the clipboard whatever reads it or "Zwischenablage wiederherstellen"
     ///   says (`PasteClipboardHandling`). Not dismissed: no Return follows, and `onNotRead`
@@ -1640,12 +1691,18 @@ final class AppState {
     ///   check, since the delivery is plain text, never a read.
     private func performPaste(
         _ text: String,
+        fromModel: Bool,
         returnTo target: PasteTarget? = nil,
         mode: WorkflowType? = nil,
         clipboard: PasteClipboardHandling = .asSettings,
         onNotRead: (() -> Void)?
     ) {
         returnAfterPaste.cancel()
+        // [CM-CUSTOM F8] Erst hier, direkt vor ⌘V, steht das Ziel fest.
+        let modelTextInTerminal = fromModel && CMTerminalTarget.hasFocus()
+        if modelTextInTerminal, mode != nil { returnLogger.notice("Return skipped: AI text in a terminal") }
+        let text = modelTextInTerminal ? CMPasteSafety.oneLine(text) : text
+        let mode = modelTextInTerminal ? nil : mode
         if clipboard.reportsNotInsertedAtOnce {
             if mode != nil { returnLogger.notice("Return skipped: the grant reads partial") }
             ClipboardPasteService.shared.pasteKeepingTranscript(text) { _ = Self.postPasteShortcut() }

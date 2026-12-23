@@ -208,9 +208,21 @@ final class MeetingStore {
     #if os(macOS)
     private let files: SealedStoreFiles
     /// The stored meetings did not open because the Keychain did not give the file key: the
-    /// file stays untouched, and the meetings of this session wait in the side file until the
-    /// key is back (`SealedStoreFiles`). They are on disk there, so their audio may go.
+    /// file stays untouched, and the meetings of this session wait in memory until the key is
+    /// back (`SealedStoreFiles`).
     private var isLockedOut = false
+    // [CM-CUSTOM F8] Without the key nothing is sealed with a key any process can compute.
+    /// The Keychain gives no file key: transcripts and summaries of this session are not saved
+    /// and end with the app. Shown in the menu and on the meeting page.
+    private(set) var isMemoryOnly = false
+    private var lastSave = SealedStoreFiles.Save.onDisk
+
+    /// Evaluated meetings that quitting would lose; an automatic update waits for them.
+    var hasUnsavedResults: Bool {
+        isMemoryOnly && meetings.contains { $0.status == .done }
+    }
+
+    private var directory: URL { files.mainURL.deletingLastPathComponent() }
 
     nonisolated static var files: SealedStoreFiles {
         .keychain(
@@ -224,8 +236,6 @@ final class MeetingStore {
         isPersistent = persistent
         self.files = files
         guard persistent else { return }
-        // The folder the records live in: Application Support, or a test's own folder.
-        let directory = files.mainURL.deletingLastPathComponent()
         var recordsAreComplete = true
         switch files.readMain([MeetingRecord].self) {
         case .value(let stored):
@@ -243,9 +253,18 @@ final class MeetingStore {
                 files.moveMainAside()
             }
         }
-        // Recorded while an earlier session could not open the meetings.
-        if let pending = files.readPending([MeetingRecord].self) {
+        // Recorded by an earlier build in a session that could not open the meetings.
+        let pending = files.readPending([MeetingRecord].self)
+        if let pending {
             meetings = LockedOutMerge.merged(meetings, pending, date: \.createdAt)
+        }
+        // [CM-CUSTOM F8] Recorded without the key and not evaluated before the app quit. Read
+        // before the save, which renews the list.
+        let waiting = waitingRecordings()
+        if !waiting.isEmpty {
+            meetings = LockedOutMerge.merged(meetings, waiting, date: \.createdAt)
+        }
+        if pending != nil || !waiting.isEmpty {
             save()
         }
         migrateSpeakerLabels()
@@ -254,6 +273,8 @@ final class MeetingStore {
         if !isLockedOut {
             files.migrateLegacy(files.mainURL)
         }
+        // [CM-CUSTOM F8] Known before the first meeting starts.
+        isMemoryOnly = files.keyIsUnavailable()
         // With the records unreadable (locked out, or kept aside), every recording would look
         // orphaned: keep them.
         if recordsAreComplete {
@@ -504,17 +525,18 @@ final class MeetingStore {
         if isLockedOut {
             unlockIfKeyIsBack()
         }
-        do {
-            if isLockedOut {
-                try files.writePending(meetings)
-            } else {
-                try files.writeMain(meetings)
-                files.removePending()
-            }
-            return true
-        } catch {
-            return false
+        lastSave = files.save(meetings, isLockedOut: isLockedOut)
+        switch lastSave {
+        case .onDisk:
+            isMemoryOnly = false
+            try? FileManager.default.removeItem(at: waitingURL)
+        case .withoutKey:
+            isMemoryOnly = true
+            writeWaitingRecordings()
+        case .failed:
+            break
         }
+        return lastSave == .onDisk
         #else
         guard !writesAreBlocked else { return false }
         do {
@@ -531,8 +553,72 @@ final class MeetingStore {
     }
 
     #if os(macOS)
+    // [CM-CUSTOM F8]
+    /// Stores an evaluated meeting and deletes its recording. Without the Keychain key too: the
+    /// result is then only in memory (`isMemoryOnly`, the pages say so), but the unencrypted
+    /// recording never outlives its evaluation. False when the key is there and the write
+    /// failed: the recording stays for another evaluation.
+    func storeEvaluated(_ record: MeetingRecord) -> Bool {
+        guard upsert(record) || lastSave == .withoutKey else { return false }
+        for audio in [record.audioURL, record.systemAudioURL] {
+            try? FileManager.default.removeItem(at: directory.appendingPathComponent(audio.lastPathComponent))
+        }
+        return true
+    }
+
+    // [CM-CUSTOM F8]
+    /// Saves what waited in memory once the Keychain gives the key. Called when the menu opens
+    /// and before quitting: after the last meeting nothing else may save again.
+    func saveIfKeyIsBack() {
+        guard isMemoryOnly, !files.keyIsUnavailable() else { return }
+        save()
+    }
+
+    // [CM-CUSTOM F8]
+    /// A recording that waits for its evaluation while its meeting is only in memory. Without
+    /// it the next launch would take the recording for a leftover and delete it. Not encrypted,
+    /// so it holds only what the recording next to it shows anyway: no title, names or notes.
+    private struct WaitingRecording: Codable {
+        let id: UUID
+        let createdAt: Date
+        let duration: TimeInterval
+    }
+
+    private var waitingURL: URL { directory.appendingPathComponent(".meetings-waiting") }
+
+    private func writeWaitingRecordings() {
+        let waiting = meetings.filter { $0.status == .pending }
+            .map { WaitingRecording(id: $0.id, createdAt: $0.createdAt, duration: $0.duration) }
+        guard !waiting.isEmpty else {
+            try? FileManager.default.removeItem(at: waitingURL)
+            return
+        }
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? JSONEncoder().encode(waiting).write(to: waitingURL, options: .atomic)
+        // Like the recordings. After every write: an atomic one replaces the file and its mark.
+        Self.excludeFromBackup(waitingURL)
+    }
+
+    /// The waiting recordings that are still there and belong to no known meeting, as meetings
+    /// that were not evaluated. Their 30 days count from the recording.
+    private func waitingRecordings() -> [MeetingRecord] {
+        guard let data = try? Data(contentsOf: waitingURL),
+              let waiting = try? JSONDecoder().decode([WaitingRecording].self, from: data) else { return [] }
+        return waiting
+            .map {
+                MeetingRecord(
+                    id: $0.id, createdAt: $0.createdAt, title: MeetingRecord.title(startedAt: $0.createdAt),
+                    duration: $0.duration, status: .pending
+                )
+            }
+            .filter { record in
+                meeting(id: record.id) == nil
+                    && FileManager.default.fileExists(atPath: directory.appendingPathComponent(record.audioURL.lastPathComponent).path)
+            }
+    }
+
     /// The Keychain gives the key again (asked again at most every few minutes, without UI):
-    /// read the main file and take over the meetings that waited in the side file.
+    /// read the main file and take over the meetings that waited in memory.
     private func unlockIfKeyIsBack() {
         guard !files.keyIsUnavailable() else { return }
         switch files.readMain([MeetingRecord].self) {

@@ -9,6 +9,8 @@ struct WorkflowRowView: View {
     /// One line per mode for the main page: the name and its shortcut, the description is
     /// the tooltip. Seven modes then fit without a list that scrolls inside the page.
     var compact = false
+    /// [CM-CUSTOM F1] Weitere Kürzel unter dem Haupt-Badge, z. B. "Ctrl + Shift".
+    var extraHotkeyLabels: [String] = []
     let action: () -> Void
 
     @State private var isHovered = false
@@ -39,9 +41,17 @@ struct WorkflowRowView: View {
                 Spacer(minLength: 6)
 
                 // An own mode without its own shortcut has none to show.
-                if !badgeLabel.isEmpty {
-                    HotkeyBadge(label: badgeLabel, enabled: enabled)
-                        .opacity(enabled ? 1 : 0.4)
+                // [CM-CUSTOM F1] Mehrere Badges untereinander (fn + Shift / Ctrl + Shift).
+                if !badgeLabel.isEmpty || !extraHotkeyLabels.isEmpty {
+                    VStack(alignment: .trailing, spacing: 3) {
+                        if !badgeLabel.isEmpty {
+                            HotkeyBadge(label: badgeLabel, enabled: enabled)
+                        }
+                        ForEach(extraHotkeyLabels, id: \.self) { label in
+                            HotkeyBadge(label: label, enabled: enabled)
+                        }
+                    }
+                    .opacity(enabled ? 1 : 0.4)
                 }
             }
             .padding(.horizontal, 12)

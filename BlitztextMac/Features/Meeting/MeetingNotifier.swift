@@ -10,9 +10,11 @@ enum MeetingNotifier {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
-    static func finished(_ record: MeetingRecord) {
+    /// - Parameter isMemoryOnly: [CM-CUSTOM F8] Without the Keychain key the result is not saved.
+    static func finished(_ record: MeetingRecord, isMemoryOnly: Bool) {
         let people = record.speakers.count == 1 ? "1 Person" : "\(record.speakers.count) Personen"
-        post(title: L("Meeting ausgewertet"), body: L("\(duration(record.duration)), \(people). Im Blitztext-Men\u{00FC} unter Meeting."))
+        let body = L("\(duration(record.duration)), \(people). Im Blitztext-Men\u{00FC} unter Meeting.")
+        post(title: L("Meeting ausgewertet"), body: isMemoryOnly ? body.appendingSentence(L("Nicht gespeichert, geht beim Beenden der App verloren.")) : body)
     }
 
     static func failed(_ message: String) {

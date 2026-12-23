@@ -48,6 +48,12 @@ final class HotkeyService {
     var onHotkeyEvent: ((HotkeyEvent) -> Void)?
     /// Escape is consumed in Blitztext while it controls a dictation or its pending Return.
     var handlesEscapeInOwnApp: (() -> Bool)?
+    /// [CM-CUSTOM F1] Ctrl + Shift startet Blitztext (.tapTalk) – für externe Tastaturen wie
+    /// Logitech MX Keys, deren fn-Taste nie bei macOS ankommt. Wird von AppState aus
+    /// `AppSettings.externalKeyboardTranscriptionShortcutEnabled` gesetzt.
+    var externalKeyboardTranscriptionShortcutEnabled = true
+    /// [CM-CUSTOM F1] Die Modifier-Kombination für externe Tastaturen.
+    private static let externalKeyboardCombo: NSEvent.ModifierFlags = [.control, .shift]
     /// Escape ended a dictation while its keys were still held: ignore the keys until fn is
     /// let go, so releasing one of three keys does not start a new dictation.
     private var ignoresHeldKeys = false
@@ -210,6 +216,17 @@ final class HotkeyService {
             if activeCombo == nil, !customHotkeysSuspended, listensToFnCombo(of: match.type) {
                 activeCombo = match.type
                 onHotkeyEvent?(.down(match.type))
+            }
+            return
+        }
+
+        // [CM-CUSTOM F1] Ctrl + Shift -> Blitztext, wie fn + Shift. Pausiert wie die fn-Kürzel,
+        // während ein eigenes Kürzel aufgenommen wird. Hinweis: ein eigenes Kürzel der Form
+        // Ctrl + Shift + Taste kollidiert damit (startet erst kurz Blitztext).
+        if externalKeyboardTranscriptionShortcutEnabled, flags == Self.externalKeyboardCombo {
+            if activeCombo == nil, activeCustomCombo == nil, !customHotkeysSuspended {
+                activeCombo = .tapTalk
+                onHotkeyEvent?(.down(.tapTalk))
             }
             return
         }

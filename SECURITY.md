@@ -1,5 +1,12 @@
 # Security Policy
 
+<!-- [CM-CUSTOM F11] Abschnitt für Tec2Text, darunter der Text von Blitztext. -->
+**Tec2Text:** Sicherheitslücken bitte nicht als öffentliches Issue melden. Nutzen Sie „Report a vulnerability“ im Reiter **Security** dieses Repos oder schreiben Sie an office@tec12.at, ohne API-Keys, Aufnahmen oder vertrauliche Texte. Korrekturen gibt es nur für die [neueste Version](https://github.com/tec-12-at/tec2text/releases/latest). Bekannte Restrisiken: [SECURITY_AUDIT.md](docs/custom/SECURITY_AUDIT.md). Betrifft die Lücke auch das Original, geben wir sie an Blitztext weiter.
+
+---
+
+The following is the policy of Blitztext, on which Tec2Text is based.
+
 Blitztext is free and open source software.
 
 It is provided as-is under the MIT License, without warranty or support guarantees.

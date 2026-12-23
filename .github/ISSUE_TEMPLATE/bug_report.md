@@ -1,30 +1,31 @@
 ---
-name: Bug report
-about: Report something broken in Blitztext for macOS
+name: Fehler melden
+about: Etwas in Tec2Text funktioniert nicht
 title: ""
 labels: bug
 assignees: ""
 ---
 
-## What happened?
+## Was ist passiert?
 
 
-## What did you expect?
+## Was haben Sie erwartet?
 
 
-## Steps to reproduce
+## Wie lässt es sich wiederholen?
 
 1.
 2.
 3.
 
-## Environment
+## Ihr Mac
 
-- macOS version:
-- Mac model/chip:
-- Xcode version:
-- Did this happen before or after entering an OpenAI API key?:
+- macOS-Version:
+- Mac-Modell und Chip:
+- Tec2Text-Version (Einstellungen › Über):
+- Sprachmodell:
+- KI-Anbieter, falls genutzt (ohne Key):
 
-## Notes
+## Hinweis
 
-Do not paste API keys, private recordings, confidential transcripts, or screenshots with sensitive content.
+Bitte keine API-Keys, privaten Aufnahmen, vertraulichen Texte oder Bildschirmfotos mit solchen Inhalten einfügen.

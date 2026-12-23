@@ -22,6 +22,7 @@ struct PipelineOverviewSection: View {
                 detail: aiDetail,
                 ready: appState.canRewrite
             )
+            .help(CMSettingsHelp.aiModesOverview) // [CM-CUSTOM F9]
         }
     }
 

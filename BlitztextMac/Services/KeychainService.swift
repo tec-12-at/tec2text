@@ -28,12 +28,6 @@ enum KeychainService {
         case unavailable
     }
 
-    /// The Keychain key, or the machine key while the Keychain cannot give one: a fresh key
-    /// that only lives in memory would make the file unreadable after the next launch.
-    private static var encryptionKey: SymmetricKey {
-        fileKey ?? machineKey
-    }
-
     private static var decryptionKeys: [SymmetricKey] {
         [fileKey].compactMap { $0 } + legacyKeys
     }
@@ -43,13 +37,24 @@ enum KeychainService {
         try? FileManager.default.removeItem(at: AppSupportPaths.credentialsURL)
     }
 
-    /// Encrypts arbitrary data with the file key.
+    // [CM-CUSTOM F8] No fallback to a machine-derived key: any process on this Mac can compute it.
+    /// Encrypts arbitrary data with the file key. Throws `KeychainError.keyUnavailable` when the
+    /// Keychain gives none; the stores then keep their records in memory (`SealedStoreFiles`).
     static func sealData(_ data: Data) throws -> Data {
-        let sealed = try AES.GCM.seal(data, using: encryptionKey)
-        guard let combined = sealed.combined else {
-            throw KeychainError.saveFailed(-1)
-        }
-        return combined
+        try seal(data, withKnownKey: fileKey)
+    }
+
+    // [CM-CUSTOM F8] For `CMProviderApproval`: only this app can read the key, so only it can
+    // compute the value.
+    /// A keyed checksum of `data` with a key derived from the file key for `purpose`. Nil when the
+    /// Keychain gives no key.
+    static func authenticationCode(for data: Data, purpose: String) -> Data? {
+        fileKey.map { authenticationCode(for: data, purpose: purpose, key: $0) }
+    }
+
+    static func authenticationCode(for data: Data, purpose: String, key: SymmetricKey) -> Data {
+        let derived = HKDF<SHA256>.deriveKey(inputKeyMaterial: key, info: Data(purpose.utf8), outputByteCount: 32)
+        return Data(HMAC<SHA256>.authenticationCode(for: data, using: derived))
     }
 
     /// Seals with the file key only, never with a key derived from the machine: any process on
@@ -142,6 +147,32 @@ enum KeychainService {
         return nil
     }
 
+    // [CM-CUSTOM F8] So that a deletion reaches files of earlier builds without the file key.
+    /// `encrypted`, a file an earlier build sealed with a machine-derived key, with its content
+    /// passed through `edit` and sealed with that same key again. Nil when no such key opens it
+    /// or `edit` returns nil. Only for taking records out (`SealedStoreFiles`): nothing new may
+    /// be sealed with these keys. Never asks the Keychain.
+    static func editedLegacy(_ encrypted: Data, _ edit: (Data) -> Data?) -> Data? {
+        // The older keys need the host name, which can take a moment to look up.
+        let machineKey = machineKey
+        return edited(encrypted, legacyKeys: opens(encrypted, with: machineKey) ? [machineKey] : legacyKeys, edit)
+    }
+
+    static func edited(_ encrypted: Data, legacyKeys: [SymmetricKey], _ edit: (Data) -> Data?) -> Data? {
+        guard let box = try? AES.GCM.SealedBox(combined: encrypted) else { return nil }
+        for key in legacyKeys {
+            if let data = try? AES.GCM.open(box, using: key) {
+                return edit(data).flatMap { try? AES.GCM.seal($0, using: key).combined }
+            }
+        }
+        return nil
+    }
+
+    private static func opens(_ encrypted: Data, with key: SymmetricKey) -> Bool {
+        guard let box = try? AES.GCM.SealedBox(combined: encrypted) else { return false }
+        return (try? AES.GCM.open(box, using: key)) != nil
+    }
+
     /// The stored key, or a new one when there is none yet. Nil when the Keychain cannot be
     /// read or refuses the new key. Never deletes or replaces a stored key: a read that fails
     /// once (locked keychain, denied prompt) must not cost the files sealed with it.
@@ -232,6 +263,13 @@ enum KeychainService {
             }
         }
 
+        /// [CM-CUSTOM F8] Ends the pause after a Keychain that gave no key: the next question is
+        /// asked at once, with the system prompt only when `mayShowUI`.
+        mutating func retryNow(mayShowUI: Bool) {
+            guard case .unavailable = state else { return }
+            state = mayShowUI ? .unknown : .unavailable(since: .distantPast)
+        }
+
         /// After the cleanup deleted the key: no key for the rest of the session, and no new
         /// one (a new key with nothing to protect would only be left behind in the Keychain).
         mutating func retire() {
@@ -239,27 +277,30 @@ enum KeychainService {
         }
     }
 
+    /// [CM-CUSTOM F8] For quitting with results that are only in memory (`AppDelegate`).
+    static func retryNow(mayShowUI: Bool) {
+        lock.withLock { fileKeyCache.retryNow(mayShowUI: mayShowUI) }
+    }
+
     /// True when the Keychain did not give the file key (asked again at most every
     /// `FileKeyCache.retryInterval`). A file that does not open may then be sealed with it: the
-    /// stores leave it as it is and keep what this session records in a side file with the
-    /// machine key (`SealedStoreFiles`), merged in once the key is back.
+    /// stores leave it as it is and keep what this session records in memory
+    /// (`SealedStoreFiles`), merged in once the key is back.
     static var fileKeyIsUnavailable: Bool {
         fileKey == nil
     }
 
-    /// Seals a side file written while the Keychain key is unavailable, with the machine key
-    /// that every launch can open (`openData` tries it).
-    static func sealWithMachineKey(_ data: Data) throws -> Data {
-        guard let combined = try AES.GCM.seal(data, using: machineKey).combined else {
-            throw KeychainError.saveFailed(-1)
-        }
-        return combined
-    }
-
+    // [CM-CUSTOM F8] Launch arguments only: with `defaults write` any process could set the flag
+    // for every launch, and macOS would never ask the user for the key again.
     /// The Jamf postinstall restart passes `-BlitztextLaunchedByInstaller YES`. Such a session
     /// may run outside the user's keychain list, where macOS offered to reset the keychain.
     static var launchedByInstaller: Bool {
-        UserDefaults.standard.bool(forKey: "BlitztextLaunchedByInstaller")
+        isInstallerLaunch(arguments: UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain))
+    }
+
+    static func isInstallerLaunch(arguments: [String: Any]) -> Bool {
+        let value = arguments["BlitztextLaunchedByInstaller"]
+        return (value as? NSString)?.boolValue ?? (value as? NSNumber)?.boolValue ?? false
     }
 
     /// The first read of a normal launch may show the system prompt, e.g. to unlock a locked
@@ -341,7 +382,7 @@ enum KeychainService {
         ]
     }
 
-    // MARK: - Machine-derived keys, read only
+    // MARK: - Machine-derived keys, for files of earlier builds only
 
     /// The v2 key of builds up to 1.15: IOPlatformUUID plus a salt.
     private static var machineKey: SymmetricKey {

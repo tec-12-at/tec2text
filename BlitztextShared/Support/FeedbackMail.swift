@@ -15,7 +15,7 @@ enum FeedbackMail {
             "App: Blitztext \(version) (Build \(build)) für \(platform)",
             "System: \(systemName) \(ProcessInfo.processInfo.operatingSystemVersionString)",
             "Gerät: \(deviceModel)",
-        ] + details
+        ] + details + CMDiagnostics.reportLines() // [CM-CUSTOM F10] Fehlerdetails, maschinenlesbar
 
         var components = URLComponents()
         components.scheme = "mailto"

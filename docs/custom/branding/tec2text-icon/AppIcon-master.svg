@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Tec2Text – App-Icon C (Sprechblase), ab 64 px</title>
+  <!-- [CM-CUSTOM F7-Entwurf] macOS-Raster: 824er-Fläche, 100 px Rand, Radius 185. CI: Türkis #2FB0B5, Petrol #263E46 -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#2FB0B5"/>
+  <g transform="translate(100 100) scale(4.904762)">
+    <path d="M42 40h84a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16H80l-26 22v-22H42a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z" fill="#263E46"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"><path d="M56 72v16M70 62v36M84 68v24M98 58v44M112 70v20"/></g>
+  </g>
+</svg>

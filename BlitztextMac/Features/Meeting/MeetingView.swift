@@ -57,6 +57,16 @@ struct MeetingView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    // [CM-CUSTOM F8] On every page, also before a recording starts.
+                    if meeting.store.isMemoryOnly {
+                        NoticeRow(
+                            icon: "exclamationmark.triangle.fill",
+                            title: L("Meetings werden gerade nicht gespeichert"),
+                            detail: L("Der Schl\u{00FC}sselbund gibt den Schl\u{00FC}ssel nicht frei. Die Aufnahme wird nach der Auswertung trotzdem gel\u{00F6}scht, das Ergebnis geht beim Beenden der App verloren. Zum Behalten vorher als Markdown-Datei sichern."),
+                            tint: BlitztextTheme.danger
+                        )
+                    }
+
                     if let notice = meeting.notice, !isIdle {
                         NoticeRow(icon: "info.circle.fill", title: notice)
                     }

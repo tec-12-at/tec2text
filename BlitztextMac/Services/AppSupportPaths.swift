@@ -26,7 +26,7 @@ enum AppSupportPaths {
         appSupportDirectoryURL.appendingPathComponent(".history")
     }
 
-    /// History recorded while `.history` did not open without the Keychain key (`SealedStoreFiles`).
+    /// History an earlier build recorded without the Keychain key (`SealedStoreFiles`).
     static var historyPendingURL: URL {
         appSupportDirectoryURL.appendingPathComponent(".history-pending")
     }

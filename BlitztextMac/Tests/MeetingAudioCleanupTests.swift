@@ -94,7 +94,7 @@ final class MeetingAudioCleanupTests: XCTestCase {
             mainURL: folder.appendingPathComponent(".meetings"),
             pendingURL: folder.appendingPathComponent(".meetings-pending"),
             seal: { try XCTUnwrap(AES.GCM.seal($0, using: key).combined) },
-            sealPending: { try XCTUnwrap(AES.GCM.seal($0, using: key).combined) },
+            editLegacy: { _, _ in nil },
             open: { data in
                 guard let box = try? AES.GCM.SealedBox(combined: data) else { return nil }
                 return try? AES.GCM.open(box, using: openKey)

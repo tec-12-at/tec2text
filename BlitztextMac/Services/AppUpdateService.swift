@@ -34,7 +34,7 @@ final class AppUpdateService {
     init() {
         self.updaterController = SPUStandardUpdaterController(
             startingUpdater: false,
-            updaterDelegate: nil,
+            updaterDelegate: CMAutoUpdate.shared, // [CM-CUSTOM F15] Update einrichten, sobald der Mac ruht
             userDriverDelegate: nil
         )
         self.updaterSettings = SPUUpdaterSettings(hostBundle: .main)

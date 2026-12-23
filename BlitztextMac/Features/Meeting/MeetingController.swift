@@ -25,7 +25,11 @@ final class MeetingController {
     }
 
     private(set) var phase: Phase = .idle {
-        didSet { onPhaseChange?() }
+        didSet {
+            onPhaseChange?()
+            // [CM-CUSTOM F10] Meeting-Fehler für „Feedback senden“ merken.
+            if case .failed(let message, _) = phase { CMDiagnostics.record("Meeting", message) }
+        }
     }
     private(set) var audioLevel: Float = 0
     /// The running recording includes the Mac's sound, so it must not be muted.
@@ -345,8 +349,9 @@ final class MeetingController {
     /// Blitztext quits (menu, update, logout): close the file properly. The meeting stays
     /// pending and can be evaluated after the next launch.
     func finishBeforeQuit() {
-        guard case .recording = phase else { return }
-        _ = finishRecording()
+        if case .recording = phase { _ = finishRecording() }
+        // [CM-CUSTOM F8] The last chance for results that waited in memory for the Keychain key.
+        store.saveIfKeyIsBack()
     }
 
     /// The microphone went away or the encoder failed: evaluate what was recorded.
@@ -592,12 +597,10 @@ final class MeetingController {
 
                 record.status = .done
                 // The audio goes only once the transcript is safely on disk.
-                if store.upsert(record) {
-                    try? FileManager.default.removeItem(at: record.audioURL)
-                    try? FileManager.default.removeItem(at: record.systemAudioURL)
-                } else {
-                    // Only a write that really failed: without the Keychain key the meeting
-                    // waits in a side file (`SealedStoreFiles`), which counts as saved.
+                // [CM-CUSTOM F8] Without the Keychain key it goes as well (`storeEvaluated`), the
+                // page then says that the result is only in memory. It stays only when a write
+                // really failed.
+                if !store.storeEvaluated(record) {
                     notice = L("Das Meeting lie\u{00DF} sich nicht sichern. Die Aufnahme bleibt auf diesem Mac erhalten.")
                 }
                 update(.showing(record.id))
@@ -692,6 +695,10 @@ final class MeetingController {
                 localFailure = [localFailure, L("\(config.model) auf diesem Mac konnte nicht zusammenfassen (\(error.localizedDescription)).")]
                     .compactMap { $0 }.joined(separator: " ")
             }
+        }
+        // [CM-CUSTOM F8] Den Grund nennen; so bleibt unten auch eine vorhandene Zusammenfassung.
+        if AIProviderStore.awaitsConsent, let config = AIProviderStore.config, AIClient.isAddressOnThisMac(config.address) {
+            localFailure = [localFailure, AIProviderConsent.missingMessage(for: config)].compactMap { $0 }.joined(separator: " ")
         }
         guard TextRewriter.isLocalAvailable else {
             if let localFailure {

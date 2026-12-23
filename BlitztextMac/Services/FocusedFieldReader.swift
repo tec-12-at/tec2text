@@ -189,6 +189,27 @@ enum FocusedFieldReader {
         return (spot, around(value, range, reportedBefore: textBeforeCursor(focused, range)))
     }
 
+    /// [CM-CUSTOM F8] Wie sich das fokussierte Element von `pid` selbst beschreibt: Web-Klassen,
+    /// Web-ID, Beschriftung und Rollenname, nie sein Inhalt. Für `CMTerminalTarget`.
+    static func focusMarks(pid: pid_t, bundleID: String?) -> [String] {
+        guard prepare() else { return [] }
+        let app = AXUIElementCreateApplication(pid)
+        enableWebAccessibility(app, bundleID: bundleID)
+        guard let focused = element(app, kAXFocusedUIElementAttribute) else { return [] }
+        let classes = attribute(focused, "AXDOMClassList") as? [String] ?? []
+        let names = ["AXDOMIdentifier", kAXDescriptionAttribute, kAXTitleAttribute, kAXRoleDescriptionAttribute]
+        return classes + names.compactMap { string(focused, $0) }
+    }
+
+    /// [CM-CUSTOM F8] Die App mit dem Tastaturfokus. Bei schwebenden Fenstern ist das eine
+    /// andere als die vorderste App.
+    static func focusedAppPID() -> pid_t? {
+        guard prepare(),
+              let app = element(AXUIElementCreateSystemWide(), kAXFocusedApplicationAttribute) else { return nil }
+        var pid: pid_t = 0
+        return AXUIElementGetPid(app, &pid) == .success ? pid : nil
+    }
+
     /// Selects `text` right before the cursor of the focused field, so the next paste
     /// replaces it. False when the field does not report its text and cursor, something is
     /// selected, or the text before the cursor is a different one.

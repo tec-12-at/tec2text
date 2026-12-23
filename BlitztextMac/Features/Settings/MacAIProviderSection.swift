@@ -33,6 +33,12 @@ struct MacAIProviderSection: View {
                 providerFields(config)
             }
         }
+        // [CM-CUSTOM F8] Die KI-Modi lesen die Einstellung bei jedem Aufruf neu, `aiProvider` nur
+        // beim Start. Hier soll die Adresse stehen, die wirklich benutzt würde.
+        .onAppear {
+            let stored = AIProviderStore.config
+            if appState.aiProvider != stored { appState.aiProvider = stored }
+        }
     }
 
     @ViewBuilder
@@ -67,13 +73,12 @@ struct MacAIProviderSection: View {
         }
         .font(.ui(10.5, .medium))
 
-        HStack(spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: 8) { // [CM-CUSTOM F9] Label auf Höhe der Auswahl, nicht mittig zur Erklärung
             Text("Modell")
                 .font(.ui(12))
                 .foregroundStyle(.secondary)
-            TextField(provider.defaultModel, text: modelBinding)
-                .textFieldStyle(.roundedBorder)
-                .font(.ui(11.5))
+            // [CM-CUSTOM F9] Auswahlliste mit Erklärung statt Freitext (CMModelPicker.swift)
+            CMModelPicker(provider: provider, model: modelBinding)
         }
 
         if provider == .custom {
@@ -97,6 +102,19 @@ struct MacAIProviderSection: View {
                 .foregroundStyle(BlitztextTheme.danger)
                 .fixedSize(horizontal: false, vertical: true)
             }
+            // [CM-CUSTOM F8] Andere Programme können die gespeicherte Adresse ändern. Deshalb zählt
+            // sie erst, wenn der Benutzer sie hier freigibt (`CMProviderApproval`).
+            if !isApproved(config), !config.address.isEmpty {
+                Label(
+                    L("Texte und API-Key gehen erst an \(config.address), wenn Sie diese Adresse freigeben."),
+                    systemImage: "exclamationmark.triangle.fill"
+                )
+                .font(.ui(12))
+                .foregroundStyle(BlitztextTheme.danger)
+                .fixedSize(horizontal: false, vertical: true)
+                Button("Adresse freigeben") { approve(config) }
+                    .buttonStyle(SubtleButtonStyle())
+            }
         }
 
         HStack(spacing: 8) {
@@ -119,15 +137,17 @@ struct MacAIProviderSection: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
 
-        Label {
-            Text("Ab jetzt gehen die Texte der KI-Modi an \(provider.displayName), wenn Apple Intelligence nicht übernimmt. Die Sprache selbst bleibt auf diesem Mac. Es gelten die Bedingungen und Kosten des Anbieters. Der Key liegt im Schlüsselbund dieses Macs.")
-                .fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: "arrow.up.forward.circle.fill")
-                .foregroundStyle(BlitztextTheme.accent)
+        if isApproved(config) { // [CM-CUSTOM F8]
+            Label {
+                Text("Ab jetzt gehen die Texte der KI-Modi an \(provider.displayName), wenn Apple Intelligence nicht übernimmt. Die Sprache selbst bleibt auf diesem Mac. Es gelten die Bedingungen und Kosten des Anbieters. Der Key liegt im Schlüsselbund dieses Macs.")
+                    .fixedSize(horizontal: false, vertical: true)
+            } icon: {
+                Image(systemName: "arrow.up.forward.circle.fill")
+                    .foregroundStyle(BlitztextTheme.accent)
+            }
+            .font(.ui(12))
+            .foregroundStyle(.secondary)
         }
-        .font(.ui(12))
-        .foregroundStyle(.secondary)
     }
 
     // MARK: - Bindings
@@ -138,6 +158,7 @@ struct MacAIProviderSection: View {
             set: { provider in
                 keyInput = ""
                 testState = .idle
+                CMProviderApproval.revoke() // [CM-CUSTOM F8]
                 appState.aiProvider = provider.map { AIProviderConfig(provider: $0) }
             }
         )
@@ -153,7 +174,13 @@ struct MacAIProviderSection: View {
     private var baseURLBinding: Binding<String> {
         Binding(
             get: { appState.aiProvider?.baseURL ?? "" },
-            set: { appState.aiProvider?.baseURL = $0.trimmingCharacters(in: .whitespaces) }
+            set: {
+                let address = $0.trimmingCharacters(in: .whitespaces)
+                guard address != appState.aiProvider?.baseURL else { return }
+                CMProviderApproval.revoke() // [CM-CUSTOM F8]
+                testState = .idle
+                appState.aiProvider?.baseURL = address
+            }
         )
     }
 
@@ -162,6 +189,20 @@ struct MacAIProviderSection: View {
     private func maskedKey(_ provider: AIProvider) -> String? {
         _ = appState.aiKeyRevision
         return APIKeyStore.maskedKey(for: provider)
+    }
+
+    private func isApproved(_ config: AIProviderConfig) -> Bool {
+        _ = appState.aiKeyRevision
+        return CMProviderApproval.allows(config)
+    }
+
+    private func approve(_ config: AIProviderConfig) {
+        guard CMProviderApproval.approve(config) else {
+            testState = .failed(L("Die Freigabe konnte nicht gespeichert werden, weil der Schlüsselbund nicht erreichbar ist."))
+            return
+        }
+        appState.aiKeyRevision += 1
+        testState = .idle
     }
 
     private func saveKey(_ provider: AIProvider) {
@@ -184,6 +225,7 @@ struct MacAIProviderSection: View {
                 testState = .ok
             } catch {
                 testState = .failed(error.localizedDescription)
+                CMDiagnostics.record("KI-Anbieter-Test \(config.provider.rawValue)/\(config.model)", error.localizedDescription) // [CM-CUSTOM F10]
             }
         }
     }

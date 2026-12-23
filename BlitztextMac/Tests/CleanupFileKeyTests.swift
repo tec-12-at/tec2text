@@ -76,7 +76,7 @@ final class CleanupFileKeyTests: XCTestCase {
                 mainURL: directory.appendingPathComponent(".\(name)"),
                 pendingURL: directory.appendingPathComponent(".\(name)-pending"),
                 seal: { try XCTUnwrap(AES.GCM.seal($0, using: key).combined) },
-                sealPending: { try XCTUnwrap(AES.GCM.seal($0, using: key).combined) },
+                editLegacy: { _, _ in nil },
                 open: { data in (try? AES.GCM.SealedBox(combined: data)).flatMap { try? AES.GCM.open($0, using: key) } },
                 keyIsUnavailable: { false },
                 migrateLegacy: { _ in }

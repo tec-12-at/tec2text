@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  [CM-CUSTOM F8] Eigene Datei, nicht Teil von Upstream. Doku: docs/custom/SECURITY_AUDIT.md
+
+  Entitlements für die ad-hoc-Signatur MIT Hardened Runtime (build.sh).
+  Gleiche Rechte wie BlitztextMac/Resources/BlitztextMac.entitlements, plus eine Ausnahme:
+
+  com.apple.security.cs.disable-library-validation
+    Nötig, weil ad-hoc signierte Apps keine Team-ID haben. Ohne diese Ausnahme verweigert
+    macOS das Laden der eingebetteten Bibliotheken (Sparkle.framework, im Debug-Build
+    Blitztext.debug.dylib): „mapping process and mapped file have different Team IDs“,
+    die App startet nicht. Getestet am 2026-11-08.
+    Die übrigen Schutzmechanismen der Hardened Runtime bleiben aktiv: kein Einschleusen per
+    DYLD_INSERT_LIBRARIES/DYLD_*-Variablen, kein Anhängen fremder Prozesse (kein get-task-allow),
+    kein ausführbarer Speicher ohne Signatur.
+-->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<false/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+</dict>
+</plist>

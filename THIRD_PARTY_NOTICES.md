@@ -12,6 +12,11 @@ The local model "Parakeet Ultra" is moondream/parakeet-ultra (https://huggingfac
 
 Earlier versions downloaded the local model "Parakeet v3", NVIDIA Parakeet TDT 0.6B v3 (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), converted to CoreML by FluidInference (https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml). Both are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The weights are downloaded on demand and not modified by Blitztext.
 
+## Speaker diarization (Community-1)
+
+<!-- [CM-CUSTOM] Added by Tec2Text, missing upstream. Checked on 2026-12-23. -->
+Telling speakers apart in meetings uses "speaker-diarization-community-1" by pyannote (https://huggingface.co/pyannote/speaker-diarization-community-1), converted to Core ML by FluidInference (https://huggingface.co/FluidInference/speaker-diarization-coreml, license scope in its NOTICE.md). The model set is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The weights are downloaded on demand and not modified.
+
 ## Gemma 4
 
 The optional local language models for meeting summaries on the Mac are Gemma 4 E4B and Gemma 4 12B by Google (https://huggingface.co/google/gemma-4-E4B-it, https://huggingface.co/google/gemma-4-12B-it), licensed under the Apache License 2.0, in the 4-bit MLX conversion by the MLX Community (https://huggingface.co/mlx-community/gemma-4-e4b-it-4bit, https://huggingface.co/mlx-community/gemma-4-12B-it-4bit). The weights are downloaded only when the user chooses to and are not modified by Blitztext.
