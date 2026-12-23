@@ -6,7 +6,7 @@ Tec2Text wandelt gesprochene Sprache auf Ihrem Mac in Text um und setzt ihn dort
 
 Tec2Text ist die erweiterte Fassung von **[Blitztext](https://blitztext.de)**, der freien Diktier-App von **Blackboat**, angepasst von TecOneTwo für den Mac. Was dazugekommen ist und warum: [Blitztext und Tec2Text](#13-blitztext-und-tec2text).
 
-> Stand: Version 1.21.1-cm4, Dezember 2026. Fragen und Fehler bitte über **Einstellungen › Über › Feedback senden** melden.
+> Stand: Version 1.21.1-cm5, Dezember 2026. Fragen und Fehler bitte über **Einstellungen › Über › Feedback senden** melden.
 
 ---
 

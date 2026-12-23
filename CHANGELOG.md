@@ -8,6 +8,13 @@ Gliederung je Version: **Neu** · **Geändert** · **Behoben** (Fehler) · **Sic
 
 ---
 
+## 1.21.1-cm5 – 2026-12-23
+
+Basis: Blitztext 1.21.1
+
+### Geändert
+- Erste Version, die Tec2Text selbst lädt und einrichtet. An den Funktionen ändert sich nichts.
+
 ## 1.21.1-cm4 – 2026-12-23
 
 Basis: Blitztext 1.21.1
