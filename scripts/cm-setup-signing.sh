@@ -1,5 +1,5 @@
 #!/bin/bash
-# [CM-CUSTOM F12] Feste Signatur für Tec2Text einrichten (einmalig pro Build-Mac).
+# [CM-CUSTOM F12] Feste Signatur für Tec12Text einrichten (einmalig pro Build-Mac).
 #
 # Warum: Ad-hoc signiert erkennt macOS jede neue Version als neue App. Die Freigaben
 # „Bedienungshilfen“ und „Mikrofon“ gelten dann nicht mehr und Nutzer müssen sie nach jedem

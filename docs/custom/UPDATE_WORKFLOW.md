@@ -23,13 +23,13 @@ Ziel: Neues Release von `cmagnussen/blitztext-app` übernehmen, **alle** eigenen
 6. `CHANGELOG.md` um die neue Version ergänzen (Neu / Geändert / Behoben / Sicherheit, übernommene Blitztext-Versionen in die Tabelle). Die Statusspalte in CUSTOM_FEATURES.md aktualisieren.
 7. Lokale Modelle prüfen: `python3 -I scripts/cm-check-models.py`. Das Ergebnis kommt in die Tabelle in CUSTOM_FEATURES.md.
 8. Texte: `scripts/cm-texts.py` läuft im Build mit. Es bricht ab und nennt geänderte Schlüssel sowie neue Upstream-Texte in Du-Form. Diese in `docs/custom/texte/freigegeben.json` nachziehen (`docs/custom/texte/README.md`) und dem Benutzer zur Freigabe zeigen. Modellliste in `CMModelPicker.swift` gegen die Anbieter-Dokus prüfen.
-9. Ins eigene Repo hochladen (https://github.com/tec-12-at/tec2text, Remote `tec2text`). Weil der Rebase die eigenen Commits neu aufsetzt, ist ein erzwungener Push nötig:
+9. Ins eigene Repo hochladen (https://github.com/tec-12-at/tec12text, Remote `tec12text`). Weil der Rebase die eigenen Commits neu aufsetzt, ist ein erzwungener Push nötig:
    ```bash
-   git tag -a v<version>-cm1 -m "Tec2Text <version>-cm1"
-   git push --force-with-lease tec2text main
-   git push tec2text v<version>-cm1   # nie --tags: sonst landen alte Sicherungen im Repo
+   git tag -a v<version>-cm1 -m "Tec12Text <version>-cm1"
+   git push --force-with-lease tec12text main
+   git push tec12text v<version>-cm1   # nie --tags: sonst landen alte Sicherungen im Repo
    ```
-   Danach **veröffentlichen**: `./scripts/cm-make-release.sh --publish` baut `Tec2Text.dmg` und `appcast.xml`, prüft beides und legt das GitHub-Release an. Erst dann bekommen installierte Apps das Update.
+   Danach **veröffentlichen**: `./scripts/cm-make-release.sh --publish` baut `Tec12Text.dmg` und `appcast.xml`, prüft beides und legt das GitHub-Release an. Erst dann bekommen installierte Apps das Update.
    `origin` bleibt das Original-Projekt (nur lesen).
 10. Handbuch (`HANDBUCH.md`) prüfen und an geänderte Bedienung anpassen.
 11. Optional: Installer-DMG neu bauen mit `./scripts/cm-make-installer-dmg.sh --encrypt` (landet in `Installationsdateien/`).

@@ -1,10 +1,10 @@
 <!-- [CM-CUSTOM F11] Startseite des Repos. Grafiken: ./scripts/cm-readme-bilder.sh -->
 <p align="center">
-  <img src="../docs/custom/branding/github/kopf.png" alt="Tec2Text: Sprechen statt tippen. Zwei Tasten halten und reden, Ihr Mac schreibt den Text dorthin, wo Ihr Cursor steht.">
+  <img src="../docs/custom/branding/github/kopf.png" alt="Tec12Text: Sprechen statt tippen. Zwei Tasten halten und reden, Ihr Mac schreibt den Text dorthin, wo Ihr Cursor steht.">
 </p>
 
 <p align="center">
-  <a href="https://github.com/tec-12-at/tec2text/releases/latest/download/Tec2Text.dmg"><img src="../docs/custom/branding/github/knopf.png" width="345" alt="Tec2Text herunterladen"></a>
+  <a href="https://github.com/tec-12-at/tec12text/releases/latest/download/Tec12Text.dmg"><img src="../docs/custom/branding/github/knopf.png" width="345" alt="Tec12Text herunterladen"></a>
 </p>
 
 <p align="center">
@@ -12,31 +12,31 @@
   Für Macs mit macOS 14 oder neuer.
 </p>
 
-Tec2Text ist die erweiterte Fassung von **[Blitztext](https://blitztext.de)**, der freien Diktier-App von **Blackboat**, angepasst von [TecOneTwo](https://www.tec12.at). [Mehr dazu weiter unten.](#blitztext-von-blackboat-die-grundlage)
+Tec12Text ist die erweiterte Fassung von **[Blitztext](https://blitztext.de)**, der freien Diktier-App von **Blackboat**, angepasst von [TecOneTwo](https://www.tec12.at). [Mehr dazu weiter unten.](#blitztext-von-blackboat-die-grundlage)
 
 ## Zum ersten Mal auf GitHub?
 
-GitHub ist eine Seite, auf der Programme samt Bauplan veröffentlicht werden. Sie brauchen hier kein Konto und müssen nichts über Programmierung wissen. Die Dateiliste und den grünen Knopf „Code“ können Sie ignorieren. **Für Sie zählt nur der Knopf „Tec2Text herunterladen“ hier oben.**
+GitHub ist eine Seite, auf der Programme samt Bauplan veröffentlicht werden. Sie brauchen hier kein Konto und müssen nichts über Programmierung wissen. Die Dateiliste und den grünen Knopf „Code“ können Sie ignorieren. **Für Sie zählt nur der Knopf „Tec12Text herunterladen“ hier oben.**
 
-## So installieren Sie Tec2Text
+## So installieren Sie Tec12Text
 
 Das dauert ein paar Minuten und ist nur einmal nötig.
 
 ### 1. Herunterladen und öffnen
 
-Klicken Sie auf **[Tec2Text herunterladen](https://github.com/tec-12-at/tec2text/releases/latest/download/Tec2Text.dmg)**. Öffnen Sie danach den Ordner **Downloads** und doppelklicken Sie auf **Tec2Text.dmg**.
+Klicken Sie auf **[Tec12Text herunterladen](https://github.com/tec-12-at/tec12text/releases/latest/download/Tec12Text.dmg)**. Öffnen Sie danach den Ordner **Downloads** und doppelklicken Sie auf **Tec12Text.dmg**.
 
-<img src="../docs/custom/branding/github/schritt-1.png" width="560" alt="Der Ordner Downloads mit der Datei Tec2Text.dmg">
+<img src="../docs/custom/branding/github/schritt-1.png" width="560" alt="Der Ordner Downloads mit der Datei Tec12Text.dmg">
 
 ### 2. In den Ordner „Programme“ ziehen
 
-Es öffnet sich ein Fenster. Ziehen Sie dort das Symbol **Tec2Text** auf den Ordner **Programme**.
+Es öffnet sich ein Fenster. Ziehen Sie dort das Symbol **Tec12Text** auf den Ordner **Programme**.
 
-<img src="../docs/custom/branding/github/schritt-2.png" width="560" alt="Das Symbol Tec2Text wird auf den Ordner Programme gezogen">
+<img src="../docs/custom/branding/github/schritt-2.png" width="560" alt="Das Symbol Tec12Text wird auf den Ordner Programme gezogen">
 
 ### 3. Beim ersten Start einmal erlauben
 
-Öffnen Sie den Ordner **Programme** und doppelklicken Sie auf **Tec2Text**. Ihr Mac meldet, dass er die App nicht überprüfen konnte. Klicken Sie auf **Fertig**, nicht auf „In den Papierkorb legen“.
+Öffnen Sie den Ordner **Programme** und doppelklicken Sie auf **Tec12Text**. Ihr Mac meldet, dass er die App nicht überprüfen konnte. Klicken Sie auf **Fertig**, nicht auf „In den Papierkorb legen“.
 
 Öffnen Sie dann **Systemeinstellungen › Datenschutz & Sicherheit**, scrollen Sie ganz nach unten und klicken Sie auf **Dennoch öffnen**. Bestätigen Sie mit Ihrem Mac-Passwort.
 
@@ -46,14 +46,14 @@ Es öffnet sich ein Fenster. Ziehen Sie dort das Symbol **Tec2Text** auf den Ord
 <summary><b>Warum warnt mein Mac?</b></summary>
 <br>
 
-Apple prüft Apps nur vorab, wenn der Anbieter ein kostenpflichtiges Entwicklerkonto bei Apple hat. Für Tec2Text gibt es das derzeit nicht, deshalb kennt Ihr Mac die App noch nicht. Laden Sie Tec2Text nur von dieser Seite. Der gesamte Bauplan der App ist hier öffentlich einsehbar. Apple beschreibt den Weg selbst: [Apps auf dem Mac sicher öffnen](https://support.apple.com/de-de/102445).
+Apple prüft Apps nur vorab, wenn der Anbieter ein kostenpflichtiges Entwicklerkonto bei Apple hat. Für Tec12Text gibt es das derzeit nicht, deshalb kennt Ihr Mac die App noch nicht. Laden Sie Tec12Text nur von dieser Seite. Der gesamte Bauplan der App ist hier öffentlich einsehbar. Apple beschreibt den Weg selbst: [Apps auf dem Mac sicher öffnen](https://support.apple.com/de-de/102445).
 </details>
 
 ### 4. Dem Assistenten folgen
 
-Tec2Text begleitet Sie durch drei Schritte: Mikrofon erlauben, Einfügen erlauben, Spracherkennung laden (einmalig ca. 630 MB). Danach klappt das Diktieren auch ohne Internet.
+Tec12Text begleitet Sie durch drei Schritte: Mikrofon erlauben, Einfügen erlauben, Spracherkennung laden (einmalig ca. 630 MB). Danach klappt das Diktieren auch ohne Internet.
 
-<img src="../docs/custom/branding/github/schritt-4.png" width="560" alt="Einrichtungs-Assistent von Tec2Text mit drei Schritten">
+<img src="../docs/custom/branding/github/schritt-4.png" width="560" alt="Einrichtungs-Assistent von Tec12Text mit drei Schritten">
 
 ### Fertig. Probieren Sie es aus
 
@@ -61,11 +61,11 @@ Tec2Text begleitet Sie durch drei Schritte: Mikrofon erlauben, Einfügen erlaube
 2. Halten Sie **fn** und **Shift** gedrückt und sprechen Sie. Auf Tastaturen ohne fn-Taste nehmen Sie **Ctrl** und **Shift**.
 3. Lassen Sie los. Der Text steht da.
 
-Sie finden Tec2Text oben rechts in der Menüleiste, nicht im Dock. Alles Weitere steht im **[Handbuch](../HANDBUCH.md)**.
+Sie finden Tec12Text oben rechts in der Menüleiste, nicht im Dock. Alles Weitere steht im **[Handbuch](../HANDBUCH.md)**.
 
 ## So sieht es aus
 
-<img src="../docs/custom/branding/github/ansichten.png" alt="Links das Menü von Tec2Text zum Diktieren, rechts ein ausgewertetes Meeting mit Zusammenfassung, Entscheidungen und To-dos">
+<img src="../docs/custom/branding/github/ansichten.png" alt="Links das Menü von Tec12Text zum Diktieren, rechts ein ausgewertetes Meeting mit Zusammenfassung, Entscheidungen und To-dos">
 
 - **Diktieren** in jeder App, Wort für Wort.
 - **Umformulieren lassen:** flüssiger, sachlicher, mit Emojis oder nach Ihrer eigenen Anweisung.
@@ -74,22 +74,22 @@ Sie finden Tec2Text oben rechts in der Menüleiste, nicht im Dock. Alles Weitere
 
 ## Häufige Fragen
 
-**Was kostet Tec2Text?**
+**Was kostet Tec12Text?**
 Nichts. Auch die Spracherkennung ist kostenlos. Sie laden nur einmal das Sprachmodell, das Sie verwenden.
 
 **Brauche ich einen API-Key oder ein KI-Abo?**
-Nein. Diktat, Audiodateien und Meeting-Mitschriften funktionieren ohne. Für das Umformulieren nutzt Tec2Text Apple Intelligence, ebenfalls kostenlos (Mac mit Apple-Chip, macOS 26 oder neuer). Nur wenn Sie dafür lieber einen eigenen KI-Anbieter wie OpenAI verwenden, brauchen Sie dessen API-Key und zahlen direkt dort.
+Nein. Diktat, Audiodateien und Meeting-Mitschriften funktionieren ohne. Für das Umformulieren nutzt Tec12Text Apple Intelligence, ebenfalls kostenlos (Mac mit Apple-Chip, macOS 26 oder neuer). Nur wenn Sie dafür lieber einen eigenen KI-Anbieter wie OpenAI verwenden, brauchen Sie dessen API-Key und zahlen direkt dort.
 
 **Welches Sprachmodell soll ich nehmen?**
 **Parakeet Ultra.** Es ist voreingestellt, schnell und auf Deutsch sehr genau. Whisper brauchen Sie nur für Sprachen außerhalb Europas. [Vergleich im Handbuch](../HANDBUCH.md#kosten-und-modelle)
 
 **Muss ich Updates selbst installieren?**
-Nein. Tec2Text sucht täglich nach neuen Versionen und richtet sie ein, wenn Sie Ihren Mac gerade nicht benutzen. Neue Sprachmodelle kommen auf demselben Weg.
+Nein. Tec12Text sucht täglich nach neuen Versionen und richtet sie ein, wenn Sie Ihren Mac gerade nicht benutzen. Neue Sprachmodelle kommen auf demselben Weg.
 
 **Wohin geht meine Stimme?**
 Nirgendwohin. Die Aufnahme wird auf Ihrem Mac in Text umgewandelt. [Datenschutz im Detail](../HANDBUCH.md#9-datenschutz-was-bleibt-auf-dem-mac)
 
-**Läuft Tec2Text auf Windows, iPhone oder iPad?**
+**Läuft Tec12Text auf Windows, iPhone oder iPad?**
 Nein, nur auf dem Mac.
 
 **Es klappt etwas nicht.**
@@ -97,11 +97,11 @@ Schauen Sie ins Handbuch unter [Probleme lösen](../HANDBUCH.md#10-probleme-lös
 
 ## Blitztext von Blackboat, die Grundlage
 
-Tec2Text gäbe es ohne **Blitztext** nicht. [Blitztext](https://blitztext.de) ist eine freie Diktier-App für den Mac, entwickelt und gepflegt von **Blackboat**. Spracherkennung, KI-Modi und Meetings stammen von dort. TecOneTwo übernimmt neue Blitztext-Versionen und ergänzt, was im Alltag gefehlt hat. Danke an Blackboat und alle, die an Blitztext mitarbeiten.
+Tec12Text gäbe es ohne **Blitztext** nicht. [Blitztext](https://blitztext.de) ist eine freie Diktier-App für den Mac, entwickelt und gepflegt von **Blackboat**. Spracherkennung, KI-Modi und Meetings stammen von dort. TecOneTwo übernimmt neue Blitztext-Versionen und ergänzt, was im Alltag gefehlt hat. Danke an Blackboat und alle, die an Blitztext mitarbeiten.
 
-Tec2Text ist eine eigenständige App. Sie ist kein Produkt von Blackboat und wird von Blackboat nicht betreut. Das Original finden Sie auf [blitztext.de](https://blitztext.de) und [GitHub](https://github.com/cmagnussen/blitztext-app).
+Tec12Text ist eine eigenständige App. Sie ist kein Produkt von Blackboat und wird von Blackboat nicht betreut. Das Original finden Sie auf [blitztext.de](https://blitztext.de) und [GitHub](https://github.com/cmagnussen/blitztext-app).
 
-### Was Tec2Text ergänzt und warum
+### Was Tec12Text ergänzt und warum
 
 | Ergänzung | Warum das hilft |
 |---|---|
@@ -121,12 +121,12 @@ Tec2Text ist eine eigenständige App. Sie ist kein Produkt von Blackboat und wir
 <summary><b>Für Entwicklerinnen und Entwickler</b></summary>
 <br>
 
-Alle Ergänzungen (F1–F15) mit technischen Details: [CUSTOM_FEATURES.md](../docs/custom/CUSTOM_FEATURES.md). Versionen: [CHANGELOG.md](../CHANGELOG.md), [Releases](https://github.com/tec-12-at/tec2text/releases). Sicherheit: [SECURITY_AUDIT.md](../docs/custom/SECURITY_AUDIT.md).
+Alle Ergänzungen (F1–F15) mit technischen Details: [CUSTOM_FEATURES.md](../docs/custom/CUSTOM_FEATURES.md). Versionen: [CHANGELOG.md](../CHANGELOG.md), [Releases](https://github.com/tec-12-at/tec12text/releases). Sicherheit: [SECURITY_AUDIT.md](../docs/custom/SECURITY_AUDIT.md).
 
 Voraussetzungen: macOS 14+, Xcode mit Metal Toolchain, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
-./build.sh            # baut Tec2Text.app (Apple-Chip und Intel)
+./build.sh            # baut Tec12Text.app (Apple-Chip und Intel)
 ./build.sh --install  # baut und legt die App in /Applications
 ```
 

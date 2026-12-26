@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # [CM-CUSTOM F7] Eigenes Skript, nicht Teil von Upstream. Doku: docs/custom/CUSTOM_FEATURES.md
 #
-# Tec2Text-Branding (TecOneTwo CI-Kurzmanual V1.1) für einen eigenen Build.
+# Tec12Text-Branding (TecOneTwo CI-Kurzmanual V1.1) für einen eigenen Build.
 #
 # Arbeitet NUR auf einer Arbeitskopie der Quellen (build.sh spiegelt das Repo nach
 # ~/Library/Caches/blitztext-build/branded-src). Das Repo selbst bleibt upstream-nah, damit
@@ -14,7 +14,7 @@
 #
 # Bewusst NICHT geändert: Bundle-ID app.blitztext.mac, Ordner „Application Support/Blitztext“,
 # Schlüsselbund-Einträge, UserDefaults-Schlüssel und Startargumente. So bleiben Einstellungen,
-# Modelle, API-Keys und macOS-Freigaben beim Wechsel von Blitztext auf Tec2Text erhalten.
+# Modelle, API-Keys und macOS-Freigaben beim Wechsel von Blitztext auf Tec12Text erhalten.
 
 import json
 import shutil
@@ -25,8 +25,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cm_swift_literals import WORD, inner_literals, literals, norm_key, norm_literal  # noqa: E402
 
-APP_NAME = "Tec2Text"
-MARK = "// [CM-CUSTOM F7] Beim Build von scripts/cm-branding.py angepasst (Tec2Text-Branding)."
+APP_NAME = "Tec12Text"
+MARK = "// [CM-CUSTOM F7] Beim Build von scripts/cm-branding.py angepasst (Tec12Text-Branding)."
 
 # Modusnamen: „Blitztext“ ist eine fremde Marke (TRADEMARKS.md), daher neutrale Namen.
 # Über L(), damit sie auch in der englischen Oberfläche übersetzt erscheinen (Katalogeinträge
@@ -46,9 +46,9 @@ TARGETED = [
       for old, new in MODE_NAMES.items()],
     # Verschachteltes Literal in einer Interpolation (vom allgemeinen Ersetzen nicht erfasst).
     ("BlitztextMac/App/MenuBarStatusController.swift",
-     '?? "Blitztext"): \\(message)', '?? "Tec2Text"): \\(message)'),
+     '?? "Blitztext"): \\(message)', '?? "Tec12Text"): \\(message)'),
     # --- Markenzeile oben im Popover -------------------------------------------------------
-    ("BlitztextMac/Features/MenuBar/MenuBarView.swift", "BrandRow()", "CMTec2TextBrandRow()"),
+    ("BlitztextMac/Features/MenuBar/MenuBarView.swift", "BrandRow()", "CMTec12TextBrandRow()"),
     # --- App-Name in Finder und Dock -------------------------------------------------------
     ("BlitztextMac/project.yml", "APP_DISPLAY_NAME: Blitztext", f"APP_DISPLAY_NAME: {APP_NAME}"),
     # --- Schrift: Montserrat statt Public Sans --------------------------------------------
@@ -109,7 +109,7 @@ TARGETED = [
      "private static let night = BlackboatColor.hex(0x263E46)"),
 ]
 
-# Allgemein: „Blitztext“ als eigenes Wort in Swift-Textliteralen → „Tec2Text“.
+# Allgemein: „Blitztext“ als eigenes Wort in Swift-Textliteralen → „Tec12Text“.
 # Literale, die zugleich Schlüssel im Übersetzungskatalog sind (seit Blitztext 1.21), bleiben
 # im Code unverändert – sonst fände die App die Übersetzung nicht. Dort ändert sich der Wert.
 # Ausgenommen: Dateien mit technischen Namen (Pfade, Schlüsselbund, Audiogeräte) und
@@ -118,7 +118,7 @@ GENERIC_EXCLUDE = {
     "BlitztextMac/Services/AppSupportPaths.swift",
     "BlitztextMac/Services/KeychainService.swift",
     "BlitztextMac/Services/SystemAudioCapture.swift",
-    "BlitztextMac/Views/CMTec2TextMark.swift",
+    "BlitztextMac/Views/CMTec12TextMark.swift",
 }
 CATALOG = "BlitztextMac/Resources/Localizable.xcstrings"
 INFO_CATALOG = "BlitztextMac/Resources/InfoPlist.xcstrings"
@@ -275,7 +275,7 @@ def main() -> int:
             if WORD.search(src[a:b]) and norm_literal(src[a:b]) not in keys:
                 leftover.append(f"{rel}:{src.count(chr(10), 0, a) + 1}")
 
-    print(f"🎨 Tec2Text-Branding: {len(TARGETED)} gezielte Regeln, {generic_hits} Texte im Code und {catalog_hits} im Katalog „Blitztext“ → „{APP_NAME}“,")
+    print(f"🎨 Tec12Text-Branding: {len(TARGETED)} gezielte Regeln, {generic_hits} Texte im Code und {catalog_hits} im Katalog „Blitztext“ → „{APP_NAME}“,")
     print(f"   {written} Dateien geändert, {len(ASSETS)} Assets und {icon_count} App-Icon-Größen kopiert.")
     if leftover:
         print("⚠️  Noch „Blitztext“ in Texten:", ", ".join(leftover[:10]))

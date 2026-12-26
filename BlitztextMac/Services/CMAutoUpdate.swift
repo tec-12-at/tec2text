@@ -2,12 +2,12 @@ import AppKit
 import Observation
 import Sparkle
 
-// [CM-CUSTOM F15] Automatische Updates aus dem eigenen Tec2Text-Kanal.
+// [CM-CUSTOM F15] Automatische Updates aus dem eigenen Tec12Text-Kanal.
 //
 // Sparkle prüft einmal täglich die Releases von TecOneTwo und lädt neue Versionen still im
 // Hintergrund (SUAutomaticallyUpdate, gesetzt in build.sh). Von sich aus richtet Sparkle ein
 // geladenes Update erst beim Beenden der App ein. Eine Menüleisten-App läuft aber oft wochenlang.
-// Deshalb startet Tec2Text sich selbst neu, sobald der Mac ein paar Minuten nicht benutzt wird
+// Deshalb startet Tec12Text sich selbst neu, sobald der Mac ein paar Minuten nicht benutzt wird
 // und nichts läuft (Diktat, Meeting, Audiodatei, Download, offenes Fenster).
 // Wer nicht warten will, klickt im Menü auf „Jetzt“.
 // Doku: docs/custom/CUSTOM_FEATURES.md › F15

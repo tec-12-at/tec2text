@@ -1,6 +1,6 @@
 ---
 name: Fehler melden
-about: Etwas in Tec2Text funktioniert nicht
+about: Etwas in Tec12Text funktioniert nicht
 title: ""
 labels: bug
 assignees: ""
@@ -22,7 +22,7 @@ assignees: ""
 
 - macOS-Version:
 - Mac-Modell und Chip:
-- Tec2Text-Version (Einstellungen › Über):
+- Tec12Text-Version (Einstellungen › Über):
 - Sprachmodell:
 - KI-Anbieter, falls genutzt (ohne Key):
 

@@ -43,7 +43,7 @@ verify_universal_app() {
     local binary_path
     local archs
 
-    # [CM-CUSTOM F7] Das Bundle kann „Tec2Text.app“ heißen, das Binary bleibt „Blitztext“:
+    # [CM-CUSTOM F7] Das Bundle kann „Tec12Text.app“ heißen, das Binary bleibt „Blitztext“:
     # deshalb den Namen aus CFBundleExecutable lesen statt aus dem Ordnernamen.
     app_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app_path/Contents/Info.plist" 2>/dev/null || basename "$app_path" .app)"
     binary_path="$app_path/Contents/MacOS/$app_name"
@@ -80,14 +80,14 @@ PROJECT_FILE="$PROJECT_DIR/BlitztextMac.xcodeproj"
 # (cmagnussen/blitztext-app PR #5)
 DERIVED_DATA_PATH="$HOME/Library/Caches/blitztext-build/derivedData"
 
-# [CM-CUSTOM F7] Tec2Text-Branding (TecOneTwo-CI). Das Repo bleibt upstream-nah: die Quellen
+# [CM-CUSTOM F7] Tec12Text-Branding (TecOneTwo-CI). Das Repo bleibt upstream-nah: die Quellen
 # werden in eine Arbeitskopie gespiegelt, dort ersetzt scripts/cm-branding.py Texte, Farben,
-# Schrift und Icons, gebaut wird aus der Arbeitskopie. Ergebnis: Tec2Text.app.
+# Schrift und Icons, gebaut wird aus der Arbeitskopie. Ergebnis: Tec12Text.app.
 # Ohne Branding (Original-Look): CM_BRANDING=0 ./build.sh
 APP_BUNDLE_NAME="Blitztext"
 if [ "${CM_BRANDING:-1}" = "1" ]; then
     BRANDED_ROOT="$HOME/Library/Caches/blitztext-build/branded-src"
-    echo "🎨 Bereite Tec2Text-Branding vor (Arbeitskopie: $BRANDED_ROOT) ..."
+    echo "🎨 Bereite Tec12Text-Branding vor (Arbeitskopie: $BRANDED_ROOT) ..."
     mkdir -p "$BRANDED_ROOT"
     # --delete räumt nur die eigene Arbeitskopie im Build-Cache auf, nie das Repo.
     rsync -a --delete \
@@ -100,7 +100,7 @@ if [ "${CM_BRANDING:-1}" = "1" ]; then
     /usr/bin/python3 -I "$SCRIPT_DIR/scripts/cm-texts.py" "$BRANDED_ROOT" "$SCRIPT_DIR"
     PROJECT_DIR="$BRANDED_ROOT/BlitztextMac"
     PROJECT_FILE="$PROJECT_DIR/BlitztextMac.xcodeproj"
-    APP_BUNDLE_NAME="Tec2Text"
+    APP_BUNDLE_NAME="Tec12Text"
 fi
 cd "$PROJECT_DIR"
 
@@ -239,7 +239,7 @@ fi
 # im Projektordner (cmagnussen/blitztext-app PR #16).
 if [ "$INSTALL_APP" = true ]; then
     APPS_DIR="/Applications"
-    DEST="$APPS_DIR/$APP_BUNDLE_NAME.app" # [CM-CUSTOM F7] Tec2Text.app, eine alte Blitztext.app bleibt unberührt
+    DEST="$APPS_DIR/$APP_BUNDLE_NAME.app" # [CM-CUSTOM F7] Tec12Text.app, eine alte Blitztext.app bleibt unberührt
     if [ ! -w "$APPS_DIR" ]; then
         echo "❌ /Applications ist nicht beschreibbar."
         echo "   Fuehre den Befehl mit passenden Rechten erneut aus oder ziehe die App manuell nach /Applications."

@@ -5,7 +5,7 @@ import Foundation
 //
 // Parakeet Ultra ist auf Deutsch genauer und vielfach schneller als Whisper und wird für
 // Meetings gebraucht (Wort-Zeitpunkte für die Zuordnung zu Personen). Installationen über die
-// Installer-DMG oder ältere Versionen haben aber oft nur Whisper. Deshalb lädt Tec2Text
+// Installer-DMG oder ältere Versionen haben aber oft nur Whisper. Deshalb lädt Tec12Text
 // Parakeet beim ersten Start einmal im Hintergrund nach (ca. 630 MB, kostenlos, CC BY 4.0),
 // sagt das vorher in einem Hinweis und stellt nach dem Download automatisch auf Parakeet um.
 // Whisper bleibt installiert und lässt sich unter Einstellungen › Modelle wieder wählen
@@ -76,11 +76,11 @@ enum CMParakeetDefault {
         alert.icon = app.applicationIconImage
         alert.messageText = "Neue Spracherkennung wird eingerichtet"
         alert.informativeText = """
-        Tec2Text lädt jetzt einmalig die Spracherkennung „Parakeet“ (ca. 630 MB). \
+        Tec12Text lädt jetzt einmalig die Spracherkennung „Parakeet“ (ca. 630 MB). \
         Sie ist schneller und auf Deutsch genauer als die bisherige und wird für Meetings gebraucht.
 
-        Der Download läuft im Hintergrund – Sie können Tec2Text währenddessen wie gewohnt nutzen. \
-        Danach stellt Tec2Text automatisch um. Parakeet ist kostenlos und arbeitet ohne Internet auf diesem Mac.
+        Der Download läuft im Hintergrund – Sie können Tec12Text währenddessen wie gewohnt nutzen. \
+        Danach stellt Tec12Text automatisch um. Parakeet ist kostenlos und arbeitet ohne Internet auf diesem Mac.
         """
         alert.addButton(withTitle: "OK")
         alert.runModal()

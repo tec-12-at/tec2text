@@ -14,7 +14,7 @@ Earlier versions downloaded the local model "Parakeet v3", NVIDIA Parakeet TDT 0
 
 ## Speaker diarization (Community-1)
 
-<!-- [CM-CUSTOM] Added by Tec2Text, missing upstream. Checked on 2026-12-23. -->
+<!-- [CM-CUSTOM] Added by Tec12Text, missing upstream. Checked on 2026-12-23. -->
 Telling speakers apart in meetings uses "speaker-diarization-community-1" by pyannote (https://huggingface.co/pyannote/speaker-diarization-community-1), converted to Core ML by FluidInference (https://huggingface.co/FluidInference/speaker-diarization-coreml, license scope in its NOTICE.md). The model set is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The weights are downloaded on demand and not modified.
 
 ## Gemma 4

@@ -4,11 +4,11 @@ import Security
 // [CM-CUSTOM F12] Verständlicher Hinweis, bevor macOS nach einem Update nach dem Schlüsselbund fragt.
 //
 // Ohne Apple-Team-ID bindet macOS Schlüsselbund-Einträge an den Fingerabdruck eines Builds.
-// Nach jedem Update fragt macOS deshalb einmal, ob Tec2Text auf seine Einträge zugreifen darf
+// Nach jedem Update fragt macOS deshalb einmal, ob Tec12Text auf seine Einträge zugreifen darf
 // (KI-Schlüssel „app.blitztext.ai-provider“, Schlüssel für Verlauf und Meetings
 // „app.blitztext.file-key“). Ohne Erklärung wirkt das verdächtig.
 //
-// Ablauf: Tec2Text fragt die Einträge zuerst still ab (Dialoge abgeschaltet). Würde macOS
+// Ablauf: Tec12Text fragt die Einträge zuerst still ab (Dialoge abgeschaltet). Würde macOS
 // nachfragen, erscheint vorher dieser Hinweis; danach folgt die macOS-Abfrage wie gewohnt.
 // Ist alles erlaubt, erscheint nichts. Läuft vor dem Aufbau des App-Zustands (AppDelegate),
 // weil dieser den Schlüsselbund schon liest.
@@ -30,9 +30,9 @@ enum CMKeychainUpdateNotice {
         let alert = NSAlert()
         alert.alertStyle = .informational
         alert.icon = app.applicationIconImage
-        alert.messageText = "Tec2Text wurde aktualisiert"
+        alert.messageText = "Tec12Text wurde aktualisiert"
         alert.informativeText = """
-        Gleich fragt macOS einmal, ob Tec2Text seine gespeicherten Daten im Schlüsselbund verwenden darf: \
+        Gleich fragt macOS einmal, ob Tec12Text seine gespeicherten Daten im Schlüsselbund verwenden darf: \
         Ihren KI-Schlüssel und den Schlüssel für Verlauf und Meetings. Das ist nach einem Update normal.
 
         Bitte geben Sie Ihr Mac-Passwort ein und klicken Sie auf „Immer erlauben“ – \

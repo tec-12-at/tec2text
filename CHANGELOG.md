@@ -1,12 +1,21 @@
-# Versionsverlauf Tec2Text
+# Versionsverlauf Tec12Text
 
-Alle Änderungen von Tec2Text, jüngste zuerst. Ab 1.21.1-cm4 hat jede Version einen Git-Tag und ein [GitHub-Release](https://github.com/tec-12-at/tec2text/releases). Ältere Versionen gibt es nur noch in dieser Liste. Details zu den Funktionen F1–F15: [docs/custom/CUSTOM_FEATURES.md](docs/custom/CUSTOM_FEATURES.md).
+Alle Änderungen von Tec12Text (bis 1.21.1-cm6 unter dem Namen Tec2Text), jüngste zuerst. Ab 1.21.1-cm4 hat jede Version einen Git-Tag und ein [GitHub-Release](https://github.com/tec-12-at/tec12text/releases). Ältere Versionen gibt es nur noch in dieser Liste. Details zu den Funktionen F1–F15: [docs/custom/CUSTOM_FEATURES.md](docs/custom/CUSTOM_FEATURES.md).
 
-Tec2Text basiert auf [Blitztext](https://github.com/cmagnussen/blitztext-app) (MIT-Lizenz). Versionsnummern: `<Blitztext-Version>-cm<n>`.
+Tec12Text basiert auf [Blitztext](https://github.com/cmagnussen/blitztext-app) (MIT-Lizenz). Versionsnummern: `<Blitztext-Version>-cm<n>`.
 
 Gliederung je Version: **Neu** · **Geändert** · **Behoben** (Fehler) · **Sicherheit** · **Bekannte Einschränkungen**
 
 ---
+
+## 1.21.1-cm7 – 2026-12-26
+
+Basis: Blitztext 1.21.1
+
+### Geändert
+- **Tec2Text heißt jetzt Tec12Text.** Einstellungen, Sprachmodelle, Verlauf und Freigaben bleiben erhalten. Nach dem Update benennt sich die App im Ordner „Programme“ selbst um, startet einmal neu und weist einmal auf den neuen Namen hin.
+- Liegt nach einem neuen Download noch die alte Tec2Text.app im Ordner „Programme“, bietet Tec12Text an, sie in den Papierkorb zu legen.
+- Der Download heißt jetzt `Tec12Text.dmg`, das Projekt auf GitHub `tec12text`. Alte Links führen weiter dorthin.
 
 ## 1.21.1-cm6 – 2026-12-23
 

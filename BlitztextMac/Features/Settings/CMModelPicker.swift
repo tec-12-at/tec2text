@@ -16,7 +16,7 @@ struct CMModelChoice: Identifiable, Equatable {
 }
 
 enum CMModelChoices {
-    /// Von OpenAI abgekündigte Modelle, die Tec2Text einmalig auf `recommendedOpenAI` umstellt.
+    /// Von OpenAI abgekündigte Modelle, die Tec12Text einmalig auf `recommendedOpenAI` umstellt.
     static let retiredOpenAI: Set<String> = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-5-mini"]
     static let recommendedOpenAI = "gpt-6-luna"
 

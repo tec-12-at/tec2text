@@ -1,6 +1,6 @@
 ---
 name: Idee vorschlagen
-about: Ein Wunsch oder eine Verbesserung für Tec2Text
+about: Ein Wunsch oder eine Verbesserung für Tec12Text
 title: ""
 labels: enhancement
 assignees: ""

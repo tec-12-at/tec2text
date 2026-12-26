@@ -3,15 +3,15 @@ import SwiftUI
 // [CM-CUSTOM F7] Eigene Erweiterung, nicht Teil von Upstream (cmagnussen/blitztext-app).
 // Doku: docs/custom/CUSTOM_FEATURES.md
 //
-// Tec2Text-Bildzeichen (App-Icon C „Sprechblase“) und die Markenzeile oben im Popover.
+// Tec12Text-Bildzeichen (App-Icon C „Sprechblase“) und die Markenzeile oben im Popover.
 // scripts/cm-branding.py ersetzt beim Build `BrandRow()` („Blitztext by Blackboat“) durch
-// `CMTec2TextBrandRow()`. Ohne Branding-Build (CM_BRANDING=0) bleibt diese Datei ungenutzt.
+// `CMTec12TextBrandRow()`. Ohne Branding-Build (CM_BRANDING=0) bleibt diese Datei ungenutzt.
 //
 // Farben nach TecOneTwo CI-Kurzmanual V1.1: Türkis #2FB0B5, Petrolgrau #263E46.
 // Geometrie identisch mit docs/custom/branding/tec2text-icon/AppIcon-master.svg
 // (Koordinatensystem 168 × 168).
 
-enum CMTec2TextColors {
+enum CMTec12TextColors {
     /// CI Türkis #2FB0B5
     static let tuerkis = Color(red: 47 / 255, green: 176 / 255, blue: 181 / 255)
     /// CI Petrolgrau #263E46
@@ -20,7 +20,7 @@ enum CMTec2TextColors {
 
 /// App-Icon C als Vektor: türkise Fläche, Sprechblase in Petrol, weiße Pegelbalken.
 /// Unter 40 pt drei kräftige Balken statt fünf, damit es scharf bleibt (wie AppIcon-32.svg).
-struct CMTec2TextMark: View {
+struct CMTec12TextMark: View {
     var size: CGFloat = 26
 
     var body: some View {
@@ -33,7 +33,7 @@ struct CMTec2TextMark: View {
 
             context.fill(
                 Path(roundedRect: rect(0, 0, 168, 168), cornerRadius: 38 * s, style: .continuous),
-                with: .color(CMTec2TextColors.tuerkis)
+                with: .color(CMTec12TextColors.tuerkis)
             )
 
             var bubble = Path(roundedRect: rect(26, 40, 116, 80), cornerRadius: 16 * s, style: .circular)
@@ -41,7 +41,7 @@ struct CMTec2TextMark: View {
             bubble.addLine(to: point(54, 142))
             bubble.addLine(to: point(54, 119))
             bubble.closeSubpath()
-            context.fill(bubble, with: .color(CMTec2TextColors.petrol))
+            context.fill(bubble, with: .color(CMTec12TextColors.petrol))
 
             let compact = size < 40
             let bars: [(x: CGFloat, top: CGFloat, bottom: CGFloat)] = compact
@@ -63,13 +63,13 @@ struct CMTec2TextMark: View {
     }
 }
 
-/// Ersatz für `BrandRow` („Blitztext by Blackboat“): Bildzeichen, „Tec2Text“, „by TecOneTwo“.
-struct CMTec2TextBrandRow: View {
+/// Ersatz für `BrandRow` („Blitztext by Blackboat“): Bildzeichen, „Tec12Text“, „by TecOneTwo“.
+struct CMTec12TextBrandRow: View {
     var body: some View {
         HStack(spacing: 9) {
-            CMTec2TextMark(size: 26)
+            CMTec12TextMark(size: 26)
             VStack(alignment: .leading, spacing: 0) {
-                Text("Tec2Text")
+                Text("Tec12Text")
                     .font(.ui(15, .bold))
                 Text("by TecOneTwo")
                     .font(.ui(11))
@@ -77,6 +77,6 @@ struct CMTec2TextBrandRow: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Tec2Text by TecOneTwo")
+        .accessibilityLabel("Tec12Text by TecOneTwo")
     }
 }

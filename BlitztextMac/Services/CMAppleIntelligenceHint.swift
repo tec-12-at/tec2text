@@ -8,7 +8,7 @@ import FoundationModels
 //
 // Kann der Mac Apple Intelligence (Apple-Chip, macOS 26+), ist sie aber in den
 // Systemeinstellungen aus, laufen die KI-Modi still über den KI-Anbieter (OpenAI) – obwohl sie
-// auf dem Mac laufen könnten, privater und ohne Kosten. Tec2Text weist einmal darauf hin und
+// auf dem Mac laufen könnten, privater und ohne Kosten. Tec12Text weist einmal darauf hin und
 // öffnet auf Wunsch die passende Seite der Systemeinstellungen. Bei Macs, die Apple
 // Intelligence nicht können (Intel, älteres macOS), erscheint nichts.
 // Doku: docs/custom/CUSTOM_FEATURES.md › F14

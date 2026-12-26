@@ -1,7 +1,7 @@
 import Foundation
 
 // [CM-CUSTOM F9] Zusätzliche Tooltips für Einstellungen, die ohne Erklärung unklar waren.
-// Texte freigegeben über die Tec2Text-Textfreigabe (docs/custom/texte/).
+// Texte freigegeben über die Tec12Text-Textfreigabe (docs/custom/texte/).
 // Doku: docs/custom/CUSTOM_FEATURES.md › F9
 enum CMSettingsHelp {
     /// Einstellungen › Modelle › KI-Modi (Auswahl „Zuerst auf diesem Mac“ / „Immer KI-Anbieter“).
@@ -11,9 +11,9 @@ enum CMSettingsHelp {
     static let aiModesOverview = "Diese Modi lassen Ihr Diktat von einer KI umschreiben. Das reine Diktat (Wort für Wort) braucht keine KI."
 }
 
-// [CM-CUSTOM F11] Handbuch im Repo tec-12-at/tec2text (HANDBUCH.md).
+// [CM-CUSTOM F11] Handbuch im Repo tec-12-at/tec12text (HANDBUCH.md).
 // Solange das Repo privat ist, öffnet der Link nur für angemeldete Mitglieder.
 enum CMManual {
-    static let url = URL(string: "https://github.com/tec-12-at/tec2text/blob/main/HANDBUCH.md")!
+    static let url = URL(string: "https://github.com/tec-12-at/tec12text/blob/main/HANDBUCH.md")!
     static let help = "Öffnet das Handbuch mit Anleitung, Einstellungen und Hilfe bei Problemen im Browser."
 }

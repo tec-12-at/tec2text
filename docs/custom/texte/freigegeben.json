@@ -1,5 +1,5 @@
 {
- "hinweis": "Sie-Texte für Tec2Text. key = deutscher Originaltext von Blitztext (Schlüssel im Katalog), de/en = Text in Tec2Text. status: ok = vom Benutzer freigegeben, neu = noch nicht freigegeben. Platzhalter %@/%lld müssen erhalten bleiben.",
+ "hinweis": "Sie-Texte für Tec12Text. key = deutscher Originaltext von Blitztext (Schlüssel im Katalog), de/en = Text in Tec12Text. status: ok = vom Benutzer freigegeben, neu = noch nicht freigegeben. Platzhalter %@/%lld müssen erhalten bleiben.",
  "upstream": "1.21.1",
  "texte": [
   {
@@ -44,7 +44,7 @@
   },
   {
    "key": "%@, %@. Im Blitztext-Menü unter Meeting.",
-   "de": "%@, %@. Zu finden im Tec2Text-Menü unter „Meeting“.",
+   "de": "%@, %@. Zu finden im Tec12Text-Menü unter „Meeting“.",
    "status": "ok"
   },
   {
@@ -59,7 +59,7 @@
   },
   {
    "key": "%lld %%. Du kannst Blitztext weiter nutzen.",
-   "de": "%lld %%. Sie können Tec2Text währenddessen weiter nutzen.",
+   "de": "%lld %%. Sie können Tec12Text währenddessen weiter nutzen.",
    "status": "ok"
   },
   {
@@ -69,7 +69,7 @@
   },
   {
    "key": "Ab macOS 27.3 heißt die Freigabe zum Einfügen anders. Blitztext zeigt dir die neuen Schritte. Reicht die Freigabe nicht, bleibt das Diktat in der Zwischenablage.",
-   "de": "Ab macOS 27.3 heißt die Freigabe zum Einfügen anders. Tec2Text zeigt Ihnen die neuen Schritte. Reicht die Freigabe nicht, bleibt das Diktat in der Zwischenablage.",
+   "de": "Ab macOS 27.3 heißt die Freigabe zum Einfügen anders. Tec12Text zeigt Ihnen die neuen Schritte. Reicht die Freigabe nicht, bleibt das Diktat in der Zwischenablage.",
    "status": "neu"
   },
   {
@@ -84,7 +84,7 @@
   },
   {
    "key": "Alle zweieinhalb Minuten schreibt Blitztext mit, was besprochen und entschieden wurde. Bleibt auf diesem Mac.",
-   "de": "Tec2Text notiert alle 2,5 Minuten, was besprochen und entschieden wurde. Bleibt auf diesem Mac.",
+   "de": "Tec12Text notiert alle 2,5 Minuten, was besprochen und entschieden wurde. Bleibt auf diesem Mac.",
    "status": "ok"
   },
   {
@@ -99,7 +99,7 @@
   },
   {
    "key": "Am Zielort liegt bereits eine Blitztext-Installation.",
-   "de": "Im Programme-Ordner liegt bereits eine Tec2Text-App.",
+   "de": "Im Programme-Ordner liegt bereits eine Tec12Text-App.",
    "status": "ok"
   },
   {
@@ -114,7 +114,7 @@
   },
   {
    "key": "Anmeldestart konnte nicht aktiviert werden. Lege Blitztext in /Applications und versuche es erneut.",
-   "de": "Der automatische Start konnte nicht eingeschaltet werden. Bitte legen Sie Tec2Text in den Programme-Ordner und versuchen Sie es erneut.",
+   "de": "Der automatische Start konnte nicht eingeschaltet werden. Bitte legen Sie Tec12Text in den Programme-Ordner und versuchen Sie es erneut.",
    "status": "ok"
   },
   {
@@ -124,7 +124,7 @@
   },
   {
    "key": "Anmeldestart wurde deaktiviert. Jetzt Blitztext beenden und aus /Applications löschen.",
-   "de": "Der automatische Start wurde ausgeschaltet. Bitte jetzt Tec2Text beenden und aus dem Programme-Ordner löschen.",
+   "de": "Der automatische Start wurde ausgeschaltet. Bitte jetzt Tec12Text beenden und aus dem Programme-Ordner löschen.",
    "status": "ok"
   },
   {
@@ -159,7 +159,7 @@
   },
   {
    "key": "Auf diesem Mac liegen weitere Blitztext-Kopien. Behalte nur eine, sonst startet die App womöglich doppelt.",
-   "de": "Auf diesem Mac gibt es weitere Kopien von Tec2Text. Bitte behalten Sie nur eine, sonst startet die App womöglich doppelt.",
+   "de": "Auf diesem Mac gibt es weitere Kopien von Tec12Text. Bitte behalten Sie nur eine, sonst startet die App womöglich doppelt.",
    "status": "ok"
   },
   {
@@ -199,7 +199,7 @@
   },
   {
    "key": "Aufnehmen braucht das Mikrofon",
-   "de": "Für die Aufnahme braucht Tec2Text das Mikrofon",
+   "de": "Für die Aufnahme braucht Tec12Text das Mikrofon",
    "status": "neu"
   },
   {
@@ -209,7 +209,7 @@
   },
   {
    "key": "Auto-Updates laufen erst sauber, wenn Blitztext aus /Applications gestartet wird.",
-   "de": "Automatische Updates funktionieren erst zuverlässig, wenn Tec2Text aus dem Programme-Ordner gestartet wird.",
+   "de": "Automatische Updates funktionieren erst zuverlässig, wenn Tec12Text aus dem Programme-Ordner gestartet wird.",
    "status": "neu"
   },
   {
@@ -219,7 +219,7 @@
   },
   {
    "key": "Bei langen Meetings dauert das ein paar Minuten, alles läuft auf diesem Mac. Beim ersten Mal lädt Blitztext dazu einmalig das Modell für die Stimmen.",
-   "de": "Bei langen Meetings dauert das ein paar Minuten. Alles läuft auf diesem Mac. Beim ersten Mal lädt Tec2Text einmalig das Modell zur Personen-Erkennung.",
+   "de": "Bei langen Meetings dauert das ein paar Minuten. Alles läuft auf diesem Mac. Beim ersten Mal lädt Tec12Text einmalig das Modell zur Personen-Erkennung.",
    "status": "ok"
   },
   {
@@ -261,73 +261,73 @@
   },
   {
    "key": "Blitztext automatisch starten",
-   "de": "Tec2Text beim Anmelden automatisch starten",
+   "de": "Tec12Text beim Anmelden automatisch starten",
    "status": "ok"
   },
   {
    "key": "Blitztext darf das Mikrofon nicht nutzen. Bitte in den Systemeinstellungen unter Datenschutz & Sicherheit > Mikrofon erlauben.",
-   "de": "Tec2Text darf das Mikrofon nicht nutzen. Bitte unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon erlauben.",
+   "de": "Tec12Text darf das Mikrofon nicht nutzen. Bitte unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon erlauben.",
    "status": "ok"
   },
   {
    "key": "Blitztext darf den Text dort einfügen, wo dein Cursor steht.",
-   "de": "Tec2Text darf den Text an Ihrer Cursor-Position einfügen.",
+   "de": "Tec12Text darf den Text an Ihrer Cursor-Position einfügen.",
    "status": "ok"
   },
   {
    "key": "Blitztext gibt es jetzt auch auf Englisch. Die Sprache stellst du unter Einstellungen, Allgemein, Sprache um.",
-   "de": "Tec2Text gibt es jetzt auch auf Englisch. Die Sprache stellen Sie unter Einstellungen › Allgemein › Sprache um.",
+   "de": "Tec12Text gibt es jetzt auch auf Englisch. Die Sprache stellen Sie unter Einstellungen › Allgemein › Sprache um.",
    "status": "neu"
   },
   {
    "key": "Blitztext ist Open Source. Ein Stern auf GitHub hilft.",
-   "de": "Tec2Text basiert auf Blitztext (Open Source, MIT-Lizenz). Eigenständige Anpassung von TecOneTwo, nicht mit dem Original-Projekt verbunden.",
-   "en": "Tec2Text is based on Blitztext (open source, MIT license). Independent adaptation by TecOneTwo, not affiliated with the original project.",
+   "de": "Tec12Text basiert auf Blitztext (Open Source, MIT-Lizenz). Eigenständige Anpassung von TecOneTwo, nicht mit dem Original-Projekt verbunden.",
+   "en": "Tec12Text is based on Blitztext (open source, MIT license). Independent adaptation by TecOneTwo, not affiliated with the original project.",
    "status": "neu"
   },
   {
    "key": "Blitztext ist in den Systemeinstellungen für das Mikrofon nicht erlaubt.",
-   "de": "Tec2Text darf das Mikrofon noch nicht nutzen. Bitte einschalten unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon › Tec2Text.",
+   "de": "Tec12Text darf das Mikrofon noch nicht nutzen. Bitte einschalten unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon › Tec12Text.",
    "status": "ok"
   },
   {
    "key": "Blitztext ist nur für ausgewählte Apps freigegeben, so kommt kein Text an.",
-   "de": "Tec2Text ist nur für ausgewählte Apps freigegeben. So kann kein Text eingefügt werden.",
+   "de": "Tec12Text ist nur für ausgewählte Apps freigegeben. So kann kein Text eingefügt werden.",
    "status": "neu"
   },
   {
    "key": "Blitztext konnte nicht nach /Applications kopiert werden.",
-   "de": "Tec2Text konnte nicht in den Programme-Ordner kopiert werden.",
+   "de": "Tec12Text konnte nicht in den Programme-Ordner kopiert werden.",
    "status": "ok"
   },
   {
    "key": "Blitztext liegt am richtigen Ort.",
-   "de": "Tec2Text liegt im richtigen Ordner.",
+   "de": "Tec12Text liegt im richtigen Ordner.",
    "status": "neu"
   },
   {
    "key": "Blitztext liegt noch in ~/Applications.",
-   "de": "Tec2Text liegt im persönlichen Programme-Ordner (~/Applications).",
+   "de": "Tec12Text liegt im persönlichen Programme-Ordner (~/Applications).",
    "status": "ok"
   },
   {
    "key": "Blitztext liegt noch nicht in /Applications.",
-   "de": "Tec2Text liegt noch nicht im Programme-Ordner.",
+   "de": "Tec12Text liegt noch nicht im Programme-Ordner.",
    "status": "ok"
   },
   {
    "key": "Blitztext muss in /Applications liegen, damit der Anmeldestart verfügbar ist.",
-   "de": "Tec2Text muss im Programme-Ordner liegen, damit der automatische Start möglich ist.",
+   "de": "Tec12Text muss im Programme-Ordner liegen, damit der automatische Start möglich ist.",
    "status": "ok"
   },
   {
    "key": "Blitztext schreibt",
-   "de": "Tec2Text erstellt den Text",
+   "de": "Tec12Text erstellt den Text",
    "status": "ok"
   },
   {
    "key": "Blitztext transkribiert immer auf diesem Mac. Das Audio verlässt das Gerät nicht.",
-   "de": "Tec2Text wandelt Sprache immer auf diesem Mac in Text um. Die Aufnahme verlässt das Gerät nicht.",
+   "de": "Tec12Text wandelt Sprache immer auf diesem Mac in Text um. Die Aufnahme verlässt das Gerät nicht.",
    "status": "ok"
   },
   {
@@ -338,7 +338,7 @@
   },
   {
    "key": "Blitztext: Text liegt in der Zwischenablage",
-   "de": "Tec2Text: Text liegt in der Zwischenablage, mit ⌘V einfügen",
+   "de": "Tec12Text: Text liegt in der Zwischenablage, mit ⌘V einfügen",
    "status": "ok"
   },
   {
@@ -358,12 +358,12 @@
   },
   {
    "key": "Damit Blitztext hört, was du sagst. Die Aufnahme bleibt auf diesem Mac.",
-   "de": "Damit Tec2Text hört, was Sie sagen. Die Aufnahme bleibt auf diesem Mac.",
+   "de": "Damit Tec12Text hört, was Sie sagen. Die Aufnahme bleibt auf diesem Mac.",
    "status": "ok"
   },
   {
    "key": "Damit der Text dort landet, wo dein Cursor steht.",
-   "de": "Damit Tec2Text den Text an Ihrer Cursor-Position einfügen kann.",
+   "de": "Damit Tec12Text den Text an Ihrer Cursor-Position einfügen kann.",
    "status": "neu"
   },
   {
@@ -383,7 +383,7 @@
   },
   {
    "key": "Das Ausgabegerät ist weg, der Ton des Macs lässt sich gerade nicht aufnehmen. Blitztext versucht es weiter, das Mikrofon läuft.",
-   "de": "Das Ausgabegerät wurde getrennt, der Ton des Macs fehlt gerade. Tec2Text versucht es weiter, Ihr Mikrofon läuft.",
+   "de": "Das Ausgabegerät wurde getrennt, der Ton des Macs fehlt gerade. Tec12Text versucht es weiter, Ihr Mikrofon läuft.",
    "status": "ok"
   },
   {
@@ -465,7 +465,7 @@
   },
   {
    "key": "Daten liegen über einen Verweis in %@. Damit sie lesbar bleiben, behält die Bereinigung den Ordner %@ mit dem Verweis und den Schlüssel im Schlüsselbund. Erst den Ordner %@ löschen, dann erneut bereinigen.",
-   "de": "Die Daten liegen über einen Verweis in %@. Damit sie lesbar bleiben, behält Tec2Text den Ordner %@ mit dem Verweis und den Schlüssel im Schlüsselbund. Bitte zuerst den Ordner %@ löschen, dann erneut bereinigen.",
+   "de": "Die Daten liegen über einen Verweis in %@. Damit sie lesbar bleiben, behält Tec12Text den Ordner %@ mit dem Verweis und den Schlüssel im Schlüsselbund. Bitte zuerst den Ordner %@ löschen, dann erneut bereinigen.",
    "status": "neu"
   },
   {
@@ -580,7 +580,7 @@
   },
   {
    "key": "Die Aufnahme ließ sich nicht starten. Darf Blitztext das Mikrofon nutzen?",
-   "de": "Die Aufnahme konnte nicht starten. Bitte prüfen Sie, ob Tec2Text das Mikrofon nutzen darf (Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon).",
+   "de": "Die Aufnahme konnte nicht starten. Bitte prüfen Sie, ob Tec12Text das Mikrofon nutzen darf (Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon).",
    "status": "ok"
   },
   {
@@ -620,7 +620,7 @@
   },
   {
    "key": "Die Stimmen ließen sich nicht erkennen. Beim ersten Meeting lädt Blitztext dafür ein Modell und braucht Internet. (%@)",
-   "de": "Die Personen konnten nicht unterschieden werden. Beim ersten Meeting lädt Tec2Text dafür einmal ein Modell und braucht Internet. (%@)",
+   "de": "Die Personen konnten nicht unterschieden werden. Beim ersten Meeting lädt Tec12Text dafür einmal ein Modell und braucht Internet. (%@)",
    "status": "ok"
   },
   {
@@ -710,12 +710,12 @@
   },
   {
    "key": "Ein Call: Blitztext nimmt dein Mikrofon und den Ton des Macs auf.",
-   "de": "Für Online-Gespräche: Tec2Text nimmt Ihr Mikrofon und den Ton des Macs auf.",
+   "de": "Für Online-Gespräche: Tec12Text nimmt Ihr Mikrofon und den Ton des Macs auf.",
    "status": "neu"
   },
   {
    "key": "Ein Gespräch vor Ort: Blitztext nimmt das Mikrofon auf.",
-   "de": "Für Gespräche vor Ort: Tec2Text nimmt das Mikrofon auf.",
+   "de": "Für Gespräche vor Ort: Tec12Text nimmt das Mikrofon auf.",
    "status": "neu"
   },
   {
@@ -735,8 +735,8 @@
   },
   {
    "key": "Eine kleine lila Anzeige bewegt sich mit deiner Stimme, solange Blitztext aufnimmt und schreibt. Ein Klick stoppt die Aufnahme oder öffnet das laufende Meeting. Ziehen verschiebt sie, ein Rechtsklick blendet sie für die laufende Aufnahme aus.",
-   "de": "Eine kleine Anzeige bewegt sich mit Ihrer Stimme, solange Tec2Text aufnimmt und den Text erstellt. Ein Klick beendet die Aufnahme oder öffnet das laufende Meeting. Sie können die Anzeige verschieben oder mit Rechtsklick für die laufende Aufnahme ausblenden.",
-   "en": "A small indicator moves with your voice while Tec2Text records and writes. A click stops the recording or opens the running meeting. Drag to move it, right-click to hide it for the current recording.",
+   "de": "Eine kleine Anzeige bewegt sich mit Ihrer Stimme, solange Tec12Text aufnimmt und den Text erstellt. Ein Klick beendet die Aufnahme oder öffnet das laufende Meeting. Sie können die Anzeige verschieben oder mit Rechtsklick für die laufende Aufnahme ausblenden.",
+   "en": "A small indicator moves with your voice while Tec12Text records and writes. A click stops the recording or opens the running meeting. Drag to move it, right-click to hide it for the current recording.",
    "status": "neu"
   },
   {
@@ -751,7 +751,7 @@
   },
   {
    "key": "Einfügen braucht die Bedienungshilfen. Der Text liegt in der Zwischenablage.",
-   "de": "Der Text konnte nicht eingefügt werden, weil Tec2Text die Freigabe „Bedienungshilfen“ fehlt. Er liegt in der Zwischenablage: mit ⌘V einfügen.",
+   "de": "Der Text konnte nicht eingefügt werden, weil Tec12Text die Freigabe „Bedienungshilfen“ fehlt. Er liegt in der Zwischenablage: mit ⌘V einfügen.",
    "status": "ok"
   },
   {
@@ -796,12 +796,12 @@
   },
   {
    "key": "Entfernt auch den Anmeldestart. Blitztext beendet sich danach, dann die App aus /Applications löschen.",
-   "de": "Entfernt auch den automatischen Start. Tec2Text beendet sich danach. Löschen Sie dann die App aus dem Programme-Ordner.",
+   "de": "Entfernt auch den automatischen Start. Tec12Text beendet sich danach. Löschen Sie dann die App aus dem Programme-Ordner.",
    "status": "neu"
   },
   {
    "key": "Entfernt auch den Anmeldestart. Danach Blitztext beenden und die App aus /Applications löschen.",
-   "de": "Entfernt außerdem den automatischen Start. Danach Tec2Text beenden und die App aus dem Programme-Ordner löschen.",
+   "de": "Entfernt außerdem den automatischen Start. Danach Tec12Text beenden und die App aus dem Programme-Ordner löschen.",
    "status": "ok"
   },
   {
@@ -896,8 +896,8 @@
   },
   {
    "key": "Für Auto-Updates fehlen noch Feed-URL oder öffentlicher Sparkle-Key im Build.",
-   "de": "Automatische Updates sind in Tec2Text ausgeschaltet. Neue Versionen kommen von TecOneTwo.",
-   "en": "Automatic updates are switched off in Tec2Text. New versions come from TecOneTwo.",
+   "de": "Automatische Updates sind in Tec12Text ausgeschaltet. Neue Versionen kommen von TecOneTwo.",
+   "en": "Automatic updates are switched off in Tec12Text. New versions come from TecOneTwo.",
    "status": "neu"
   },
   {
@@ -912,17 +912,17 @@
   },
   {
    "key": "Für Team-Rollouts und saubere Updates sollte Blitztext nur aus /Applications laufen.",
-   "de": "Tec2Text sollte nur aus dem Programme-Ordner gestartet werden.",
+   "de": "Tec12Text sollte nur aus dem Programme-Ordner gestartet werden.",
    "status": "ok"
   },
   {
    "key": "Für die Zusammenfassung braucht Blitztext Apple Intelligence, ein lokales KI-Modell (Einstellungen, Meeting) oder einen Modell-Server auf diesem Mac (Eigene Adresse mit localhost). Meetings gehen nie an einen Anbieter im Internet.",
-   "de": "Für die Zusammenfassung braucht Tec2Text Apple Intelligence, die lokale KI (Einstellungen › Meeting) oder einen KI-Server auf diesem Mac (Eigene Adresse mit localhost). Meetings gehen nie an einen Anbieter im Internet.",
+   "de": "Für die Zusammenfassung braucht Tec12Text Apple Intelligence, die lokale KI (Einstellungen › Meeting) oder einen KI-Server auf diesem Mac (Eigene Adresse mit localhost). Meetings gehen nie an einen Anbieter im Internet.",
    "status": "neu"
   },
   {
    "key": "Für diesen Modus braucht Blitztext Apple Intelligence oder einen API-Key in den Einstellungen.",
-   "de": "Für diesen Modus braucht Tec2Text Apple Intelligence oder einen KI-Anbieter (Einstellungen › Modelle).",
+   "de": "Für diesen Modus braucht Tec12Text Apple Intelligence oder einen KI-Anbieter (Einstellungen › Modelle).",
    "status": "neu"
   },
   {
@@ -952,7 +952,7 @@
   },
   {
    "key": "Gilt für Diktate. Blitztext nimmt direkt von diesem Mikrofon auf, die Einstellung in macOS bleibt, wie sie ist. Ist es nicht verbunden oder schließt du danach ein neues Mikrofon an, das macOS als Eingang nimmt, nimmt Blitztext den macOS-Standard. Meetings nehmen immer mit dem macOS-Standard auf.",
-   "de": "Gilt für Diktate. Tec2Text nimmt direkt mit diesem Mikrofon auf, die Einstellung in macOS bleibt unverändert. Ist es nicht verbunden oder schließen Sie danach ein neues Mikrofon an, das macOS als Eingang wählt, nutzt Tec2Text den macOS-Standard. Meetings nehmen immer mit dem macOS-Standard auf.",
+   "de": "Gilt für Diktate. Tec12Text nimmt direkt mit diesem Mikrofon auf, die Einstellung in macOS bleibt unverändert. Ist es nicht verbunden oder schließen Sie danach ein neues Mikrofon an, das macOS als Eingang wählt, nutzt Tec12Text den macOS-Standard. Meetings nehmen immer mit dem macOS-Standard auf.",
    "status": "neu"
   },
   {
@@ -962,7 +962,7 @@
   },
   {
    "key": "Ich würde dieses Meeting gern mit Blitztext aufnehmen und auf meinem Mac transkribieren und zusammenfassen lassen. Ton und Text bleiben auf meinem Mac, die Aufnahme wird nach der Auswertung gelöscht. Ist das für alle in Ordnung?",
-   "de": "Ich würde dieses Meeting gerne mit Tec2Text aufnehmen und auf meinem Mac in Text umwandeln und zusammenfassen lassen. Ton und Text bleiben auf meinem Mac, die Tonaufnahme wird danach gelöscht. Ist das für alle in Ordnung?",
+   "de": "Ich würde dieses Meeting gerne mit Tec12Text aufnehmen und auf meinem Mac in Text umwandeln und zusammenfassen lassen. Ton und Text bleiben auf meinem Mac, die Tonaufnahme wird danach gelöscht. Ist das für alle in Ordnung?",
    "status": "ok"
   },
   {
@@ -987,12 +987,12 @@
   },
   {
    "key": "In den Systemeinstellungen bei Bedienungshilfen Blitztext einschalten. Danach geht es hier von selbst weiter.",
-   "de": "Bitte in den Systemeinstellungen unter „Bedienungshilfen“ Tec2Text einschalten. Danach geht es hier automatisch weiter.",
+   "de": "Bitte in den Systemeinstellungen unter „Bedienungshilfen“ Tec12Text einschalten. Danach geht es hier automatisch weiter.",
    "status": "ok"
   },
   {
    "key": "In den Systemeinstellungen ist das Mikrofon für Blitztext aus. Dort unter Datenschutz & Sicherheit > Mikrofon einschalten.",
-   "de": "Das Mikrofon ist für Tec2Text ausgeschaltet. Bitte unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon einschalten.",
+   "de": "Das Mikrofon ist für Tec12Text ausgeschaltet. Bitte unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon einschalten.",
    "status": "ok"
   },
   {
@@ -1028,7 +1028,7 @@
   },
   {
    "key": "KI-Modi brauchen Apple Intelligence oder einen API-Key. Bis dahin diktiert Blitztext dort wortgenau.",
-   "de": "KI-Modi brauchen Apple Intelligence oder einen KI-Anbieter. Bis dahin diktiert Tec2Text dort Wort für Wort.",
+   "de": "KI-Modi brauchen Apple Intelligence oder einen KI-Anbieter. Bis dahin diktiert Tec12Text dort Wort für Wort.",
    "status": "ok"
   },
   {
@@ -1099,7 +1099,7 @@
   },
   {
    "key": "Korrigiert ähnlich klingende Schreibweisen auf deine Eigennamen, z. B. „Black Boat“ zu „Blackboat“. Echte Wörter bleiben unverändert.",
-   "de": "Korrigiert ähnlich klingende Schreibweisen zu Ihren Eigennamen, z. B. „Tec Two Text“ zu „Tec2Text“. Echte Wörter bleiben unverändert.",
+   "de": "Korrigiert ähnlich klingende Schreibweisen zu Ihren Eigennamen, z. B. „Tec Zwölf Text“ zu „Tec12Text“. Echte Wörter bleiben unverändert.",
    "status": "ok"
   },
   {
@@ -1109,7 +1109,7 @@
   },
   {
    "key": "Lade einmal ein Modell für die Spracherkennung, sonst kann Blitztext nicht transkribieren.",
-   "de": "Bitte laden Sie einmal die Spracherkennung, sonst kann Tec2Text keine Sprache in Text umwandeln.",
+   "de": "Bitte laden Sie einmal die Spracherkennung, sonst kann Tec12Text keine Sprache in Text umwandeln.",
    "status": "neu"
   },
   {
@@ -1124,7 +1124,7 @@
   },
   {
    "key": "Lege Blitztext zuerst in den Ordner Programme",
-   "de": "Bitte legen Sie Tec2Text zuerst in den Programme-Ordner",
+   "de": "Bitte legen Sie Tec12Text zuerst in den Programme-Ordner",
    "status": "ok"
   },
   {
@@ -1204,7 +1204,7 @@
   },
   {
    "key": "Meetings nehmen immer %@: Nur dieses Modell liefert die Zeit jedes Wortes, damit Blitztext die Personen trennen kann.",
-   "de": "Meetings nutzen immer %@: Nur dieses Modell liefert die Zeit jedes Wortes, damit Tec2Text die Personen unterscheiden kann.",
+   "de": "Meetings nutzen immer %@: Nur dieses Modell liefert die Zeit jedes Wortes, damit Tec12Text die Personen unterscheiden kann.",
    "status": "neu"
   },
   {
@@ -1264,7 +1264,7 @@
   },
   {
    "key": "Nano bekommt neu exportierte Modelldateien. Mit den alten kam auf manchen Macs nur Unsinn heraus. Hast du Nano geladen, tauscht Blitztext die Dateien im Hintergrund aus, ohne Datenlimit und mit nur etwa 1,5 MB Download.",
-   "de": "Nano bekommt neue Modelldateien. Mit den alten kam auf manchen Macs nur Unsinn heraus. Haben Sie Nano geladen, tauscht Tec2Text die Dateien im Hintergrund aus, nur ohne Datenlimit und mit etwa 1,5 MB Download.",
+   "de": "Nano bekommt neue Modelldateien. Mit den alten kam auf manchen Macs nur Unsinn heraus. Haben Sie Nano geladen, tauscht Tec12Text die Dateien im Hintergrund aus, nur ohne Datenlimit und mit etwa 1,5 MB Download.",
    "status": "neu"
   },
   {
@@ -1274,7 +1274,7 @@
   },
   {
    "key": "Neue Versionen gibt es auf der Releases-Seite.",
-   "de": "Updates für Tec2Text kommen von TecOneTwo. Bitte nicht die Original-Version installieren, sonst fehlen die Tec2Text-Funktionen.",
+   "de": "Updates für Tec12Text kommen von TecOneTwo. Bitte nicht die Original-Version installieren, sonst fehlen die Tec12Text-Funktionen.",
    "status": "ok"
   },
   {
@@ -1355,7 +1355,7 @@
   },
   {
    "key": "Online-Meeting, Live-Notizen und Zusammenfassung wählst du beim Start eines Meetings. Blitztext merkt sich die letzte Wahl.",
-   "de": "Online-Meeting, Live-Notizen und Zusammenfassung wählen Sie beim Start eines Meetings. Tec2Text merkt sich die letzte Auswahl.",
+   "de": "Online-Meeting, Live-Notizen und Zusammenfassung wählen Sie beim Start eines Meetings. Tec12Text merkt sich die letzte Auswahl.",
    "status": "neu"
   },
   {
@@ -1391,7 +1391,7 @@
   },
   {
    "key": "Podcast, Musik oder Video sind stumm, solange Blitztext aufnimmt, und danach sofort wieder zu hören. Pausieren kann Blitztext sie nicht, weil macOS Apps nicht verrät, was gerade läuft.",
-   "de": "Musik, Podcasts oder Videos sind während der Aufnahme stumm und danach sofort wieder hörbar. Sie laufen dabei weiter – anhalten kann Tec2Text sie nicht.",
+   "de": "Musik, Podcasts oder Videos sind während der Aufnahme stumm und danach sofort wieder hörbar. Sie laufen dabei weiter – anhalten kann Tec12Text sie nicht.",
    "status": "ok"
   },
   {
@@ -1417,12 +1417,12 @@
   },
   {
    "key": "Setzt Leerzeichen und Groß- und Kleinschreibung passend zum Text davor und danach, am Ende eines mehrzeiligen Textfelds auch ein Leerzeichen zum Weiterschreiben. Blitztext liest dazu das Textfeld über die Bedienungshilfen, Passwortfelder nie.",
-   "de": "Setzt Leerzeichen und Groß-/Kleinschreibung passend zum Text vor und nach dem Cursor, am Ende eines mehrzeiligen Textfelds auch ein Leerzeichen zum Weiterschreiben. Tec2Text liest dazu das Textfeld über die Bedienungshilfen, Passwortfelder nie.",
+   "de": "Setzt Leerzeichen und Groß-/Kleinschreibung passend zum Text vor und nach dem Cursor, am Ende eines mehrzeiligen Textfelds auch ein Leerzeichen zum Weiterschreiben. Tec12Text liest dazu das Textfeld über die Bedienungshilfen, Passwortfelder nie.",
    "status": "neu"
   },
   {
    "key": "Setzt die Freigabe zurück, danach in den Systemeinstellungen neu einschalten.",
-   "de": "Setzt die Freigabe zurück. Danach Tec2Text in den Systemeinstellungen erneut einschalten.",
+   "de": "Setzt die Freigabe zurück. Danach Tec12Text in den Systemeinstellungen erneut einschalten.",
    "status": "ok"
   },
   {
@@ -1442,17 +1442,17 @@
   },
   {
    "key": "So kommt kein Text an. Blitztext in den Systemeinstellungen entfernen und mit „%@“ neu hinzufügen, nicht mit „%@“.",
-   "de": "So kann kein Text eingefügt werden. Bitte Tec2Text in den Systemeinstellungen entfernen und mit „%@“ neu hinzufügen, nicht mit „%@“.",
+   "de": "So kann kein Text eingefügt werden. Bitte Tec12Text in den Systemeinstellungen entfernen und mit „%@“ neu hinzufügen, nicht mit „%@“.",
    "status": "neu"
   },
   {
    "key": "So startet Blitztext zuverlässig mit dem Mac und bekommt Updates.",
-   "de": "Dann startet Tec2Text zuverlässig mit dem Mac und aktualisiert sich selbst.",
+   "de": "Dann startet Tec12Text zuverlässig mit dem Mac und aktualisiert sich selbst.",
    "status": "neu"
   },
   {
    "key": "So startet Blitztext zuverlässig mit dem Mac, und die Freigaben bleiben erhalten.",
-   "de": "Dann startet Tec2Text zuverlässig mit dem Mac, und die Freigaben bleiben erhalten.",
+   "de": "Dann startet Tec12Text zuverlässig mit dem Mac, und die Freigaben bleiben erhalten.",
    "status": "ok"
   },
   {
@@ -1472,12 +1472,12 @@
   },
   {
    "key": "Spracherkennung wird vorbereitet. Nach einem macOS-Update dauert das einmalig einige Minuten, bitte Blitztext nicht beenden.",
-   "de": "Die Spracherkennung wird vorbereitet. Nach einem macOS-Update dauert das einmalig einige Minuten. Bitte Tec2Text nicht beenden.",
+   "de": "Die Spracherkennung wird vorbereitet. Nach einem macOS-Update dauert das einmalig einige Minuten. Bitte Tec12Text nicht beenden.",
    "status": "neu"
   },
   {
    "key": "Sprachmemo oder WhatsApp-Sprachnachricht transkribieren. Du kannst Dateien auch auf das Blitztext-Symbol im Finder ziehen. Aufnahmen mit mehreren Personen wertet „Meetings“ aus.",
-   "de": "Sprachmemo oder WhatsApp-Sprachnachricht in Text umwandeln. Sie können Dateien auch im Finder auf das Tec2Text-Symbol ziehen. Aufnahmen mit mehreren Personen werten Sie unter „Meetings“ aus.",
+   "de": "Sprachmemo oder WhatsApp-Sprachnachricht in Text umwandeln. Sie können Dateien auch im Finder auf das Tec12Text-Symbol ziehen. Aufnahmen mit mehreren Personen werten Sie unter „Meetings“ aus.",
    "status": "neu"
   },
   {
@@ -1492,12 +1492,12 @@
   },
   {
    "key": "Steckst du ein Mikrofon ein und macOS nimmt es als Standard, diktiert Blitztext damit, bis du es wieder trennst. Ein USB-Mikrofon an einem anderen Anschluss erkennt Blitztext wieder.",
-   "de": "Stecken Sie ein Mikrofon ein und macOS nimmt es als Standard, diktiert Tec2Text damit, bis Sie es wieder trennen. Ein USB-Mikrofon an einem anderen Anschluss erkennt Tec2Text wieder.",
+   "de": "Stecken Sie ein Mikrofon ein und macOS nimmt es als Standard, diktiert Tec12Text damit, bis Sie es wieder trennen. Ein USB-Mikrofon an einem anderen Anschluss erkennt Tec12Text wieder.",
    "status": "neu"
   },
   {
    "key": "Steht schon auf an?",
-   "de": "Tec2Text ist dort schon eingeschaltet?",
+   "de": "Tec12Text ist dort schon eingeschaltet?",
    "status": "ok"
   },
   {
@@ -1562,12 +1562,12 @@
   },
   {
    "key": "Verschiebe Blitztext einmal nach /Applications, damit Anmeldestart und spätere Updates sauber bleiben.",
-   "de": "Verschieben Sie Tec2Text einmal in den Programme-Ordner, damit der automatische Start zuverlässig funktioniert.",
+   "de": "Verschieben Sie Tec12Text einmal in den Programme-Ordner, damit der automatische Start zuverlässig funktioniert.",
    "status": "ok"
   },
   {
    "key": "Vom Ton des Macs kam nichts an. Fehlt die Freigabe unter Datenschutz & Sicherheit > Bildschirm- und Systemaudioaufnahme? Ausgewertet wird nur das Mikrofon.",
-   "de": "Vom Ton des Macs kam nichts an. Bitte erlauben Sie Tec2Text unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- und Systemaudioaufnahme. Ausgewertet wird nur Ihr Mikrofon.",
+   "de": "Vom Ton des Macs kam nichts an. Bitte erlauben Sie Tec12Text unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- und Systemaudioaufnahme. Ausgewertet wird nur Ihr Mikrofon.",
    "status": "ok"
   },
   {
@@ -1577,12 +1577,12 @@
   },
   {
    "key": "Websites erkennt Blitztext in Safari, Chrome, Edge, Brave, Arc und Firefox. Eine Website-Regel gilt vor der Regel für den Browser.",
-   "de": "Websites erkennt Tec2Text in Safari, Chrome, Edge, Brave, Arc und Firefox. Eine Regel für eine Website hat Vorrang vor der Regel für den Browser.",
+   "de": "Websites erkennt Tec12Text in Safari, Chrome, Edge, Brave, Arc und Firefox. Eine Regel für eine Website hat Vorrang vor der Regel für den Browser.",
    "status": "ok"
   },
   {
    "key": "Whisper Small gibt es nicht mehr. Blitztext erkennt jetzt mit Parakeet Ultra, genauer und schneller.",
-   "de": "Whisper Small gibt es nicht mehr. Tec2Text nutzt jetzt Parakeet Ultra, das ist genauer und schneller.",
+   "de": "Whisper Small gibt es nicht mehr. Tec12Text nutzt jetzt Parakeet Ultra, das ist genauer und schneller.",
    "status": "neu"
   },
   {
@@ -1627,7 +1627,7 @@
   },
   {
    "key": "Während Blitztext transkribiert, lässt sich kein Modell entfernen.",
-   "de": "Während Tec2Text Sprache in Text umwandelt, kann kein Modell entfernt werden.",
+   "de": "Während Tec12Text Sprache in Text umwandelt, kann kein Modell entfernt werden.",
    "status": "neu"
   },
   {
@@ -1657,12 +1657,12 @@
   },
   {
    "key": "Zurücksetzen hat nicht geklappt. In Bedienungshilfen Blitztext mit „−“ entfernen und neu hinzufügen.",
-   "de": "Zurücksetzen hat nicht funktioniert. Bitte in den Bedienungshilfen Tec2Text markieren, mit „−“ entfernen und neu hinzufügen.",
+   "de": "Zurücksetzen hat nicht funktioniert. Bitte in den Bedienungshilfen Tec12Text markieren, mit „−“ entfernen und neu hinzufügen.",
    "status": "ok"
   },
   {
    "key": "Zurücksetzen hat nicht geklappt. In den Bedienungshilfen Blitztext mit „−“ entfernen und neu hinzufügen.",
-   "de": "Zurücksetzen hat nicht funktioniert. Bitte in den Bedienungshilfen Tec2Text markieren, mit „−“ entfernen und neu hinzufügen.",
+   "de": "Zurücksetzen hat nicht funktioniert. Bitte in den Bedienungshilfen Tec12Text markieren, mit „−“ entfernen und neu hinzufügen.",
    "status": "ok"
   },
   {
@@ -1693,7 +1693,7 @@
   },
   {
    "key": "http:// zu einem anderen Rechner: Texte gehen unverschlüsselt durchs Netz. Mit API-Key lehnt Blitztext die Anfrage ab; ohne Key geht sie durch.",
-   "de": "http:// zu einem anderen Rechner: Texte gehen unverschlüsselt durchs Netz. Mit API-Key lehnt Tec2Text die Anfrage ab, ohne API-Key geht sie durch.",
+   "de": "http:// zu einem anderen Rechner: Texte gehen unverschlüsselt durchs Netz. Mit API-Key lehnt Tec12Text die Anfrage ab, ohne API-Key geht sie durch.",
    "status": "neu"
   },
   {
@@ -1703,7 +1703,7 @@
   },
   {
    "key": "macOS zeigt danach eine rote Warnung mit allem, worauf die App zugreifen könnte. Blitztext braucht das nur, um deinen Text in die App im Vordergrund zu schreiben. Bestätige mit „%@“.",
-   "de": "macOS zeigt danach eine rote Warnung mit allem, worauf die App zugreifen könnte. Tec2Text braucht das nur, um Ihren Text in die App im Vordergrund zu schreiben. Bestätigen Sie mit „%@“.",
+   "de": "macOS zeigt danach eine rote Warnung mit allem, worauf die App zugreifen könnte. Tec12Text braucht das nur, um Ihren Text in die App im Vordergrund zu schreiben. Bestätigen Sie mit „%@“.",
    "status": "neu"
   },
   {
@@ -1723,12 +1723,12 @@
   },
   {
    "key": "Öffne Bedienungshilfen und aktiviere Blitztext. Steht Blitztext dort schon auf an, hier die Freigabe zurücksetzen und danach neu erlauben.",
-   "de": "Öffnen Sie die Bedienungshilfen und schalten Sie Tec2Text ein. Ist Tec2Text dort schon eingeschaltet, setzen Sie die Freigabe hier zurück und erlauben Sie sie danach neu.",
+   "de": "Öffnen Sie die Bedienungshilfen und schalten Sie Tec12Text ein. Ist Tec12Text dort schon eingeschaltet, setzen Sie die Freigabe hier zurück und erlauben Sie sie danach neu.",
    "status": "ok"
   },
   {
    "key": "Öffne Blitztext möglichst direkt aus /Applications.",
-   "de": "Bitte öffnen Sie Tec2Text direkt aus dem Programme-Ordner.",
+   "de": "Bitte öffnen Sie Tec12Text direkt aus dem Programme-Ordner.",
    "status": "ok"
   },
   {
@@ -1748,8 +1748,8 @@
   },
   {
    "key": "Blitztext hält sich über Sparkle aktuell.",
-   "de": "Tec2Text aktualisiert sich von selbst. Sie müssen nichts tun.",
-   "en": "Tec2Text updates itself. There is nothing you need to do.",
+   "de": "Tec12Text aktualisiert sich von selbst. Sie müssen nichts tun.",
+   "en": "Tec12Text updates itself. There is nothing you need to do.",
    "status": "neu"
   },
   {
@@ -1788,7 +1788,7 @@
    "en": "With emojis"
   },
   {
-   "key": "Externe Tastatur: Ctrl + Shift für Tec2Text",
+   "key": "Externe Tastatur: Ctrl + Shift für Tec12Text",
    "de": "Externe Tastatur: Ctrl + Shift startet das Diktat",
    "en": "External keyboard: Ctrl + Shift starts dictation"
   },
@@ -1919,7 +1919,7 @@
   }
  ],
  "infoplist": {
-  "NSMicrophoneUsageDescription": "Tec2Text braucht das Mikrofon, um Ihre Sprache in Text umzuwandeln.",
-  "NSAudioCaptureUsageDescription": "Tec2Text nimmt den Ton eines Online-Meetings auf, damit es auf Ihrem Mac mitgeschrieben werden kann. Der Ton verlässt den Mac nicht."
+  "NSMicrophoneUsageDescription": "Tec12Text braucht das Mikrofon, um Ihre Sprache in Text umzuwandeln.",
+  "NSAudioCaptureUsageDescription": "Tec12Text nimmt den Ton eines Online-Meetings auf, damit es auf Ihrem Mac mitgeschrieben werden kann. Der Ton verlässt den Mac nicht."
  }
 }

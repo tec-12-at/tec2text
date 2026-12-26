@@ -1,6 +1,6 @@
 # Oberflächentexte (F9)
 
-Ziel: verständliche, einheitliche Texte für Tec2Text in Sie-Form (TecOneTwo-CI).
+Ziel: verständliche, einheitliche Texte für Tec12Text in Sie-Form (TecOneTwo-CI).
 
 ## So funktioniert es seit Blitztext 1.21
 
@@ -10,7 +10,7 @@ Quelle ist allein `freigegeben.json`:
 
 | Feld | Bedeutung |
 |---|---|
-| `texte` | `key` = Originaltext, `de` = Tec2Text-Text, `en` = nur wenn das Englische abweicht, `status` = `ok` (vom Benutzer freigegeben) oder `neu` (noch nicht freigegeben) |
+| `texte` | `key` = Originaltext, `de` = Tec12Text-Text, `en` = nur wenn das Englische abweicht, `status` = `ok` (vom Benutzer freigegeben) oder `neu` (noch nicht freigegeben) |
 | `zusatz` | eigene Texte und Modusnamen, die Blitztext nicht kennt |
 | `infoplist` | Texte der macOS-Abfragen (Mikrofon, Ton des Macs) |
 
@@ -22,4 +22,4 @@ Platzhalter (`%@`, `%lld`, `%%`) müssen erhalten bleiben. Ändert sich ihre Rei
 2. Einträge in `freigegeben.json` nachziehen, `status` auf `neu` setzen.
 3. Dem Benutzer die neuen Texte zeigen. Nach der Freigabe `status` auf `ok`.
 
-Texte ohne Du-Form meldet das Skript nicht. Sie erscheinen im Original, „Blitztext“ wird automatisch zu „Tec2Text“.
+Texte ohne Du-Form meldet das Skript nicht. Sie erscheinen im Original, „Blitztext“ wird automatisch zu „Tec12Text“.

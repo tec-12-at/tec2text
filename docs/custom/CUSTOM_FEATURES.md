@@ -16,9 +16,9 @@ Auf jedes neue Upstream-Release werden **alle** Features hier wieder eingebaut u
 | F2 | Rechtsklick aufs Menüleisten-Icon → Menü „Beenden“ | an | 1.5-cm | portiert |
 | F3 | Bedienungshilfen-Status robuster neu prüfen | an | 1.5-cm | portiert, nutzt die neue Freigabe-Prüfung |
 | F4 | build.sh: Xattrs vor dem Signieren entfernen, ad-hoc signieren | an | 1.5-cm | **von Upstream abgedeckt** |
-| F5 | Kein Update aus dem Kanal von Blitztext (würde Tec2Text ersetzen), siehe F15 | an | 1.16.4-cm1 | portiert, Build-Cache und Metal ergänzt |
+| F5 | Kein Update aus dem Kanal von Blitztext (würde Tec12Text ersetzen), siehe F15 | an | 1.16.4-cm1 | portiert, Build-Cache und Metal ergänzt |
 | F6 | OpenAI-Key aus 1.5 einmalig übernehmen | an | 1.16.4-cm1 | portiert |
-| F7 | TEC12-Branding „Tec2Text“ (Name, CI-Farben, Montserrat, Icon C, neutrale Modusnamen, Hinweis auf Blitztext/MIT) | an (`CM_BRANDING=0` schaltet ab) | 1.16.4-cm2 | portiert, Name im Übersetzungskatalog |
+| F7 | TEC12-Branding „Tec12Text“ (Name, CI-Farben, Montserrat, Icon C, neutrale Modusnamen, Hinweis auf Blitztext/MIT) | an (`CM_BRANDING=0` schaltet ab) | 1.16.4-cm2 | portiert, Name im Übersetzungskatalog |
 | F8 | Security-Hardening: Hardened Runtime, sichere Installer-DMG ([SECURITY_AUDIT.md](SECURITY_AUDIT.md)) | an (`CM_HARDENING=0` schaltet ab) | 1.16.4-cm2 | portiert |
 | F9 | Verständliche Texte (Sie-Form), Tooltips „KI-Modi“, Modell-Auswahl, Umstellung auf GPT-6 Luna | an | 1.16.4-cm3 | portiert, Texte im Übersetzungskatalog (121 neu, Freigabe offen) |
 | F10 | Fehlerdetails maschinenlesbar in der Feedback-Mail | an | 1.16.4-cm3 | portiert |
@@ -69,7 +69,7 @@ Auf jedes neue Upstream-Release werden **alle** Features hier wieder eingebaut u
 - Der Status wird bei jedem Öffnen des Popovers neu geprüft (`prepareForPopoverPresentation`).
 - Der Status wird geprüft, sobald Blitztext aktiv wird (`NSApplication.didBecomeActiveNotification`).
 - Nach „Erlauben“ wird bis zu 30 s lang nachgeprüft (1, 3, 6, 10, 20, 30 s) statt nur nach 1 s und 3 s.
-- Neu in 1.16.4-cm3: Wer Tec2Text direkt in den Systemeinstellungen ein- oder ausschaltet, macht die Menüleisten-App nicht aktiv. Deshalb hört die App auf die macOS-Meldung `com.apple.accessibility.api` und prüft zusätzlich alle 3 s (`AXIsProcessTrusted()`, billig). Die Oberfläche wird nur bei einer echten Änderung neu gezeichnet. Ein Neustart ist nicht nötig.
+- Neu in 1.16.4-cm3: Wer Tec12Text direkt in den Systemeinstellungen ein- oder ausschaltet, macht die Menüleisten-App nicht aktiv. Deshalb hört die App auf die macOS-Meldung `com.apple.accessibility.api` und prüft zusätzlich alle 3 s (`AXIsProcessTrusted()`, billig). Die Oberfläche wird nur bei einer echten Änderung neu gezeichnet. Ein Neustart ist nicht nötig.
 - *Von Upstream abgedeckt:* `currentStatus()` fragt ohne Prompt ab (`AXIsProcessTrusted()`). Das war in 1.5-cm ein eigener Fix, ist jetzt nicht mehr nötig.
 
 **Dateien:** `BlitztextMac/App/AppState.swift`, `BlitztextMac/App/BlitztextMacApp.swift`
@@ -93,11 +93,11 @@ Upstream (PR #5, #16) macht jetzt `xattr -cr` und legt DerivedData außerhalb vo
 
 **Warum:** 1.5 hat den OpenAI-Key unter `app.blitztext.preview.credentials` / `openAIAPIKey` gespeichert. Ab 1.11 liegen Keys im `APIKeyStore` (`app.blitztext.ai-provider` / `openAI`). Upstream übernimmt den alten Key nicht, nach dem Update wären die KI-Modi also ohne Key.
 
-**Verhalten:** Läuft beim ersten Start einmal (`UserDefaults`-Flag `CMCustom.didMigrateLegacyOpenAIKey`). Ist ein alter Key da, wird er nach `APIKeyStore` kopiert, sofern dort noch keiner liegt. Ist kein Modell-Anbieter eingestellt, fragt Tec2Text einmal „KI-Modi mit OpenAI verbinden?“ und sagt dazu, dass dann Texte den Mac verlassen. Nur bei „Mit OpenAI verbinden“ wird OpenAI gesetzt; sonst bleibt es bei „Keiner, nur auf diesem Mac“ (auch für Nutzer, die das oder in 1.5 den „Sicheren lokalen Modus“ bewusst gewählt hatten). Später geht es über Einstellungen › Modelle. Der alte Eintrag wird **nicht** gelöscht. macOS fragt eventuell einmal nach dem Schlüsselbund-Zugriff: „Erlauben“ klicken.
+**Verhalten:** Läuft beim ersten Start einmal (`UserDefaults`-Flag `CMCustom.didMigrateLegacyOpenAIKey`). Ist ein alter Key da, wird er nach `APIKeyStore` kopiert, sofern dort noch keiner liegt. Ist kein Modell-Anbieter eingestellt, fragt Tec12Text einmal „KI-Modi mit OpenAI verbinden?“ und sagt dazu, dass dann Texte den Mac verlassen. Nur bei „Mit OpenAI verbinden“ wird OpenAI gesetzt; sonst bleibt es bei „Keiner, nur auf diesem Mac“ (auch für Nutzer, die das oder in 1.5 den „Sicheren lokalen Modus“ bewusst gewählt hatten). Später geht es über Einstellungen › Modelle. Der alte Eintrag wird **nicht** gelöscht. macOS fragt eventuell einmal nach dem Schlüsselbund-Zugriff: „Erlauben“ klicken.
 
 **Datei:** `BlitztextMac/Services/CMLegacyOpenAIKeyMigration.swift` (neu), Aufruf in `AppState.swift`
 
-## F7 – TEC12-Branding „Tec2Text“
+## F7 – TEC12-Branding „Tec12Text“
 
 **Warum:** Der eigene Build soll im TecOneTwo-CI erscheinen. Laut `TRADEMARKS.md` des Originals sind Name, Logo und Icons von Blitztext nicht freigegeben. Ein eigener Build braucht deshalb einen eigenen Namen und ein eigenes Icon, mit Hinweis auf das Original (MIT).
 
@@ -106,21 +106,23 @@ Upstream (PR #5, #16) macht jetzt `xattr -cr` und legt DerivedData außerhalb vo
 **Seit Blitztext 1.21:** Die deutschen Texte im Code sind die Schlüssel des Übersetzungskatalogs. `cm-branding.py` lässt sie im Code stehen und ersetzt „Blitztext“ in den Katalogwerten (Deutsch und Englisch). Nur Literale ohne Katalogeintrag ändert es im Code.
 
 **Was sich ändert:**
-- Name „Tec2Text“: Finder/Dock (`APP_DISPLAY_NAME`), Bundle `Tec2Text.app`, alle UI-Texte, Tooltip.
+- Name „Tec12Text“: Finder/Dock (`APP_DISPLAY_NAME`), Bundle `Tec12Text.app`, alle UI-Texte, Tooltip.
 - Modusnamen: Diktat, Diktat lokal, Diktat+, Sachlich, Mit Emojis.
 - Farben nach CI-Kurzmanual V1.1: Akzent Petrol `#263E46` (dunkel: Türkis `#2FB0B5`), Seite Cremeweiß `#FDFCF5`, tonale Flächen Türkis-Tönung, Aufnahme-Pill Petrol mit türkisen Balken, Modusfarben Petrol/Türkis. Sprecherfarben im Meeting bleiben bunt, weil sie Personen unterscheiden.
 - Schrift: Montserrat (4 Schnitte, SIL OFL 1.1) statt Public Sans, 5 % kleiner wegen der größeren Laufweite.
-- Kopfzeile: Tec2Text-Zeichen + „by TecOneTwo“ statt „Blitztext by Blackboat“ (`BlitztextMac/Views/CMTec2TextMark.swift`).
+- Kopfzeile: Tec12Text-Zeichen + „by TecOneTwo“ statt „Blitztext by Blackboat“ (`BlitztextMac/Views/CMTec12TextMark.swift`).
 - App-Icon C (Sprechblase) und Menüleisten-Symbol aus `docs/custom/branding/tec2text-icon/`.
-- „Über“-Bereich: „Tec2Text basiert auf Blitztext (Open Source, MIT-Lizenz) …“. Der MIT-Lizenztext liegt als `LICENSE-Blitztext.txt` in der App.
+- „Über“-Bereich: „Tec12Text basiert auf Blitztext (Open Source, MIT-Lizenz) …“. Der MIT-Lizenztext liegt als `LICENSE-Blitztext.txt` in der App.
 
-**Bewusst unverändert:** Bundle-ID `app.blitztext.mac`, Ordner `~/Library/Application Support/Blitztext`, Schlüsselbund-Einträge, UserDefaults-Schlüssel, Startargumente und Audio-Gerätenamen. So bleiben Einstellungen, Modelle, API-Keys und macOS-Freigaben beim Wechsel erhalten. Folge: Tec2Text und eine alte Blitztext.app teilen sich die Daten. Es sollte nur eine der beiden installiert sein.
+**Bewusst unverändert:** Bundle-ID `app.blitztext.mac`, Ordner `~/Library/Application Support/Blitztext`, Schlüsselbund-Einträge, UserDefaults-Schlüssel, Startargumente und Audio-Gerätenamen. So bleiben Einstellungen, Modelle, API-Keys und macOS-Freigaben beim Wechsel erhalten. Folge: Tec12Text und eine alte Blitztext.app teilen sich die Daten. Es sollte nur eine der beiden installiert sein.
+
+**Umbenennung Tec2Text → Tec12Text (1.21.1-cm7):** Grund sind die EU-Marken „Tec2“ und „Tec2Track“. Sparkle behält beim Update den alten Dateinamen. Deshalb benennt `CMAppRename.swift` (Regeln: `CMAppRenamePlan.swift`) `Tec2Text.app` beim ersten Start in `Tec12Text.app` um, startet neu und zeigt bestehenden Nutzern einmal den Hinweis auf den neuen Namen. Liegt eine alte `Tec2Text.app` daneben, bietet die App den Papierkorb an. Der Anmeldestart wird bei Bedarf neu gesetzt. Den alten Namen behalten bewusst: das Signier-Zertifikat (F12), die Schlüsselbund-Einträge des Build-Macs, die Diagnose-Marke (F10) und der Ordner `tec2text-icon` (Website-Skripte greifen darauf zu). **Auf GitHub nie wieder ein Repo `tec2text` anlegen:** Installierte Apps bis 1.21.1-cm6 suchen Updates unter der alten Adresse und brauchen die Weiterleitung.
 
 **Noch offen:** Die App spricht weiterhin per „du“, das CI sieht „Sie“ vor. Das ist eine eigene Entscheidung.
 
-**Dateien:** `scripts/cm-branding.py` (alle Regeln), `build.sh` (Arbeitskopie, `CM_BRANDING`, Bundle-Name, Binary-Prüfung), `BlitztextMac/Views/CMTec2TextMark.swift`, `docs/custom/branding/` (Icons, Schriften, Lizenz)
+**Dateien:** `scripts/cm-branding.py` (alle Regeln), `build.sh` (Arbeitskopie, `CM_BRANDING`, Bundle-Name, Binary-Prüfung), `BlitztextMac/Views/CMTec12TextMark.swift`, `docs/custom/branding/` (Icons, Schriften, Lizenz)
 
-**Test:** `./build.sh` muss mit „🎨 Tec2Text-Branding: … Regeln“ durchlaufen. Danach `Tec2Text.app` starten: Kopfzeile Tec2Text, Modi Diktat/Diktat+/Sachlich/Mit Emojis, Petrol-Buttons, Montserrat.
+**Test:** `./build.sh` muss mit „🎨 Tec12Text-Branding: … Regeln“ durchlaufen. Danach `Tec12Text.app` starten: Kopfzeile Tec12Text, Modi Diktat/Diktat+/Sachlich/Mit Emojis, Petrol-Buttons, Montserrat.
 
 ---
 
@@ -130,7 +132,7 @@ Upstream (PR #5, #16) macht jetzt `xattr -cr` und legt DerivedData außerhalb vo
 
 **Was:**
 - **Seit 1.21.1-cm1:** Texte als deutsche Werte in `Localizable.xcstrings`, Quelle `freigegeben.json` (346 Einträge, davon 121 mit `status: neu`). Neue Upstream-Texte in Du-Form lassen den Build scheitern.
-- 277 Texte in Sie-Form (freigegeben). Sie werden beim Build von `scripts/cm-texts.py` in die Arbeitskopie eingesetzt, Quelle `docs/custom/texte/freigegeben.json`. Dazu kommen feste Regeln für die Feedback-Mail (Empfänger office@tec12.at, Name Tec2Text, Sie-Form).
+- 277 Texte in Sie-Form (freigegeben). Sie werden beim Build von `scripts/cm-texts.py` in die Arbeitskopie eingesetzt, Quelle `docs/custom/texte/freigegeben.json`. Dazu kommen feste Regeln für die Feedback-Mail (Empfänger office@tec12.at, Name Tec12Text, Sie-Form).
 - Tooltips „KI-Modi“ (`CMSettingsHelp.swift`).
 - **Seit 1.21.1-cm6:** Textknöpfe haben immer einen Rahmen (`SubtleButtonStyle` in `BlitztextStyle.swift`). Reine Symbolknöpfe nutzen `SubtleButtonStyle(isIcon: true)`. Neue Upstream-Symbolknöpfe ebenso kennzeichnen.
 - Modell-Auswahl mit Erklärung pro Modell und „Anderes Modell …“ (`CMModelPicker.swift`).
@@ -158,7 +160,7 @@ Upstream (PR #5, #16) macht jetzt `xattr -cr` und legt DerivedData außerhalb vo
 
 ## F11 – Handbuch
 
-**Was:** `HANDBUCH.md` im Repo-Stamm (Sie-Form, für Endnutzer). Die App verlinkt es unter Einstellungen › Über › „Handbuch öffnen“ und im Rechtsklick-Menü des Menüleisten-Symbols. Die Adresse steht in `CMSettingsHelp.swift` › `CMManual` (https://github.com/tec-12-at/tec2text/blob/main/HANDBUCH.md). Solange das Repo privat ist, öffnet der Link nur für angemeldete Mitglieder.
+**Was:** `HANDBUCH.md` im Repo-Stamm (Sie-Form, für Endnutzer). Die App verlinkt es unter Einstellungen › Über › „Handbuch öffnen“ und im Rechtsklick-Menü des Menüleisten-Symbols. Die Adresse steht in `CMSettingsHelp.swift` › `CMManual` (https://github.com/tec-12-at/tec12text/blob/main/HANDBUCH.md). Solange das Repo privat ist, öffnet der Link nur für angemeldete Mitglieder.
 
 **Pflege:** Bei jeder Änderung an Bedienung, Texten oder Modellen das Handbuch mitziehen.
 
@@ -177,7 +179,7 @@ Upstream (PR #5, #16) macht jetzt `xattr -cr` und legt DerivedData außerhalb vo
 
 **Schlüsselbund (getestet am 2026-11-09):** Die feste Signatur hilft bei den Bedienungshilfen (die Freigabe hat einen Build-Wechsel überstanden), **nicht** beim Schlüsselbund. macOS bindet Schlüsselbund-Einträge bei Apps ohne Apple-Team-ID an den Fingerabdruck jedes Builds. Das war auch bei ad-hoc so. In ein selbst ausgestelltes Zertifikat lässt sich keine Team-ID einbauen. Deshalb fragt macOS nach jedem Update einmal nach dem KI-Schlüssel und dem Datei-Schlüssel. Entscheidung des Benutzers: Der Schlüsselbund bleibt (Sicherheit wie bei Blitztext), dafür zeigt `CMKeychainUpdateNotice.swift` vorher einen verständlichen Hinweis („bitte ‚Immer erlauben‘“). Er erscheint nur, wenn eine stille Probe-Abfrage ergibt, dass macOS fragen würde. Mit einer Apple Developer ID entfiele die Abfrage ganz; dann `build.sh` auf die Developer ID umstellen und notarisieren.
 
-**Sicherheit:** Wer den Signier-Schlüssel hätte, könnte eine App bauen, die macOS als Tec2Text mit dessen Freigaben behandelt. Deshalb: eigener Schlüsselbund, Sicherung nur mit Passwort, nie ins Repo. Für Weitergabe an Dritte später besser: Apple Developer ID mit Notarisierung.
+**Sicherheit:** Wer den Signier-Schlüssel hätte, könnte eine App bauen, die macOS als Tec12Text mit dessen Freigaben behandelt. Deshalb: eigener Schlüsselbund, Sicherung nur mit Passwort, nie ins Repo. Für Weitergabe an Dritte später besser: Apple Developer ID mit Notarisierung.
 
 **Neuer Build-Mac:** `./scripts/cm-setup-signing.sh --import signing.p12` – mit demselben Zertifikat bleiben die Freigaben der Nutzer erhalten. Ein neues Zertifikat bedeutet: alle Nutzer müssen einmal neu freigeben.
 
@@ -189,7 +191,7 @@ Upstream (PR #5, #16) macht jetzt `xattr -cr` und legt DerivedData außerhalb vo
 
 **Warum:** Parakeet Ultra ist auf Deutsch genauer (ca. 4,9 % statt 6,8 % Fehlerquote) und vielfach schneller (ca. 140× statt 10–16× Echtzeit) als Whisper und wird für Meetings gebraucht. Installer und ältere Versionen bringen aber oft nur Whisper mit.
 
-**Was:** `CMParakeetDefault.swift`. Beim ersten Start bestehender Nutzer (Einrichtung schon durchlaufen) zeigt Tec2Text einmal den Hinweis „Neue Spracherkennung wird eingerichtet“. Dann lädt es Parakeet im Hintergrund (ca. 630 MB) mit Fortschritt in den Einstellungen und stellt danach automatisch auf Parakeet um. Ohne Internet gibt es keinen Fehlerdialog; der Fehler landet im Diagnose-Block (F10), und beim nächsten Start versucht Tec2Text es erneut. Whisper bleibt installiert und wählbar. Neuinstallationen ohne Installer laden Parakeet im Einrichtungs-Assistenten.
+**Was:** `CMParakeetDefault.swift`. Beim ersten Start bestehender Nutzer (Einrichtung schon durchlaufen) zeigt Tec12Text einmal den Hinweis „Neue Spracherkennung wird eingerichtet“. Dann lädt es Parakeet im Hintergrund (ca. 630 MB) mit Fortschritt in den Einstellungen und stellt danach automatisch auf Parakeet um. Ohne Internet gibt es keinen Fehlerdialog; der Fehler landet im Diagnose-Block (F10), und beim nächsten Start versucht Tec12Text es erneut. Whisper bleibt installiert und wählbar. Neuinstallationen ohne Installer laden Parakeet im Einrichtungs-Assistenten.
 
 **Kosten/Lizenz:** kostenlos, CC BY 4.0 (Nennung in der App vorhanden), läuft ohne Internet auf dem Mac.
 
@@ -231,10 +233,10 @@ Prüfen mit `python3 -I scripts/cm-check-models.py`. Das Skript vergleicht jede 
 
 ## F15 – Automatische Updates
 
-**Warum:** Wer Tec2Text herunterlädt, soll nie wieder an Updates denken müssen. Auch neue Modelle kommen über App-Versionen: `upgradeParakeetIfNeeded()` und `upgradeCohereNanoIfNeeded()` laden Nachfolger nach.
+**Warum:** Wer Tec12Text herunterlädt, soll nie wieder an Updates denken müssen. Auch neue Modelle kommen über App-Versionen: `upgradeParakeetIfNeeded()` und `upgradeCohereNanoIfNeeded()` laden Nachfolger nach.
 
 **Verhalten:**
-- Sparkle prüft täglich `releases/latest/download/appcast.xml` im Repo `tec-12-at/tec2text` und lädt still (`SUAutomaticallyUpdate`).
+- Sparkle prüft täglich `releases/latest/download/appcast.xml` im Repo `tec-12-at/tec12text` und lädt still (`SUAutomaticallyUpdate`).
 - `CMAutoUpdate` richtet das Update ein, wenn 5 Minuten keine Eingabe kam, kein Fenster offen ist und nichts läuft. Vorher steht „Update bereit“ im Menü, mit „Jetzt“.
 - Update-Liste und Paket müssen mit unserem Schlüssel unterschrieben sein (`SURequireSignedFeed`, `SUVerifyUpdateBeforeExtraction`).
 - Build-Nummer: `<Blitztext-Build>.<CM_NUMBER>`, z. B. 57.2. Sie muss mit jeder Version steigen, sonst sieht niemand das Update.

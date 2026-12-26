@@ -22,6 +22,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     /// [CM-CUSTOM F3] Prüft die Bedienungshilfen-Freigabe regelmäßig (siehe applicationDidFinishLaunching).
     private var cmAccessibilityTimer: Timer?
     private let menuBarStatusController = MenuBarStatusController()
+    /// [CM-CUSTOM F7] Muss ganz vorne stehen: benennt Tec2Text.app einmalig um (CMAppRename.swift).
+    private let cmRenameDone = CMAppRename.runIfNeeded()
     /// [CM-CUSTOM F12] Muss vor `appState` stehen: Der Hinweis kommt, bevor AppState den
     /// Schlüsselbund liest und macOS nachfragt (CMKeychainUpdateNotice.swift).
     private let cmKeychainNoticeShown = CMKeychainUpdateNotice.presentIfNeeded()
@@ -165,7 +167,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             name: .dismissPopover,
             object: nil
         )
-        // [CM-CUSTOM F3] Bedienungshilfen live verfolgen: Wer Tec2Text direkt in den
+        // [CM-CUSTOM F3] Bedienungshilfen live verfolgen: Wer Tec12Text direkt in den
         // Systemeinstellungen ein- oder ausschaltet, macht die Menüleisten-App nicht aktiv.
         // Deshalb: (1) auf die Meldung hören, die macOS bei jeder Änderung der Liste verschickt
         // (kommt etwas vor der eigentlichen TCC-Änderung, daher kurz versetzt nachprüfen),

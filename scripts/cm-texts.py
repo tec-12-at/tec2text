@@ -34,8 +34,8 @@ DU = re.compile(r"\b(du|dich|dir|dein|deine[mnrs]?)\b", re.IGNORECASE)
 EXTRA = [
     # „Feedback senden“ geht an TecOneTwo statt an den Original-Entwickler.
     ("BlitztextShared/Support/FeedbackMail.swift", 'static let address = "blitztext@blackboat.com"', 'static let address = "office@tec12.at"'),
-    ("BlitztextShared/Support/FeedbackMail.swift", '"App: Blitztext \\(version)', '"App: Tec2Text \\(version)'),
-    ("BlitztextShared/Support/FeedbackMail.swift", '"Blitztext Feedback (', '"Tec2Text Feedback ('),
+    ("BlitztextShared/Support/FeedbackMail.swift", '"App: Blitztext \\(version)', '"App: Tec12Text \\(version)'),
+    ("BlitztextShared/Support/FeedbackMail.swift", '"Blitztext Feedback (', '"Tec12Text Feedback ('),
     # Blitztext nutzt „Einfügen“ und „Modell“ an je zwei Stellen mit verschiedener Bedeutung. Die
     # freigegebenen Texte passen nur zur ersten, die zweite bekommt einen eigenen Schlüssel („zusatz“).
     ("BlitztextMac/Features/Settings/SettingsContentView.swift", 'Button("Einf\\u{00FC}gen") { pasteDictionary() }', 'Button("W\\u{00F6}rterbuch einf\\u{00FC}gen") { pasteDictionary() }'),

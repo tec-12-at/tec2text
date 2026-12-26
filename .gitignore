@@ -34,6 +34,7 @@ node_modules/
 # [CM-CUSTOM] Installer-DMGs enthalten API-Keys
 *-Installer.dmg
 # [CM-CUSTOM F7] eigener Build
+Tec12Text.app
 Tec2Text.app
 # [CM-CUSTOM F12] Schlüssel, Sicherungen und Angaben nur für diesen Mac – NIE ins Repo
 .*backup*/

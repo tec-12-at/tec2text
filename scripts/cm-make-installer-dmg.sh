@@ -2,7 +2,7 @@
 # [CM-CUSTOM] Eigenes Skript, nicht Teil von Upstream. Doku: docs/custom/CUSTOM_FEATURES.md
 #
 # Baut eine Installer-DMG für weitere EIGENE Macs mit vorbefüllten Zugangsdaten:
-#   - Tec2Text.app (eigener Build, Standard: ./Tec2Text.app, sonst ./Blitztext.app)
+#   - Tec12Text.app (eigener Build, Standard: ./Tec12Text.app, sonst ./Blitztext.app)
 #   - settings.json dieses Macs
 #   - das gewählte lokale Whisper-Modell und die Tokenizer
 #   - OpenAI-Key + Anbieter-Konfiguration (landen beim Einrichten im Schlüsselbund)
@@ -21,13 +21,13 @@ ENCRYPT=false
 if [ "${1:-}" = "--encrypt" ]; then ENCRYPT=true; shift; fi
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-DEFAULT_APP="$REPO_DIR/Tec2Text.app"
+DEFAULT_APP="$REPO_DIR/Tec12Text.app"
 [ -d "$DEFAULT_APP" ] || DEFAULT_APP="$REPO_DIR/Blitztext.app"
 APP_SRC="${1:-$DEFAULT_APP}"
 APP_NAME="$(basename "$APP_SRC" .app)"
 VERSION=$(defaults read "$APP_SRC/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null || echo "x")
 # [CM-CUSTOM] Ziel: Projektordner „Installationsdateien“ (Git und build.sh ignorieren ihn),
-# Name mit der eigenen Versionsnummer aus dem letzten Tag, z. B. Tec2Text-1.16.4-cm5-Installer.dmg.
+# Name mit der eigenen Versionsnummer aus dem letzten Tag, z. B. Tec12Text-1.16.4-cm5-Installer.dmg.
 CM_VERSION="$(git -C "$REPO_DIR" describe --tags --abbrev=0 --match 'v*-cm*' 2>/dev/null | sed 's/^v//')"
 [ -n "$CM_VERSION" ] || CM_VERSION="$VERSION-cm"
 INSTALL_DIR="$REPO_DIR/Installationsdateien"
@@ -103,14 +103,14 @@ APP_SRC="$(ls -d "$SRC"/*.app | head -1)"; APP_NAME="$(basename "$APP_SRC")"
 APP="/Applications/$APP_NAME"; SUPPORT="$HOME/Library/Application Support/Blitztext"
 
 echo "⚡️ $APP_NAME wird eingerichtet ..."
-# Blitztext und Tec2Text teilen Bundle-ID und Programmnamen: über die ID beenden.
+# Blitztext und Tec12Text teilen Bundle-ID und Programmnamen: über die ID beenden.
 if pgrep -x Blitztext >/dev/null; then
     osascript -e 'tell application id "app.blitztext.mac" to quit' 2>/dev/null || true; sleep 1
 fi
 
 echo "• App nach /Applications"
-# Gleiche Bundle-ID: eine ältere Blitztext.app bzw. Tec2Text.app kommt in den Papierkorb (nicht gelöscht).
-for old in "/Applications/Blitztext.app" "/Applications/Tec2Text.app"; do
+# Gleiche Bundle-ID: eine ältere Blitztext.app, Tec2Text.app bzw. Tec12Text.app kommt in den Papierkorb (nicht gelöscht).
+for old in "/Applications/Blitztext.app" "/Applications/Tec2Text.app" "/Applications/Tec12Text.app"; do
     if [ -d "$old" ]; then mv "$old" "$HOME/.Trash/$(basename "$old" .app)-alt-$(date +%Y%m%d-%H%M%S).app"; echo "  ($(basename "$old") liegt im Papierkorb)"; fi
 done
 ditto "$APP_SRC" "$APP"

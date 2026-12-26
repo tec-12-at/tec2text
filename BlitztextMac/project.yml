@@ -113,6 +113,7 @@ targets:
       - path: Tests
       # Pure logic is compiled directly into the test bundle, so tests need no host app.
       - path: Services/CMUpdatePause.swift # [CM-CUSTOM F15]
+      - path: Services/CMAppRenamePlan.swift # [CM-CUSTOM F7]
       - path: Services/CMPasteSafety.swift # [CM-CUSTOM F8]
       - path: Services/CMTerminalTarget.swift # [CM-CUSTOM F8]
       - path: Services/TranscriptPostProcessor.swift

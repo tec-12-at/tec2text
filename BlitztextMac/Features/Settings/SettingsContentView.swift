@@ -395,7 +395,7 @@ struct AboutBlitztextSection: View {
                 .help("Blitztext ist Open Source. Ein Stern auf GitHub hilft.")
             }
 
-            // [CM-CUSTOM F11] Handbuch im Tec2Text-Repo (CMSettingsHelp.swift › CMManual).
+            // [CM-CUSTOM F11] Handbuch im Tec12Text-Repo (CMSettingsHelp.swift › CMManual).
             Button("Handbuch \u{00F6}ffnen") { NSWorkspace.shared.open(CMManual.url) }
                 .buttonStyle(SubtleButtonStyle())
                 .help(CMManual.help)

@@ -3,7 +3,7 @@ import Security
 
 // [CM-CUSTOM F12] Einmaliger Wechsel von ad-hoc auf die feste Signatur.
 //
-// Ältere Tec2Text-Versionen waren ad-hoc signiert. Ihr Eintrag in Systemeinstellungen ›
+// Ältere Tec12Text-Versionen waren ad-hoc signiert. Ihr Eintrag in Systemeinstellungen ›
 // Bedienungshilfen passt nicht zur fest signierten Version – er kann „an“ zeigen und trotzdem
 // nicht gelten, und Umschalten hilft nicht. Damit Nutzer das nicht selbst lösen müssen, räumt
 // die erste fest signierte Version beim Start einmal auf: alten Eintrag zurücksetzen (nur für

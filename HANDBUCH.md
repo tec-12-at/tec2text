@@ -1,10 +1,10 @@
-# Tec2Text – Handbuch
+# Tec12Text – Handbuch
 
-Tec2Text wandelt gesprochene Sprache auf Ihrem Mac in Text um und setzt ihn dort ein, wo Ihr Cursor steht: in E-Mails, Chats, Dokumenten, Formularen. Auf Wunsch formuliert eine KI den Text vorher um, etwa sachlicher oder als E-Mail. Außerdem nimmt Tec2Text Meetings auf und fasst sie zusammen.
+Tec12Text wandelt gesprochene Sprache auf Ihrem Mac in Text um und setzt ihn dort ein, wo Ihr Cursor steht: in E-Mails, Chats, Dokumenten, Formularen. Auf Wunsch formuliert eine KI den Text vorher um, etwa sachlicher oder als E-Mail. Außerdem nimmt Tec12Text Meetings auf und fasst sie zusammen.
 
-**Tec2Text ist kostenlos.** Sie brauchen kein Konto und keinen API-Key, nur einmal den Download des Sprachmodells, das Sie verwenden. Details: [Kosten und Modelle](#kosten-und-modelle).
+**Tec12Text ist kostenlos.** Sie brauchen kein Konto und keinen API-Key, nur einmal den Download des Sprachmodells, das Sie verwenden. Details: [Kosten und Modelle](#kosten-und-modelle).
 
-Tec2Text ist die erweiterte Fassung von **[Blitztext](https://blitztext.de)**, der freien Diktier-App von **Blackboat**, angepasst von TecOneTwo für den Mac. Was dazugekommen ist und warum: [Blitztext und Tec2Text](#13-blitztext-und-tec2text).
+Tec12Text ist die erweiterte Fassung von **[Blitztext](https://blitztext.de)**, der freien Diktier-App von **Blackboat**, angepasst von TecOneTwo für den Mac. Was dazugekommen ist und warum: [Blitztext und Tec12Text](#13-blitztext-und-tec12text).
 
 > Stand: Version 1.21.1-cm6, Dezember 2026. Fragen und Fehler bitte über **Einstellungen › Über › Feedback senden** melden.
 
@@ -24,7 +24,7 @@ Tec2Text ist die erweiterte Fassung von **[Blitztext](https://blitztext.de)**, d
 10. [Probleme lösen](#10-probleme-lösen)
 11. [Feedback senden](#11-feedback-senden)
 12. [Updates](#12-updates)
-13. [Blitztext und Tec2Text](#13-blitztext-und-tec2text)
+13. [Blitztext und Tec12Text](#13-blitztext-und-tec12text)
 14. [Lizenz](#14-lizenz)
 
 ---
@@ -38,7 +38,7 @@ Tec2Text ist die erweiterte Fassung von **[Blitztext](https://blitztext.de)**, d
 | Arbeitsspeicher | 8 GB | 16 GB oder mehr (für die lokale KI für Meetings) |
 | Speicherplatz | ca. 1 GB für die Spracherkennung | weitere 5–7 GB für die lokale KI für Meetings |
 
-- **Apple Intelligence** läuft auf jedem Mac mit Apple-Chip ab M1, wenn macOS 26 oder neuer installiert und Apple Intelligence in den Systemeinstellungen eingeschaltet ist. Ist sie auf einem geeigneten Mac ausgeschaltet, weist Tec2Text einmal darauf hin und öffnet auf Wunsch Systemeinstellungen › Apple Intelligence & Siri. Ohne Apple Intelligence laufen die KI-Modi über Ihren KI-Anbieter (z. B. OpenAI); das Diktat Wort für Wort und die Spracherkennung brauchen keine KI.
+- **Apple Intelligence** läuft auf jedem Mac mit Apple-Chip ab M1, wenn macOS 26 oder neuer installiert und Apple Intelligence in den Systemeinstellungen eingeschaltet ist. Ist sie auf einem geeigneten Mac ausgeschaltet, weist Tec12Text einmal darauf hin und öffnet auf Wunsch Systemeinstellungen › Apple Intelligence & Siri. Ohne Apple Intelligence laufen die KI-Modi über Ihren KI-Anbieter (z. B. OpenAI); das Diktat Wort für Wort und die Spracherkennung brauchen keine KI.
 - **Lokale KI für Meetings:** Gemma 4 E4B braucht mindestens 16 GB, Gemma 4 12B mindestens 24 GB Arbeitsspeicher. Mit weniger Arbeitsspeicher fasst Apple Intelligence die Meetings zusammen.
 - **Online-Meetings mit Ton des Macs** brauchen macOS 14.2 oder neuer.
 
@@ -67,17 +67,17 @@ In einer Messung des Blitztext-Projekts lag Parakeet Ultra bei deutschen Testsä
 
 ## 2. Installation und erste Einrichtung
 
-Eine Anleitung mit Bildern finden Sie auf der [Startseite](https://github.com/tec-12-at/tec2text#so-installieren-sie-tec2text).
+Eine Anleitung mit Bildern finden Sie auf der [Startseite](https://github.com/tec-12-at/tec12text#so-installieren-sie-tec12text).
 
-1. Laden Sie **[Tec2Text.dmg](https://github.com/tec-12-at/tec2text/releases/latest/download/Tec2Text.dmg)** und öffnen Sie die Datei mit einem Doppelklick. Ziehen Sie **Tec2Text** auf den Ordner **Programme**. Nur dort startet die App zuverlässig mit dem Mac und aktualisiert sich selbst.
-2. Starten Sie Tec2Text aus dem Ordner Programme. **Beim ersten Mal** meldet macOS, dass die App nicht überprüft werden konnte. Klicken Sie auf **Fertig**, dann in **Systemeinstellungen › Datenschutz & Sicherheit** ganz unten auf **Dennoch öffnen**. Das ist nur einmal nötig. Der Grund: TecOneTwo hat kein kostenpflichtiges Entwicklerkonto bei Apple, deshalb prüft Apple die App nicht vorab.
+1. Laden Sie **[Tec12Text.dmg](https://github.com/tec-12-at/tec12text/releases/latest/download/Tec12Text.dmg)** und öffnen Sie die Datei mit einem Doppelklick. Ziehen Sie **Tec12Text** auf den Ordner **Programme**. Nur dort startet die App zuverlässig mit dem Mac und aktualisiert sich selbst.
+2. Starten Sie Tec12Text aus dem Ordner Programme. **Beim ersten Mal** meldet macOS, dass die App nicht überprüft werden konnte. Klicken Sie auf **Fertig**, dann in **Systemeinstellungen › Datenschutz & Sicherheit** ganz unten auf **Dennoch öffnen**. Das ist nur einmal nötig. Der Grund: TecOneTwo hat kein kostenpflichtiges Entwicklerkonto bei Apple, deshalb prüft Apple die App nicht vorab.
    Das Symbol erscheint oben rechts in der Menüleiste. Ein Klick darauf öffnet das Menü.
 3. Der **Einrichtungs-Assistent** führt Sie durch drei Schritte:
    - **Mikrofon erlauben:** macOS fragt einmal nach. Die Aufnahme bleibt auf Ihrem Mac.
-   - **Einfügen erlauben:** Damit der Text an der Cursor-Position erscheint, braucht Tec2Text die macOS-Freigabe **Bedienungshilfen**: Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen › Tec2Text einschalten. Der Assistent geht danach von selbst weiter.
+   - **Einfügen erlauben:** Damit der Text an der Cursor-Position erscheint, braucht Tec12Text die macOS-Freigabe **Bedienungshilfen**: Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen › Tec12Text einschalten. Der Assistent geht danach von selbst weiter.
    - **Spracherkennung laden:** einmaliger Download (ca. 630 MB). Danach funktioniert die Spracherkennung ohne Internet.
 
-Beim ersten Start lädt Tec2Text einmalig die Spracherkennung **Parakeet** nach (Hinweis „Neue Spracherkennung wird eingerichtet“, ca. 630 MB, im Hintergrund). Sie können Tec2Text währenddessen normal nutzen; danach stellt es automatisch auf Parakeet um.
+Beim ersten Start lädt Tec12Text einmalig die Spracherkennung **Parakeet** nach (Hinweis „Neue Spracherkennung wird eingerichtet“, ca. 630 MB, im Hintergrund). Sie können Tec12Text währenddessen normal nutzen; danach stellt es automatisch auf Parakeet um.
 
 ## 3. Diktieren
 
@@ -140,11 +140,11 @@ Einstellungen › Modi › Eigene Modi:
 
 ### Nach dem Einfügen Enter drücken
 
-Auf Wunsch drückt Tec2Text nach dem Einfügen die Eingabetaste, zum Beispiel im Chat oder in der Suche. Das schalten Sie pro Modus unter Einstellungen › Modi ein. Standard: aus.
+Auf Wunsch drückt Tec12Text nach dem Einfügen die Eingabetaste, zum Beispiel im Chat oder in der Suche. Das schalten Sie pro Modus unter Einstellungen › Modi ein. Standard: aus.
 
 ### KI-Texte im Terminal
 
-In einem Terminal kann jede Zeile sofort als Befehl laufen. Texte aus einem KI-Modus fügt Tec2Text dort deshalb in **einer Zeile** ein und drückt danach nie Enter, auch wenn das für den Modus eingeschaltet ist. Prüfen Sie den Text und drücken Sie selbst Enter.
+In einem Terminal kann jede Zeile sofort als Befehl laufen. Texte aus einem KI-Modus fügt Tec12Text dort deshalb in **einer Zeile** ein und drückt danach nie Enter, auch wenn das für den Modus eingeschaltet ist. Prüfen Sie den Text und drücken Sie selbst Enter.
 
 - Das gilt für Terminal-Programme (Terminal, iTerm, SSH-Programme) und für Terminals auf Webseiten in den gängigen Browsern. Im eingebauten Terminal von Editoren wie VS Code oder JetBrains bleiben Absätze erhalten: Prüfen Sie dort den Text, bevor Sie einen KI-Modus verwenden.
 - Die Fassung mit Absätzen kopieren Sie bei Bedarf aus dem Verlauf.
@@ -158,12 +158,12 @@ Haben Sie sechs oder mehr Modi, zeigt das Menü die vier, die Sie am häufigsten
 
 Einstellungen › Modi › Modus je App: Das Diktat-Kürzel kann in bestimmten Apps oder auf bestimmten Websites automatisch einen anderen Modus verwenden, zum Beispiel Diktat+ in Gmail. Überall sonst bleibt es beim Diktat Wort für Wort.
 
-- Websites erkennt Tec2Text in Safari, Chrome, Edge, Brave, Arc und Firefox.
+- Websites erkennt Tec12Text in Safari, Chrome, Edge, Brave, Arc und Firefox.
 - Eine Regel für eine Website hat Vorrang vor der Regel für den Browser und gilt auch für alle Unterseiten.
 
 ## 5. Audiodateien umwandeln
 
-Menü › **Audiodatei**: Sprachmemo, WhatsApp-Sprachnachricht oder eine andere Audiodatei auswählen. Sie können Dateien auch im Finder auf das Tec2Text-Symbol ziehen.
+Menü › **Audiodatei**: Sprachmemo, WhatsApp-Sprachnachricht oder eine andere Audiodatei auswählen. Sie können Dateien auch im Finder auf das Tec12Text-Symbol ziehen.
 
 - Die Datei wird auf diesem Mac umgewandelt und bleibt unverändert.
 - Das Ergebnis liegt in der Zwischenablage und im Verlauf.
@@ -172,7 +172,7 @@ Menü › **Audiodatei**: Sprachmemo, WhatsApp-Sprachnachricht oder eine andere 
 
 ## 6. Meetings
 
-Im Menü unter **Meeting** mit **Im Raum** (Gespräch vor Ort) oder **Online** (Teams, Zoom, Meet) starten. Frühere Meetings stehen oben unter **Meetings**. Tec2Text nimmt das Gespräch auf, erkennt, wer spricht, und erstellt auf Wunsch eine Zusammenfassung mit To-dos. Alles läuft auf diesem Mac; die Tonaufnahme wird nach der Auswertung gelöscht.
+Im Menü unter **Meeting** mit **Im Raum** (Gespräch vor Ort) oder **Online** (Teams, Zoom, Meet) starten. Frühere Meetings stehen oben unter **Meetings**. Tec12Text nimmt das Gespräch auf, erkennt, wer spricht, und erstellt auf Wunsch eine Zusammenfassung mit To-dos. Alles läuft auf diesem Mac; die Tonaufnahme wird nach der Auswertung gelöscht.
 
 > **Wichtig:** Informieren Sie vorher alle Teilnehmenden und holen Sie ihr Einverständnis ein. Der Knopf **„Einwilligungs-Frage für den Chat kopieren“** liefert einen fertigen Text dafür.
 
@@ -181,7 +181,7 @@ Im Menü unter **Meeting** mit **Im Raum** (Gespräch vor Ort) oder **Online** (
 | Option | Bedeutung |
 |---|---|
 | **Online-Meeting** (Beta) | nimmt zusätzlich den Ton des Macs auf (Teams, Zoom, Meet). Ihr Mikrofon zählt als „Ich“, der Ton des Macs als die anderen. Mit Kopfhörern wird das Transkript am saubersten. Beim ersten Mal fragt macOS nach der Freigabe für Systemaudio. |
-| **Live-Notizen** (Beta) | Tec2Text notiert alle 2,5 Minuten, was besprochen und entschieden wurde. „Was habe ich verpasst?“ fasst die letzten Minuten zusammen. |
+| **Live-Notizen** (Beta) | Tec12Text notiert alle 2,5 Minuten, was besprochen und entschieden wurde. „Was habe ich verpasst?“ fasst die letzten Minuten zusammen. |
 | **Danach automatisch zusammenfassen** | Wenn aus: nur das Transkript mit Personen, dafür schneller. Die Zusammenfassung können Sie später erstellen. |
 
 ### Während und nach dem Meeting
@@ -193,7 +193,7 @@ Im Menü unter **Meeting** mit **Im Raum** (Gespräch vor Ort) oder **Online** (
 - **Titel anklicken**, um das Meeting umzubenennen. **Transkript kopieren**, **Alles kopieren** oder als **Markdown-Datei speichern** (die Datei ist nicht verschlüsselt).
 - Prüfen Sie in der Zusammenfassung vor allem die Zuständigkeiten.
 
-Für Meetings braucht Tec2Text die Spracherkennung **Parakeet** und für die Zusammenfassung Apple Intelligence, die lokale KI für Meetings oder einen KI-Server auf diesem Mac (z. B. Ollama, LM Studio), der in Ihrem Benutzerkonto läuft. An eine http://-Adresse, unter der ein anderes Benutzerkonto antwortet, sendet Tec2Text nichts. Meetings werden nie an einen KI-Anbieter geschickt.
+Für Meetings braucht Tec12Text die Spracherkennung **Parakeet** und für die Zusammenfassung Apple Intelligence, die lokale KI für Meetings oder einen KI-Server auf diesem Mac (z. B. Ollama, LM Studio), der in Ihrem Benutzerkonto läuft. An eine http://-Adresse, unter der ein anderes Benutzerkonto antwortet, sendet Tec12Text nichts. Meetings werden nie an einen KI-Anbieter geschickt.
 
 ## 7. Verlauf
 
@@ -208,16 +208,16 @@ Einstellungen öffnen: Zahnrad oben rechts im Menü. Sie erscheinen in einem eig
 
 ### Allgemein
 
-- **So arbeitet Tec2Text:** zeigt, welche Spracherkennung und welche KI gerade aktiv sind.
+- **So arbeitet Tec12Text:** zeigt, welche Spracherkennung und welche KI gerade aktiv sind.
 - **Sprache:** Oberfläche auf Deutsch oder Englisch. Ihre Diktate bleiben in der Sprache, in der Sie sprechen.
-- **Beim Anmelden:** Tec2Text beim Anmelden automatisch starten.
-- **Über Tec2Text:** Version, Handbuch, Feedback, Neuigkeiten, Lizenzen, Link zum Original-Projekt.
+- **Beim Anmelden:** Tec12Text beim Anmelden automatisch starten.
+- **Über Tec12Text:** Version, Handbuch, Feedback, Neuigkeiten, Lizenzen, Link zum Original-Projekt.
 
 ### Diktat
 
 - **Tastenkürzel:** Kürzel pro Modus, Ctrl + Shift für externe Tastaturen, Halten oder Drücken.
 - **Aufnahme & Einfügen:**
-  - **Mikrofon:** gilt für Diktate. Tec2Text nimmt direkt mit dem gewählten Mikrofon auf, die Einstellung in macOS bleibt unverändert. Meetings nutzen immer das macOS-Standardmikrofon.
+  - **Mikrofon:** gilt für Diktate. Tec12Text nimmt direkt mit dem gewählten Mikrofon auf, die Einstellung in macOS bleibt unverändert. Meetings nutzen immer das macOS-Standardmikrofon.
   - **Aufnahmeanzeige zeigen**
   - **Andere Töne während der Aufnahme stumm schalten:** Musik oder Videos sind stumm und danach sofort wieder hörbar.
   - **Zwischenablage nach dem Einfügen wiederherstellen**
@@ -233,7 +233,7 @@ Einstellungen öffnen: Zahnrad oben rechts im Menü. Sie erscheinen in einem eig
   - **Zuerst auf diesem Mac:** Apple Intelligence; nur wenn sie fehlt, der KI-Anbieter.
   - **Immer KI-Anbieter:** immer der Anbieter – oft bessere Ergebnisse, der Text verlässt aber den Mac.
   - **KI-Modi lesen den Text rund um den Cursor mit:** z. B. die E-Mail, auf die Sie antworten. Bei einem KI-Anbieter wird dieser Text mitgeschickt.
-- **KI-Anbieter:** OpenAI, Anthropic (Claude), Google Gemini, Mistral, OpenRouter oder eine eigene Adresse (z. B. Ollama, LM Studio). API-Key einfügen, **Speichern**, Modell wählen, **Verbindung testen**. Eine eigene Adresse bestätigen Sie zusätzlich mit **Adresse freigeben**, auch nach jeder Änderung. Vorher schickt Tec2Text nichts dorthin. Steht dort eine Adresse, die Sie nicht eingetragen haben, geben Sie sie nicht frei.
+- **KI-Anbieter:** OpenAI, Anthropic (Claude), Google Gemini, Mistral, OpenRouter oder eine eigene Adresse (z. B. Ollama, LM Studio). API-Key einfügen, **Speichern**, Modell wählen, **Verbindung testen**. Eine eigene Adresse bestätigen Sie zusätzlich mit **Adresse freigeben**, auch nach jeder Änderung. Vorher schickt Tec12Text nichts dorthin. Steht dort eine Adresse, die Sie nicht eingetragen haben, geben Sie sie nicht frei.
 
 #### Welches Modell?
 
@@ -246,7 +246,7 @@ Fahren Sie in der Auswahl mit der Maus über ein Modell, um die Erklärung zu se
 | Google | **Gemini 3.5 Flash-Lite** | Gemini 3.6 Flash für lange Texte |
 | Mistral | **Mistral Small** (Server in der EU) | Medium oder Large für bessere Qualität |
 
-GPT-4o mini wird von OpenAI am 14.01.2027 abgeschaltet. Tec2Text stellt es automatisch auf GPT-6 Luna um.
+GPT-4o mini wird von OpenAI am 14.01.2027 abgeschaltet. Tec12Text stellt es automatisch auf GPT-6 Luna um.
 
 ### Meeting
 
@@ -258,9 +258,9 @@ Einstellungen für Diktat+ (Schreibstil, wofür Sie schreiben, eigene Anweisung)
 
 ### Wörterbuch
 
-- **Eigennamen:** Namen und Fachbegriffe, die genau so geschrieben werden sollen. **Ähnlich klingende Schreibweisen korrigieren** macht z. B. aus „Tec Two Text“ immer „Tec2Text“.
+- **Eigennamen:** Namen und Fachbegriffe, die genau so geschrieben werden sollen. **Ähnlich klingende Schreibweisen korrigieren** macht z. B. aus „Tec Zwölf Text“ immer „Tec12Text“.
 - **Ersetzungen:** für Begriffe, die man anders spricht als schreibt, z. B. „n acht n“ → „n8n“. Eine Ersetzung kann mehrere Zeilen haben, etwa eine Grußformel mit Namen.
-- **Kopieren und Einfügen:** überträgt das ganze Wörterbuch als Text auf einen anderen Mac. Neue Ersetzungen zeigt Tec2Text vor dem Speichern an. Übernehmen Sie nur Einträge, die Sie kennen.
+- **Kopieren und Einfügen:** überträgt das ganze Wörterbuch als Text auf einen anderen Mac. Neue Ersetzungen zeigt Tec12Text vor dem Speichern an. Übernehmen Sie nur Einträge, die Sie kennen.
 - **Füllwörter:** „Äh“ und „ähm“ entfernen.
 
 ## 9. Datenschutz: Was bleibt auf dem Mac?
@@ -279,20 +279,20 @@ Einstellungen für Diktat+ (Schreibstil, wofür Sie schreiben, eigene Anweisung)
 ## 10. Probleme lösen
 
 **Der Text wird nicht eingefügt, sondern landet in der Zwischenablage.**
-Tec2Text fehlt die Freigabe „Bedienungshilfen“. Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen › Tec2Text einschalten. Tec2Text erkennt die Änderung nach wenigen Sekunden, ein Neustart ist nicht nötig. Steht Tec2Text dort schon auf „an“ (z. B. nach einem Update), unter Einstellungen › Allgemein › Berechtigungen **Freigabe zurücksetzen** und danach neu erlauben. Klappt auch das nicht: in den Bedienungshilfen Tec2Text markieren, mit „−“ entfernen und neu hinzufügen.
+Tec12Text fehlt die Freigabe „Bedienungshilfen“. Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen › Tec12Text einschalten. Tec12Text erkennt die Änderung nach wenigen Sekunden, ein Neustart ist nicht nötig. Steht Tec12Text dort schon auf „an“ (z. B. nach einem Update), unter Einstellungen › Allgemein › Berechtigungen **Freigabe zurücksetzen** und danach neu erlauben. Klappt auch das nicht: in den Bedienungshilfen Tec12Text markieren, mit „−“ entfernen und neu hinzufügen.
 
-Erscheint Tec2Text nach dem Zurücksetzen nicht mehr in der Liste, fügen Sie es von Hand hinzu: in den Bedienungshilfen unten auf **+** klicken, `Programme › Tec2Text` wählen, **Öffnen**, dann den Schalter einschalten.
+Erscheint Tec12Text nach dem Zurücksetzen nicht mehr in der Liste, fügen Sie es von Hand hinzu: in den Bedienungshilfen unten auf **+** klicken, `Programme › Tec12Text` wählen, **Öffnen**, dann den Schalter einschalten.
 
-> **Nach Updates:** Ab Version 1.16.4-cm4 bleibt die Freigabe „Bedienungshilfen“ bei Updates erhalten. Beim ersten Start von 1.16.4-cm4 räumt Tec2Text den alten Eintrag einmal selbst auf, und macOS fragt noch ein letztes Mal – bitte erlauben.
+> **Nach Updates:** Ab Version 1.16.4-cm4 bleibt die Freigabe „Bedienungshilfen“ bei Updates erhalten. Beim ersten Start von 1.16.4-cm4 räumt Tec12Text den alten Eintrag einmal selbst auf, und macOS fragt noch ein letztes Mal – bitte erlauben.
 >
-> **Schlüsselbund-Abfrage nach einem Update:** Tec2Text zeigt zuerst den Hinweis „Tec2Text wurde aktualisiert“. Danach fragt macOS, ob Tec2Text seine gespeicherten Daten im Schlüsselbund verwenden darf (Ihren KI-Schlüssel und den Schlüssel für Verlauf und Meetings). Geben Sie Ihr Mac-Passwort ein und klicken Sie auf **„Immer erlauben“**, je nach Einstellung ein- oder zweimal. Bis zum nächsten Update fragt macOS dann nicht mehr. Mit nur „Erlauben“ fragt macOS bei jedem Start erneut.
+> **Schlüsselbund-Abfrage nach einem Update:** Tec12Text zeigt zuerst den Hinweis „Tec12Text wurde aktualisiert“. Danach fragt macOS, ob Tec12Text seine gespeicherten Daten im Schlüsselbund verwenden darf (Ihren KI-Schlüssel und den Schlüssel für Verlauf und Meetings). Geben Sie Ihr Mac-Passwort ein und klicken Sie auf **„Immer erlauben“**, je nach Einstellung ein- oder zweimal. Bis zum nächsten Update fragt macOS dann nicht mehr. Mit nur „Erlauben“ fragt macOS bei jedem Start erneut.
 >
-> **Wenn Sie ablehnen:** Tec2Text speichert Verlauf und Meetings dann nicht und zeigt das im Menü an. Neue Texte und Meeting-Ergebnisse gehen beim Beenden verloren, die Aufnahme eines Meetings wird trotzdem nach der Auswertung gelöscht. Sichern Sie ein Meeting-Ergebnis vorher als Markdown-Datei. Beim nächsten Start fragt macOS erneut.
+> **Wenn Sie ablehnen:** Tec12Text speichert Verlauf und Meetings dann nicht und zeigt das im Menü an. Neue Texte und Meeting-Ergebnisse gehen beim Beenden verloren, die Aufnahme eines Meetings wird trotzdem nach der Auswertung gelöscht. Sichern Sie ein Meeting-Ergebnis vorher als Markdown-Datei. Beim nächsten Start fragt macOS erneut.
 
-> **Ab macOS 27.3** heißt die Freigabe zum Einfügen anders. Tec2Text zeigt Ihnen die neuen Schritte. Reicht die Freigabe nicht, bleibt das Diktat in der Zwischenablage.
+> **Ab macOS 27.3** heißt die Freigabe zum Einfügen anders. Tec12Text zeigt Ihnen die neuen Schritte. Reicht die Freigabe nicht, bleibt das Diktat in der Zwischenablage.
 
-**„Für die Aufnahme braucht Tec2Text das Mikrofon“.**
-Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon › Tec2Text einschalten.
+**„Für die Aufnahme braucht Tec12Text das Mikrofon“.**
+Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon › Tec12Text einschalten.
 
 **„Mikrofon ist sehr leise eingestellt“ oder es fehlen Wörter.**
 Im Menü **Lauter stellen** klicken oder Systemeinstellungen › Ton › Eingang lauter stellen. Bei zugeklapptem MacBook ein Headset oder externes Mikrofon anschließen.
@@ -307,50 +307,52 @@ Diese Modi brauchen Apple Intelligence oder einen KI-Anbieter. Einstellungen ›
 Externe Tastaturen melden die fn-Taste nicht. Verwenden Sie **Ctrl + Shift** oder legen Sie ein eigenes Kürzel fest.
 
 **„Die Spracherkennung wird vorbereitet“ dauert lange.**
-Nach einem macOS-Update bereitet macOS das Modell einmalig neu vor (einige Minuten). Bitte Tec2Text so lange nicht beenden.
+Nach einem macOS-Update bereitet macOS das Modell einmalig neu vor (einige Minuten). Bitte Tec12Text so lange nicht beenden.
 
-**Tec2Text startet doppelt oder nicht automatisch.**
-Einstellungen › Allgemein › Installation zeigt, ob Tec2Text im Programme-Ordner liegt und ob es weitere Kopien gibt. Behalten Sie nur eine Kopie im Programme-Ordner.
+**Tec12Text startet doppelt oder nicht automatisch.**
+Einstellungen › Allgemein › Installation zeigt, ob Tec12Text im Programme-Ordner liegt und ob es weitere Kopien gibt. Behalten Sie nur eine Kopie im Programme-Ordner.
 
-**Tec2Text beenden.**
+**Tec12Text beenden.**
 Rechtsklick auf das Symbol in der Menüleiste › **Beenden**, oder im Menü unten **Beenden**.
 
 ## 11. Feedback senden
 
 Einstellungen › Über › **Feedback senden** öffnet eine vorbereitete E-Mail an office@tec12.at. Bitte beschreiben Sie oberhalb der Linie, was passiert ist.
 
-Unter der Linie hängt Tec2Text einen Diagnose-Block an (zwischen `--- TEC2TEXT-DIAGNOSE v1 ---` und `--- ENDE DIAGNOSE ---`): Version, macOS, Chip, Arbeitsspeicher, Apple-Intelligence-Status, KI-Anbieter und Modell, Freigaben und die letzten Fehlermeldungen mit Uhrzeit. **Diktate, Transkripte und API-Keys sind nie enthalten.** Sie sehen alles vor dem Senden und können den Block löschen.
+Unter der Linie hängt Tec12Text einen Diagnose-Block an (zwischen `--- TEC2TEXT-DIAGNOSE v1 ---` und `--- ENDE DIAGNOSE ---`): Version, macOS, Chip, Arbeitsspeicher, Apple-Intelligence-Status, KI-Anbieter und Modell, Freigaben und die letzten Fehlermeldungen mit Uhrzeit. **Diktate, Transkripte und API-Keys sind nie enthalten.** Sie sehen alles vor dem Senden und können den Block löschen.
 
 ## 12. Updates
 
-**Tec2Text aktualisiert sich selbst.** Sie müssen nichts tun.
+**Tec12Text aktualisiert sich selbst.** Sie müssen nichts tun.
 
-- Einmal am Tag sieht Tec2Text nach, ob es eine neue Version gibt, und lädt sie im Hintergrund.
-- Eingerichtet wird sie, wenn Sie Ihren Mac mindestens fünf Minuten nicht benutzen und kein Diktat, Meeting oder Download läuft. Tec2Text startet dabei kurz neu. Im Menü steht so lange **„Update bereit“**. Mit **Jetzt** geht es sofort.
-- **Neue Sprachmodelle** kommen mit neuen Versionen. Gibt es für Ihr Modell einen Nachfolger, lädt Tec2Text ihn im Hintergrund.
-- Jedes Update ist von TecOneTwo digital unterschrieben. Veränderte oder fremde Dateien lehnt Tec2Text ab.
-- Selbst nachsehen oder abschalten: Einstellungen › Allgemein › Über Tec2Text.
+- Einmal am Tag sieht Tec12Text nach, ob es eine neue Version gibt, und lädt sie im Hintergrund.
+- Eingerichtet wird sie, wenn Sie Ihren Mac mindestens fünf Minuten nicht benutzen und kein Diktat, Meeting oder Download läuft. Tec12Text startet dabei kurz neu. Im Menü steht so lange **„Update bereit“**. Mit **Jetzt** geht es sofort.
+- **Neue Sprachmodelle** kommen mit neuen Versionen. Gibt es für Ihr Modell einen Nachfolger, lädt Tec12Text ihn im Hintergrund.
+- Jedes Update ist von TecOneTwo digital unterschrieben. Veränderte oder fremde Dateien lehnt Tec12Text ab.
+- Selbst nachsehen oder abschalten: Einstellungen › Allgemein › Über Tec12Text.
 
-**Nach einem Update** kann macOS einmal nach Ihrem Mac-Passwort fragen, damit Tec2Text wieder auf Ihre gespeicherten Daten zugreifen darf. Tec2Text kündigt das vorher an. Klicken Sie auf **„Immer erlauben“**.
+**Nach einem Update** kann macOS einmal nach Ihrem Mac-Passwort fragen, damit Tec12Text wieder auf Ihre gespeicherten Daten zugreifen darf. Tec12Text kündigt das vorher an. Klicken Sie auf **„Immer erlauben“**.
 
-**Von einer Version vor 1.21.1-cm2:** Diese Versionen aktualisieren sich noch nicht selbst. Laden Sie Tec2Text einmal neu und ersetzen Sie die App im Ordner Programme. Ihre Einstellungen bleiben erhalten.
+**Tec2Text heißt jetzt Tec12Text.** Beim Update benennt sich die App im Ordner Programme selbst um und startet einmal neu. Einstellungen, Modelle und Freigaben bleiben erhalten. Fragt Tec12Text, ob die alte Version in den Papierkorb soll, klicken Sie auf **In den Papierkorb legen**: Es soll nur eine der beiden Apps installiert sein.
+
+**Von einer Version vor 1.21.1-cm2:** Diese Versionen aktualisieren sich noch nicht selbst. Laden Sie Tec12Text einmal neu und ersetzen Sie die App im Ordner Programme. Ihre Einstellungen bleiben erhalten.
 
 Bitte installieren Sie **nicht** Blitztext zusätzlich oder darüber. Beide Apps verwenden dieselben Einstellungen und stören sich gegenseitig.
 
 Was sich geändert hat, steht im [Versionsverlauf](CHANGELOG.md).
 
-## 13. Blitztext und Tec2Text
+## 13. Blitztext und Tec12Text
 
-**[Blitztext](https://blitztext.de)** ist eine freie Diktier-App für den Mac, entwickelt und gepflegt von **Blackboat**. Spracherkennung, KI-Modi und Meetings stammen von dort. **Tec2Text** baut darauf auf: TecOneTwo übernimmt neue Blitztext-Versionen und ergänzt sie um das, was im Alltag gefehlt hat, besonders für Menschen, die sich nicht mit Technik beschäftigen möchten.
+**[Blitztext](https://blitztext.de)** ist eine freie Diktier-App für den Mac, entwickelt und gepflegt von **Blackboat**. Spracherkennung, KI-Modi und Meetings stammen von dort. **Tec12Text** baut darauf auf: TecOneTwo übernimmt neue Blitztext-Versionen und ergänzt sie um das, was im Alltag gefehlt hat, besonders für Menschen, die sich nicht mit Technik beschäftigen möchten.
 
-| Was Tec2Text ergänzt | Warum |
+| Was Tec12Text ergänzt | Warum |
 |---|---|
 | Diktat mit **Ctrl + Shift** | Viele externe Tastaturen, etwa Logitech MX Keys, melden die fn-Taste nicht an den Mac. |
 | **Texte in Sie-Form**, Erklärungen beim Darüberfahren | Einstellungen sollen ohne Vorwissen verständlich sein. |
 | **Parakeet Ultra lädt beim ersten Start von selbst** | Sie können sofort loslegen und müssen keine Modelle vergleichen. |
 | **Freigaben werden live erkannt** | Nach dem Erlauben geht es ohne Neustart weiter. |
 | **Hinweis, wenn Apple Intelligence nur ausgeschaltet ist** | So nutzen Sie die kostenlosen KI-Modi, statt sie zu übersehen. |
-| **Auswahl der KI-Modelle mit Erklärung** | Sie sehen Vorteile und Kosten, bevor Sie sich entscheiden. Abgekündigte Modelle ersetzt Tec2Text selbst. |
+| **Auswahl der KI-Modelle mit Erklärung** | Sie sehen Vorteile und Kosten, bevor Sie sich entscheiden. Abgekündigte Modelle ersetzt Tec12Text selbst. |
 | **Updates in Arbeitspausen** | Ein Neustart soll nie mitten in ein Diktat platzen. |
 | **Rechtsklick-Menü** mit Handbuch und Beenden | Häufige Wege sind kürzer. |
 | **Feedback mit Fehlerdetails** | Fehler lassen sich schneller finden. Diktate sind nie enthalten. |
@@ -358,8 +360,8 @@ Was sich geändert hat, steht im [Versionsverlauf](CHANGELOG.md).
 
 **Wo Blitztext im Vorteil ist:** Blitztext ist von Apple geprüft. Dort entfallen „Dennoch öffnen“ beim ersten Start und die Passwort-Abfrage nach Updates. Neue Funktionen erscheinen dort zuerst.
 
-Tec2Text ist eine eigenständige App. Sie ist kein Produkt von Blackboat und wird von Blackboat weder betreut noch empfohlen. Bitte melden Sie Fehler in Tec2Text an TecOneTwo, nicht an Blackboat.
+Tec12Text ist eine eigenständige App. Sie ist kein Produkt von Blackboat und wird von Blackboat weder betreut noch empfohlen. Bitte melden Sie Fehler in Tec12Text an TecOneTwo, nicht an Blackboat.
 
 ## 14. Lizenz
 
-Tec2Text steht wie [Blitztext](https://github.com/cmagnussen/blitztext-app) unter der [MIT-Lizenz](LICENSE) (Copyright © 2026 Blitztext contributors). Die Lizenztexte aller verwendeten Komponenten und Sprachmodelle finden Sie in der App unter Einstellungen › Allgemein › Lizenzen und Hinweise sowie in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Tec12Text steht wie [Blitztext](https://github.com/cmagnussen/blitztext-app) unter der [MIT-Lizenz](LICENSE) (Copyright © 2026 Blitztext contributors). Die Lizenztexte aller verwendeten Komponenten und Sprachmodelle finden Sie in der App unter Einstellungen › Allgemein › Lizenzen und Hinweise sowie in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
